@@ -120,7 +120,7 @@ def page(meta, body):
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website"><meta property="og:locale" content="vi_VN">
 <meta property="og:site_name" content="Sổ Tay Của An">
-<meta property="og:title" content="{html.escape(title, quote=True)}"><meta property="og:description" content="{desc}">
+<meta property="og:title" content="{html.escape(meta.get("og", title), quote=True)}"><meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{DOMAIN}/assets/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Sổ Tay Của An: chuyện tiền, chuyện đất, chuyện sống tuổi 40">
