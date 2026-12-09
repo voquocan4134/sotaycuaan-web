@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tự chấm sức khỏe tài chính</title><meta name="description" content="Chấm xong có điểm trên thang 100, biết nhóm nào đang yếu và 3 việc nên làm trước."><link rel="canonical" href="https://sotaycuaan.com/tu-cham"><meta property="og:type" content="website"><meta property="og:site_name" content="Sổ Tay Của An"><meta property="og:title" content="Tự chấm sức khỏe tài chính"><meta property="og:description" content="Chấm xong có điểm trên thang 100, biết nhóm nào đang yếu và 3 việc nên làm trước."><meta property="og:url" content="https://sotaycuaan.com/tu-cham"><meta property="og:image" content="https://sotaycuaan.com/assets/og.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#36452B">
+<meta name="claude:search" content="Bài trắc nghiệm 12 câu để một gia đình tự chấm sức khỏe tài chính, làm trên điện thoại. Người dùng bấm chọn câu trả lời, xem điểm trên thang 100, điểm bốn nhóm và ba việc nên làm trước. Giao diện như một cuốn sổ khám sức khỏe màu kem và xanh rêu.">
+
+<style>@font-face{font-family:"Be Vietnam Pro";src:url(assets/fonts/bvp-400.woff2) format("woff2");font-weight:400 500;font-display:swap}@font-face{font-family:"Be Vietnam Pro";src:url(assets/fonts/bvp-600.woff2) format("woff2");font-weight:600;font-display:swap}@font-face{font-family:"Be Vietnam Pro";src:url(assets/fonts/bvp-700.woff2) format("woff2");font-weight:700 900;font-display:swap}</style>
+<style>
+/* VOICE: ấm, thẳng, như người anh ngồi chấm cùng
+   IDEA: cuốn sổ khám sức khỏe tài chính của gia đình
+   PICTURE: đồng hồ đo điểm hình bán nguyệt, kim chỉ vào điểm
+   COLOUR and TYPE: kem nền, xanh rêu chủ đạo, cam đất nhấn (bộ nhận diện kênh); Be Vietnam Pro
+   LAYOUT: một cột, mỗi màn một câu, kết quả xếp dọc */
+:root{color-scheme:light dark;--bg:light-dark(#F6F0E1,#1B211A);--card:light-dark(#FBF7EC,#242C22);--ink:light-dark(#2B2B2B,#EFE8D6);--reu:light-dark(#36452B,#B9CBA4);--cam:light-dark(#C2693A,#E39462);--mute:light-dark(#6B6F5E,#A8AC98);--line:light-dark(#CFC5A8,#3D4738);--onreu:light-dark(#F6F0E1,#1B211A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:560px;margin:0 auto;padding:clamp(20px,5vw,40px) 18px 48px}
+.brand{font-size:13px;font-weight:700;color:var(--cam);margin:0 0 6px}
+h1{font-size:clamp(30px,8vw,42px);line-height:1.08;margin:0 0 12px;color:var(--reu);text-wrap:balance;font-weight:800}
+h2{font-size:22px;line-height:1.25;margin:0 0 16px;color:var(--reu);text-wrap:balance}
+p{margin:0 0 14px}.mute{color:var(--mute);font-size:14px}
+.gauge{display:block;width:100%;max-width:420px;margin:8px auto 4px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--reu);color:var(--onreu);font:700 17px "Be Vietnam Pro",sans-serif;cursor:pointer;text-decoration:none;padding:12px 18px}
+.btn.alt{background:transparent;color:var(--reu);border:2px solid var(--reu)}
+.btn.cam{background:var(--cam);color:#fff}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--cam);outline-offset:2px}
+.row{display:grid;gap:10px;margin-top:14px}
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.bar{flex:1;height:8px;border-radius:8px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--cam);transition:width .3s}
+.grp{font-size:13px;font-weight:700;color:var(--cam);margin-bottom:6px}
+.opt{display:block;width:100%;text-align:left;min-height:56px;padding:14px 16px;margin-bottom:10px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:500 16px/1.4 "Be Vietnam Pro",sans-serif;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--reu)}.opt.on{border-color:var(--reu);background:light-dark(#E7EBDD,#2F3A2B);font-weight:700}
+.back{background:none;border:0;color:var(--mute);font:500 15px "Be Vietnam Pro",sans-serif;cursor:pointer;padding:10px 0;min-height:44px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:18px 0}
+.score{text-align:center}.verdict{font-size:18px;font-weight:600;text-align:center;color:var(--reu);margin:4px 0 0;text-wrap:balance}
+.g{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:4px 12px;align-items:center;margin-bottom:12px}
+.g b{font-weight:600}.g span{text-align:right;font-weight:700;color:var(--cam);white-space:nowrap}
+.g .bar{grid-column:1/-1;height:10px}.g .bar i{background:var(--reu)}
+.todo{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.todo:first-of-type{border-top:0}.num{width:34px;height:34px;border-radius:50%;background:var(--cam);color:#fff;display:grid;place-items:center;font-weight:800}
+.todo h3{margin:4px 0 4px;font-size:17px;color:var(--reu)}.todo p{margin:0;font-size:15px}
+.note{font-size:14px;color:var(--mute);margin-top:18px}
+.hide{display:none}
+#q{animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#q{animation:none}.bar i{transition:none}}
+</style></head><body><div style="background:#36452B;padding:8px 16px;font:600 15px/1.4 'Be Vietnam Pro',system-ui,sans-serif;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap"><a href="index.html" style="color:#F6F0E1;text-decoration:none;padding:6px 0">‹ Sổ Tay Của An</a><a href="qua-tang.html" style="color:#E8B48F;text-decoration:none;padding:6px 0">Xem các quà khác</a></div>
+<div class="wrap">
+<section id="intro">
+  <p class="brand">Sổ Tay Của An · Tư duy tiền bạc</p>
+  <h1>Nhà bạn khỏe về tiền tới đâu?</h1>
+  <svg class="gauge" viewBox="0 0 300 170" aria-hidden="true"><g id="gIntro"></g></svg>
+  <p>12 câu, khoảng 3 phút. Chấm xong bạn có điểm trên thang 100, biết nhóm nào đang yếu và 3 việc nên làm trước.</p>
+  <p class="mute">Trả lời theo thực tế tháng này, không theo dự định. Không cần đăng nhập, không lưu thông tin của bạn.</p>
+  <button class="btn" id="start">Bắt đầu chấm</button>
+</section>
+<section id="quiz" class="hide">
+  <div class="prog"><div class="bar"><i id="pb"></i></div><span class="mute" id="pt"></span></div>
+  <div id="q"></div>
+  <button class="back" id="back">‹ Câu trước</button>
+</section>
+<section id="result" class="hide">
+  <p class="brand">Kết quả tự chấm</p>
+  <div class="card score">
+    <svg class="gauge" viewBox="0 0 300 170" role="img" id="gRes"><g id="gOut"></g></svg>
+    <p class="verdict" id="verdict"></p>
+  </div>
+  <h2>Điểm từng nhóm</h2>
+  <div id="groups"></div>
+  <div class="card"><h2>3 việc nên làm trước</h2><div id="todos"></div>
+  <p class="mute" style="margin-top:8px">Chọn theo những câu bạn được điểm thấp nhất. Cùng điểm thì ưu tiên quỹ dự phòng và nợ.</p></div>
+  <div class="card">
+    <h2>Chấm xong rồi thì sao?</h2>
+    <p>Bấm nút dưới để chép kết quả, rồi nhắn An. Mình kể bạn nghe nhà mình đang xử lý mấy chỗ đó thế nào, có chỗ mình cũng đang loay hoay.</p>
+    <div class="row">
+      <button class="btn alt" id="copy">Chép kết quả</button>
+      <a class="btn cam" href="https://m.me/sotaycuaan" target="_blank" rel="noopener">Nhắn An qua Messenger</a>
+    </div>
+    <p class="mute" id="copied" style="margin-top:10px"></p>
+  </div>
+  <button class="btn alt" id="again">Chấm lại từ đầu</button>
+  <p class="note">Mốc trong từng câu là mốc An tự đặt cho nhà mình, tham khảo từ những nguyên tắc quản lý tiền phổ biến. Nhà bạn có thể khác. Đôi điều chia sẻ từ cá nhân của mình, mình không khuyến nghị đầu tư gì đâu nhé. Điểm thấp cũng đừng buồn, cân nặng còn lên xuống được thì điểm này cũng vậy.</p>
+</section>
+</div>
+<script>
+{
+const Q=[{"g": 1, "q": "Cuối tháng, nhà bạn để dành được khoảng bao nhiêu phần trăm thu nhập?", "n": "Tỷ lệ để dành", "o": ["Từ 20% trở lên", "Từ 10% đến 20%", "Dưới 10%", "Gần như hết, có tháng còn âm"], "a": "Để dành trước rồi mới tiêu: lương về là chuyển ngay một phần sang tài khoản riêng. Bắt đầu từ 10% cũng được, quan trọng là tháng nào cũng làm.", "r": 3}, {"g": 1, "q": "Tháng rồi nhà bạn tiêu bao nhiêu, vào những khoản nào, bạn có biết không?", "n": "Biết tiền đi đâu", "o": ["Biết rõ, có ghi chép", "Biết khoảng, lệch không nhiều", "Chỉ biết tổng, không rõ từng khoản", "Không biết"], "a": "Ghi thu chi 3 tháng liền. Không cần chính xác từng đồng, chỉ cần thấy tiền đi đâu là đủ để sửa.", "r": 6}, {"g": 1, "q": "Khi lương về, tiền trong nhà được chia thế nào?", "n": "Cách chia tiền", "o": ["Chia ngay vào từng phần có tên", "Tách riêng một khoản tiết kiệm, còn lại tiêu chung", "Tiêu trước, cuối tháng còn thì để dành", "Không có cách chia nào"], "a": "Đặt tên cho từng phần tiền (thiết yếu, con cái, dự phòng, đầu tư...) và chia ngay ngày lương về. Nhắn An chữ BẢNG CHIA TIỀN để lấy bảng mình đang dùng.", "r": 5}, {"g": 2, "q": "Nếu mai mất thu nhập, quỹ dự phòng đủ cho nhà bạn sống bao lâu?", "n": "Quỹ dự phòng", "o": ["Từ 6 tháng trở lên", "Từ 3 đến 6 tháng", "Dưới 3 tháng", "Chưa có quỹ dự phòng"], "a": "Lập quỹ dự phòng ít nhất 6 tháng chi tiêu thiết yếu, để ở tài khoản riêng, rút được ngay. Quỹ này làm trước, đầu tư làm sau.", "r": 1}, {"g": 2, "q": "Tiền trả nợ mỗi tháng (vay nhà, vay xe, vay tiêu dùng, thẻ tín dụng) chiếm bao nhiêu thu nhập?", "n": "Gánh nợ", "o": ["Không nợ, hoặc dưới 20%", "Từ 20% đến 35%", "Từ 35% đến 50%", "Trên 50%, hoặc đang nợ thẻ quá hạn"], "a": "Liệt kê hết các khoản nợ, trả dứt khoản lãi cao nhất trước (thường là thẻ tín dụng, vay tiêu dùng). Chưa vay thêm cho tới khi tiền trả nợ xuống dưới 35% thu nhập.", "r": 2}, {"g": 2, "q": "Nếu người kiếm tiền chính ốm nặng hoặc mất sức lao động, nhà bạn xoay xở thế nào?", "n": "Che chắn rủi ro", "o": ["Đã tính trước, có khoản riêng cho chuyện này", "Cả nhà có bảo hiểm y tế, ngoài ra chưa tính", "Chưa rõ, chắc nhờ người thân", "Chưa từng nghĩ tới"], "a": "Ngồi tính thử: nếu người kiếm tiền chính nghỉ việc một năm thì nhà cần bao nhiêu. Rồi chọn cách che chắn hợp túi tiền, quỹ riêng hay bảo hiểm đều được, miễn là có.", "r": 4}, {"g": 3, "q": "Ngoài quỹ dự phòng, bạn có đều đặn bỏ tiền vào tài sản dài hạn (chứng khoán, vàng, tiết kiệm dài hạn, đất...) không?", "n": "Tích lũy đều", "o": ["Đều mỗi tháng", "Có, nhưng lúc có lúc không", "Thỉnh thoảng dư tiền mới bỏ", "Chưa"], "a": "Chọn một khoản nhỏ cố định mỗi tháng và làm như trả hóa đơn. Đều đặn quan trọng hơn số tiền lớn.", "r": 8}, {"g": 3, "q": "Trước khi mua một tài sản đầu tư, bạn có quy tắc riêng ghi ra giấy không (vì sao mua, khi nào bán, mất bao nhiêu thì dừng)?", "n": "Quy tắc đầu tư", "o": ["Có ghi ra và làm theo", "Có trong đầu, lúc theo lúc không", "Chủ yếu theo tin tức, người quen", "Chưa đầu tư, hoặc không có quy tắc"], "a": "Trước mỗi lần mua, viết 3 dòng: vì sao mua, khi nào bán, lỗ bao nhiêu thì dừng. Thị trường biến động thì đọc lại 3 dòng đó trước khi làm gì.", "r": 9}, {"g": 3, "q": "Bạn có biết tổng tài sản đầu tư đang lãi hay lỗ bao nhiêu, nằm ở những kênh nào?", "n": "Nắm rõ tài sản", "o": ["Biết rõ, xem lại ít nhất mỗi quý", "Biết khoảng", "Nhớ từng khoản, chưa cộng tổng", "Không rõ"], "a": "Mỗi quý cộng tổng một lần: có gì, ở đâu, lãi lỗ bao nhiêu. Một bảng tính đơn giản là đủ.", "r": 10}, {"g": 4, "q": "Tiền học của con trong 5 đến 10 năm tới đã có kế hoạch chưa?", "n": "Quỹ học cho con", "o": ["Có quỹ riêng, góp đều", "Có tính nhưng chưa tách quỹ", "Tới đâu lo tới đó", "Chưa nghĩ tới"], "a": "Ước học phí từng năm (nhớ là học phí tăng theo năm), tách một quỹ riêng cho con và góp đều từ bây giờ.", "r": 7}, {"g": 4, "q": "Vợ chồng bạn (hoặc người cùng lo tiền trong nhà) có ngồi nói chuyện tiền bạc với nhau định kỳ không?", "n": "Nói chuyện tiền trong nhà", "o": ["Đều đặn mỗi tháng hoặc mỗi quý", "Thỉnh thoảng", "Chỉ khi có chuyện", "Hầu như không"], "a": "Hẹn nhau 30 phút mỗi tháng, cùng nhìn số chung. Nói về mục tiêu của cả nhà, không phải để tính ai tiêu nhiều.", "r": 11}, {"g": 4, "q": "Ngoài lương, nhà bạn có nguồn thu thứ hai không?", "n": "Nguồn thu thứ hai", "o": ["Có, đều đặn", "Có, nhưng chưa đều", "Đang tìm hiểu", "Chưa có"], "a": "Tìm một nguồn thu nhỏ dựa trên chuyên môn hoặc sở thích sẵn có. Không cần lớn, cần đều và không ảnh hưởng việc chính.", "r": 12}];
+const G=["Dòng tiền hằng tháng","Phòng thủ","Tích lũy và đầu tư","Chuyện tương lai"];
+const VERD=[[80,"Nền khá vững. Việc tiếp theo là giữ đều và để tiền làm việc lâu dài."],[60,"Có nền rồi, còn vài chỗ hở. Vá 3 chỗ bên dưới là yên tâm hơn nhiều."],[40,"Tạm ổn nhưng mỏng. Gặp một chuyện bất ngờ là dễ chao đảo."],[0,"Nên sửa móng trước. Chưa vội đầu tư thêm, lo phần phòng thủ trước đã."]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let ans=[],cur=0;
+function gauge(el,val){
+  const cx=150,cy=150,r=118,pt=(v,rr)=>{const a=Math.PI*(1-v/100);return[cx+rr*Math.cos(a),cy-rr*Math.sin(a)]};
+  const seg=(a,b,col)=>{const[x1,y1]=pt(a,r),[x2,y2]=pt(b,r);return`<path d="M${x1} ${y1}A${r} ${r} 0 0 1 ${x2} ${y2}" stroke="${col}" stroke-width="22" fill="none"/>`};
+  let s=seg(0,39.5,"#C2693A")+seg(40.5,59.5,"#D9A05B")+seg(60.5,79.5,"#8FA57A")+seg(80.5,100,"#36452B");
+  for(const t of[0,40,60,80,100]){const[x,y]=pt(t,r-26);s+=`<text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".6">${t}</text>`}
+  const v=val==null?62:val,[nx,ny]=pt(v,r-34);
+  s+=`<line x1="${cx}" y1="${cy}" x2="${nx}" y2="${ny}" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="9" fill="currentColor"/>`;
+  s+=`<text x="${cx}" y="${cy-34}" text-anchor="middle" font-size="${val==null?34:40}" font-weight="800" fill="#C2693A">${val==null?"?":val}</text>`;
+  el.innerHTML=s;el.parentNode.style.color="var(--reu)";
+}
+function show(id){for(const s of["intro","quiz","result"])$(s).classList.toggle("hide",s!==id);window.scrollTo(0,0)}
+function render(){
+  const q=Q[cur];
+  $("pb").style.width=(cur/Q.length*100)+"%";$("pt").textContent=(cur+1)+" / "+Q.length;
+  $("q").outerHTML=`<div id="q"><div class="grp">${esc(G[q.g-1])}</div><h2>${esc(q.q)}</h2>${q.o.map((o,i)=>`<button class="opt${ans[cur]===i?" on":""}" data-i="${i}">${esc(o)}</button>`).join("")}</div>`;
+  $("back").style.visibility=cur?"visible":"hidden";
+  for(const b of document.querySelectorAll(".opt"))b.addEventListener("click",()=>{ans[cur]=+b.dataset.i;b.classList.add("on");setTimeout(()=>{if(cur<Q.length-1){cur++;render()}else result()},180)});
+}
+let summary="";
+function result(){
+  const pts=ans.map(i=>3-i),total=Math.round(pts.reduce((a,b)=>a+b,0)/36*100);
+  gauge($("gOut"),total);$("gRes").setAttribute("aria-label","Điểm "+total+" trên 100");
+  const vd=VERD.find(v=>total>=v[0])[1];$("verdict").textContent=vd;
+  const gs=G.map((n,k)=>{const idx=Q.map((q,i)=>q.g===k+1?i:-1).filter(i=>i>=0);return Math.round(idx.reduce((a,i)=>a+pts[i],0)/(idx.length*3)*100)});
+  $("groups").innerHTML=G.map((n,k)=>`<div class="g"><b>${esc(n)}</b><span>${gs[k]}</span><div class="bar"><i style="width:${gs[k]}%"></i></div></div>`).join("");
+  const low=Q.map((q,i)=>({i,p:pts[i],r:q.r})).filter(x=>x.p<3).sort((a,b)=>a.p-b.p||a.r-b.r).slice(0,3);
+  $("todos").innerHTML=low.length?low.map((x,k)=>`<div class="todo"><div class="num">${k+1}</div><div><h3>${esc(Q[x.i].n)}</h3><p>${esc(Q[x.i].a)}</p></div></div>`).join(""):`<p>Câu nào cũng đạt điểm tối đa. Giữ đều như vậy là quý lắm.</p>`;
+  summary=`Chào An, mình vừa làm bài 12 câu về tiền trong nhà, được ${total}/100.\n`+G.map((n,k)=>`${n}: ${gs[k]}`).join("\n")+(low.length?`\nYếu nhất: ${low.map(x=>Q[x.i].n).join(", ")}.`:"");
+  $("copied").textContent="";show("result");
+}
+$("start").addEventListener("click",()=>{ans=[];cur=0;show("quiz");render()});
+$("back").addEventListener("click",()=>{if(cur>0){cur--;render()}});
+$("again").addEventListener("click",()=>{ans=[];cur=0;show("quiz");render()});
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(summary);$("copied").textContent="Đã chép. Mở Messenger và dán vào tin nhắn gửi An."}catch(e){$("copied").textContent=summary}});
+gauge($("gIntro"),null);
+}
+</script>
+</body></html>

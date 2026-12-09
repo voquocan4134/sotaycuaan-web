@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""Dựng website sotaycuaan.com thành trang tĩnh.
+
+Chạy: python3 build.py  ->  ghi ra thư mục dist/ (đưa nguyên thư mục này lên GitHub Pages (kho voquocan4134/sotaycuaan-web)).
+- src/pages/*.html : nội dung từng trang, dòng đầu là chú thích JSON (title, desc, path, nav)
+- src/assets/      : css, font tự host, ảnh
+- ../qua-tang/web/ : trang quà do luồng quà tặng bàn giao, build tự gắn thanh quay về trang chủ
+"""
+import json, re, shutil, html
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+SRC, DIST = ROOT / "src", ROOT / "dist"
+QUA_SRC = ROOT.parent / "qua-tang" / "web"
+DOMAIN = "https://sotaycuaan.com"
+MSG = "https://m.me/sotaycuaan"
+FB = "https://www.facebook.com/sotaycuaan"
+TT = "https://www.tiktok.com/@sotaycuaan"
+UPDATED = "08/12/2026"
+
+# Kho quà. "file" = tên file luồng quà gửi sang; "slug" = đường dẫn trên web.
+GIFTS = [
+    dict(slug="tu-cham", file="tu-cham-suc-khoe-tai-chinh.html", nhom="Chuyện tiền", mau="t1",
+         ten="Tự chấm sức khỏe tài chính", meta="12 câu · khoảng 3 phút · làm trên điện thoại",
+         mo="Chấm xong có điểm trên thang 100, biết nhóm nào đang yếu và 3 việc nên làm trước.",
+         kw="SỨC KHỎE TÀI CHÍNH", icon="gauge"),
+    dict(slug="checklist", file="checklist-truoc-khi-coc.html", nhom="Chuyện đất", mau="t2",
+         ten="8 việc nên làm trước khi xuống cọc", meta="8 bước · tra trên cổng công khai · khoảng 30 phút",
+         mo="Tự kiểm tra quy hoạch, lộ giới, hành lang bảo vệ trước khi đặt cọc mua nhà, mua đất ở TP.HCM.",
+         kw="CHECKLIST", icon="check"),
+    dict(slug="chia-tien", file="chia-tien-gia-dinh.html", nhom="Chuyện tiền", mau="t1",
+         ten="Bảng chia tiền gia đình", meta="Nhập thu nhập · trang tự chia 6 hũ",
+         mo="Chia lương thành 6 hũ có tên, tính luôn quỹ dự phòng cho nhà có con đi học. Làm ngay trên điện thoại.",
+         kw="BẢNG CHIA TIỀN", icon="jars"),
+]
+
+ICONS = {
+ "gauge": '<svg viewBox="0 0 300 120" aria-hidden="true"><g transform="translate(150 108)"><path d="M-80 0A80 80 0 0 1-56.6-56.6" stroke="#C2693A" stroke-width="16" fill="none"/><path d="M-53 -59.6A80 80 0 0 1 0-80" stroke="#D9A05B" stroke-width="16" fill="none"/><path d="M4-80A80 80 0 0 1 56.6-56.6" stroke="#8FA57A" stroke-width="16" fill="none"/><path d="M59.6-53A80 80 0 0 1 80 0" stroke="#36452B" stroke-width="16" fill="none"/><line x1="0" y1="0" x2="38" y2="-52" stroke="currentColor" stroke-width="5" stroke-linecap="round" style="color:var(--reu)"/><circle r="8" fill="var(--reu)"/></g></svg>',
+ "check": '<svg viewBox="0 0 300 120" aria-hidden="true"><rect x="70" y="14" width="160" height="96" rx="8" fill="#FBF7EC" stroke="#CFC5A8"/>' + "".join(
+     f'<rect x="84" y="{26+i*20}" width="12" height="12" rx="3" fill="{"#36452B" if i<3 else "none"}" stroke="#36452B" stroke-width="2"/><rect x="104" y="{29+i*20}" width="{100-i*12}" height="6" rx="3" fill="#CFC5A8"/>' for i in range(4)) + '<path d="M196 60l22 22M218 60l-22 22" stroke="#C2693A" stroke-width="0"/><circle cx="212" cy="86" r="16" fill="#C2693A"/><path d="M204 86l6 6 10-12" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>',
+ "jars": '<svg viewBox="0 0 300 120" aria-hidden="true">' + "".join(
+     f'<g transform="translate({38+i*40} 0)"><rect x="0" y="{104-h}" width="30" height="{h}" rx="6" fill="{c}"/><rect x="3" y="{96-h}" width="24" height="8" rx="3" fill="{c}" opacity=".6"/></g>'
+     for i, (h, c) in enumerate([(70,"#36452B"),(34,"#6E8A55"),(46,"#8FA57A"),(28,"#B8954A"),(40,"#D9A05B"),(22,"#C2693A")])) + '</svg>',
+}
+
+MSG_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.4 2 2 6.1 2 11.4c0 2.9 1.4 5.5 3.7 7.2V22l3.4-1.9c.9.3 1.9.4 2.9.4 5.6 0 10-4.1 10-9.4S17.6 2 12 2zm1 12.6-2.5-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7-5.5 5.8z"/></svg>'
+LOGO = '<svg viewBox="0 0 30 34" aria-hidden="true"><rect x="3" y="1" width="26" height="32" rx="4" fill="#36452B"/><rect x="24" y="5" width="5" height="8" rx="1" fill="#C2693A"/><rect x="24" y="14" width="5" height="7" rx="1" fill="#6E8A55"/><rect x="24" y="22" width="5" height="7" rx="1" fill="#B8954A"/><g fill="#F6F0E1"><circle cx="3" cy="8" r="2"/><circle cx="3" cy="17" r="2"/><circle cx="3" cy="26" r="2"/></g><path d="M9 11h10M9 16h10M9 21h7" stroke="#F6F0E1" stroke-width="2" stroke-linecap="round"/></svg>'
+
+NAV = [("index", "Trang chủ", "index.html"), ("qua-tang", "Kho quà", "qua-tang.html"),
+       ("gioi-thieu", "Giới thiệu", "gioi-thieu.html"), ("lien-he", "Liên hệ", "lien-he.html")]
+
+
+def gift_cards(limit=None):
+    out = []
+    for g in GIFTS[:limit]:
+        out.append(f'''<article class="qua">{ICONS[g["icon"]]}
+<h3>{g["ten"]}</h3>
+<p class="meta">{g["nhom"]} · {g["meta"]}</p>
+<p>{g["mo"]} <span class="mute" style="font-size:14px;color:var(--mute)">Hoặc nhắn An chữ <span class="kw">{g["kw"]}</span>.</span></p>
+<a class="btn sm line" href="{g["slug"]}.html">Mở công cụ</a></article>''')
+    return "\n".join(out)
+
+
+def page(meta, body):
+    path = meta["path"]
+    url = DOMAIN + ("/" if path == "index" else f"/{path}")
+    nav = "".join(f'<a href="{h}"{" aria-current=page" if k == meta.get("nav") else ""}>{t}</a>' for k, t, h in NAV)
+    title = meta["title"] if path == "index" else f'{meta["title"]} · Sổ Tay Của An'
+    desc = html.escape(meta["desc"], quote=True)
+    return f'''<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="claude:search" content="{html.escape(meta.get("search", meta["desc"]), quote=True)}">
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website"><meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Sổ Tay Của An">
+<meta property="og:title" content="{html.escape(title, quote=True)}"><meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}"><meta property="og:image" content="{DOMAIN}/assets/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#36452B">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/bvp-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head><body>
+<a class="skip" href="#noi-dung">Bỏ qua thanh điều hướng</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="index.html">{LOGO}<span>Sổ Tay Của An</span></a>
+<nav class="nav" aria-label="Điều hướng chính">{nav}</nav>
+<a class="btn sm" href="{MSG}" target="_blank" rel="noopener">{MSG_ICON}Nhắn An</a>
+</div></header>
+<main id="noi-dung">
+{body}
+</main>
+<footer class="foot band"><div class="wrap">
+<div><a class="logo" href="index.html" style="margin-bottom:10px">{LOGO}<span>Sổ Tay Của An</span></a>
+<p class="mute">Chuyện tiền, chuyện đất, chuyện sống tuổi 40. Đôi điều chia sẻ từ cá nhân của mình, không phải khuyến nghị đầu tư hay tư vấn pháp lý.</p>
+<p class="mute">© 2026 Võ Quốc An · <a href="chinh-sach.html" style="padding:0;text-decoration:underline">Miễn trừ và dữ liệu</a></p></div>
+<div><h4>Trong sổ</h4><ul><li><a href="qua-tang.html">Kho quà</a></li><li><a href="gioi-thieu.html">Giới thiệu</a></li><li><a href="lien-he.html">Liên hệ</a></li><li><a href="chinh-sach.html">Chính sách</a></li></ul></div>
+<div><h4>Gặp An ở</h4><ul><li><a href="{MSG}" target="_blank" rel="noopener">Messenger</a></li><li><a href="{FB}" target="_blank" rel="noopener">Fanpage</a></li><li><a href="{TT}" target="_blank" rel="noopener">TikTok</a></li></ul></div>
+</div></footer>
+</body></html>
+'''
+
+
+GIFT_BAR = ('<div style="background:#36452B;padding:8px 16px;font:600 15px/1.4 \'Be Vietnam Pro\',system-ui,sans-serif;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap">'
+            '<a href="index.html" style="color:#F6F0E1;text-decoration:none;padding:6px 0">‹ Sổ Tay Của An</a>'
+            '<a href="qua-tang.html" style="color:#E8B48F;text-decoration:none;padding:6px 0">Xem các quà khác</a></div>')
+FONT_FACE = ('<style>@font-face{font-family:"Be Vietnam Pro";src:url(assets/fonts/bvp-400.woff2) format("woff2");font-weight:400 500;font-display:swap}'
+             '@font-face{font-family:"Be Vietnam Pro";src:url(assets/fonts/bvp-600.woff2) format("woff2");font-weight:600;font-display:swap}'
+             '@font-face{font-family:"Be Vietnam Pro";src:url(assets/fonts/bvp-700.woff2) format("woff2");font-weight:700 900;font-display:swap}</style>')
+
+
+def build_gift(g):
+    src = QUA_SRC / g["file"]
+    if not src.exists():
+        print("  thiếu quà:", src)
+        return False
+    h = src.read_text(encoding="utf-8")
+    h = re.sub(r'<link rel="preconnect"[^>]*>', "", h)
+    h = re.sub(r'<link href="https://fonts\.googleapis\.com[^>]*>', FONT_FACE, h)
+    url = f"{DOMAIN}/{g['slug']}"
+    extra = (f'<meta name="description" content="{html.escape(g["mo"], quote=True)}"><link rel="canonical" href="{url}">'
+             f'<meta property="og:type" content="website"><meta property="og:site_name" content="Sổ Tay Của An">'
+             f'<meta property="og:title" content="{html.escape(g["ten"], quote=True)}"><meta property="og:description" content="{html.escape(g["mo"], quote=True)}">'
+             f'<meta property="og:url" content="{url}"><meta property="og:image" content="{DOMAIN}/assets/og.jpg"><meta name="twitter:card" content="summary_large_image">'
+             '<link rel="icon" href="favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#36452B">')
+    h = h.replace("</title>", "</title>" + extra, 1) if 'rel="canonical"' not in h else h
+    h = re.sub(r"(<body[^>]*>)", r"\1" + GIFT_BAR, h, count=1)
+    assert "m.me/sotaycuaan" in h, "Quà thiếu nút Messenger: " + g["file"]
+    # Anh chốt 08/12: quà chỉ còn dạng làm online, không kèm file tải (Excel, PDF).
+    h2 = re.sub(r'<p[^>]*>(?:(?!</p>).)*(?:\.xlsx|\.pdf|dropbox\.com)(?:(?!</p>).)*</p>', "", h, flags=re.S | re.I)
+    if h2 != h:
+        print("  đã gỡ đoạn có link tải file trong", g["file"])
+        h = h2
+    assert not re.search(r"\.xlsx|\.pdf|dropbox\.com|\bExcel\b", h, re.I), "Quà còn nhắc file tải: " + g["file"]
+    (DIST / f"{g['slug']}.html").write_text(h, encoding="utf-8")
+    return True
+
+
+def main():
+    if DIST.exists():
+        shutil.rmtree(DIST)
+    shutil.copytree(SRC / "assets", DIST / "assets")
+    shutil.copy(SRC / "favicon.svg", DIST / "favicon.svg")
+    for f in ("robots.txt", "_headers"):
+        shutil.copy(SRC / f, DIST / f)
+    (DIST / "CNAME").write_text("sotaycuaan.com\n", encoding="utf-8")  # GitHub Pages
+    (DIST / ".nojekyll").write_text("", encoding="utf-8")
+    urls = []
+    for p in sorted((SRC / "pages").glob("*.html")):
+        raw = p.read_text(encoding="utf-8")
+        m = re.match(r"<!--(.*?)-->\s*", raw, re.S)
+        meta = json.loads(m.group(1))
+        body = raw[m.end():].replace("{{GIFTS}}", gift_cards()).replace("{{MSG}}", MSG).replace("{{FB}}", FB).replace("{{TT}}", TT).replace("{{MSG_ICON}}", MSG_ICON).replace("{{UPDATED}}", UPDATED)
+        (DIST / f'{meta["path"]}.html').write_text(page(meta, body), encoding="utf-8")
+        if meta["path"] != "404":
+            urls.append("/" if meta["path"] == "index" else "/" + meta["path"])
+    for g in GIFTS:
+        if build_gift(g):
+            urls.append("/" + g["slug"])
+    sm = "".join(f"<url><loc>{DOMAIN}{u}</loc></url>" for u in urls)
+    (DIST / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n', encoding="utf-8")
+    print("Xong:", len(list(DIST.rglob("*"))), "file trong", DIST)
+
+
+if __name__ == "__main__":
+    main()

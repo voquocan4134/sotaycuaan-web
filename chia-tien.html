@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bảng chia tiền gia đình</title><meta name="description" content="Chia lương thành 6 hũ có tên, tính luôn quỹ dự phòng cho nhà có con đi học. Làm ngay trên điện thoại."><link rel="canonical" href="https://sotaycuaan.com/chia-tien"><meta property="og:type" content="website"><meta property="og:site_name" content="Sổ Tay Của An"><meta property="og:title" content="Bảng chia tiền gia đình"><meta property="og:description" content="Chia lương thành 6 hũ có tên, tính luôn quỹ dự phòng cho nhà có con đi học. Làm ngay trên điện thoại."><meta property="og:url" content="https://sotaycuaan.com/chia-tien"><meta property="og:image" content="https://sotaycuaan.com/assets/og.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#36452B">
+<meta name="claude:search" content="Công cụ chia tiền cho gia đình có con đi học, làm trên điện thoại. Người dùng nhập thu nhập và các khoản chi, trang tính phần còn lại, chia thành 6 hũ theo tỷ lệ chỉnh được và tính quỹ dự phòng cần bao nhiêu, bao lâu thì đủ. Giao diện như cuốn sổ tay màu kem và xanh rêu.">
+
+<style>@font-face{font-family:"Be Vietnam Pro";src:url(assets/fonts/bvp-400.woff2) format("woff2");font-weight:400 500;font-display:swap}@font-face{font-family:"Be Vietnam Pro";src:url(assets/fonts/bvp-600.woff2) format("woff2");font-weight:600;font-display:swap}@font-face{font-family:"Be Vietnam Pro";src:url(assets/fonts/bvp-700.woff2) format("woff2");font-weight:700 900;font-display:swap}</style>
+<style>
+/* VOICE: thực tế, như vợ chồng ngồi chia lương
+   IDEA: sáu chiếc hũ đựng tiền có dán tên
+   PICTURE: dải hũ tô màu theo tỷ lệ, con số còn lại thật lớn
+   COLOUR and TYPE: kem, xanh rêu, cam đất (nhận diện kênh); Be Vietnam Pro
+   LAYOUT: một cột: thu chi, kết quả, hũ, quỹ dự phòng, nhắn An */
+:root{color-scheme:light dark;--bg:light-dark(#F6F0E1,#1B211A);--card:light-dark(#FBF7EC,#242C22);--ink:light-dark(#2B2B2B,#EFE8D6);--reu:light-dark(#36452B,#B9CBA4);--cam:light-dark(#C2693A,#E39462);--mute:light-dark(#6B6F5E,#A8AC98);--line:light-dark(#CFC5A8,#3D4738);--onreu:light-dark(#F6F0E1,#1B211A);--soft:light-dark(#E7EBDD,#2F3A2B);--warn:light-dark(#F7E3D3,#3A2A1F)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:620px;margin:0 auto;padding:clamp(20px,5vw,40px) 18px 56px}
+.brand{font-size:13px;font-weight:700;color:var(--cam);margin:0 0 6px}
+h1{font-size:clamp(30px,8vw,42px);line-height:1.08;margin:0 0 12px;color:var(--reu);text-wrap:balance;font-weight:800}
+h2{font-size:22px;line-height:1.25;margin:0 0 12px;color:var(--reu);text-wrap:balance}
+h3{font-size:17px;line-height:1.3;margin:0;color:var(--reu)}
+p{margin:0 0 12px}ul{margin:0 0 12px;padding-left:20px}li{margin-bottom:6px}
+.mute{color:var(--mute);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px 0}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--reu);color:var(--onreu);font:700 17px "Be Vietnam Pro",sans-serif;cursor:pointer;text-decoration:none;padding:12px 18px}
+.btn.alt{background:transparent;color:var(--reu);border:2px solid var(--reu)}.btn.cam{background:var(--cam);color:#fff}
+.row{display:grid;gap:10px;margin-top:14px}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--cam);outline-offset:2px}
+.bar{height:10px;border-radius:10px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--cam);transition:width .3s}
+.note{font-size:14px;color:var(--mute);margin-top:18px}
+.warn{background:var(--warn);border-radius:12px;padding:12px 14px;margin-top:10px;font-size:15px}
+input[type=text],textarea{width:100%;font:16px "Be Vietnam Pro",sans-serif;color:var(--ink);background:light-dark(#fff,#1B211A);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+
+.big{font-size:clamp(34px,9vw,48px);font-weight:800;color:var(--cam);line-height:1.1;white-space:nowrap}
+.li{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px;align-items:center;padding:6px 0}
+.li label{font-size:15px}.li input{text-align:right}
+.sum{display:flex;justify-content:space-between;gap:10px;padding:10px 0 0;margin-top:6px;border-top:1px solid var(--line);font-weight:700;color:var(--reu)}
+.sum span:last-child,.v{white-space:nowrap}
+.strip{display:flex;height:28px;border-radius:10px;overflow:hidden;margin:6px 0 14px}.strip i{display:block;height:100%}
+.jar{display:grid;grid-template-columns:14px minmax(0,1fr) 74px;gap:6px 10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.jar:first-of-type{border-top:0}.dot{width:14px;height:14px;border-radius:4px}
+.jar .t{font-weight:700;color:var(--reu)}.jar .d{grid-column:2/-1;font-size:14px;color:var(--mute)}
+.jar .a{grid-column:2;font-weight:700;color:var(--cam)}
+.jar input{text-align:right;padding:8px 8px}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line)}.kv:first-of-type{border-top:0}
+.kv b{white-space:nowrap;color:var(--reu)}
+@media(max-width:420px){.li{grid-template-columns:minmax(0,1fr) 128px}}
+</style></head><body><div style="background:#36452B;padding:8px 16px;font:600 15px/1.4 'Be Vietnam Pro',system-ui,sans-serif;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap"><a href="index.html" style="color:#F6F0E1;text-decoration:none;padding:6px 0">‹ Sổ Tay Của An</a><a href="qua-tang.html" style="color:#E8B48F;text-decoration:none;padding:6px 0">Xem các quà khác</a></div>
+<div class="wrap">
+<p class="brand">Sổ Tay Của An · Tư duy tiền bạc</p>
+<h1>Bảng chia tiền cho gia đình có con đi học</h1>
+<p>Mỗi tháng lương về, mình chia ngay thành từng phần có tên, thay vì tiêu trước rồi để dành phần còn lại. Điền số của nhà bạn vào ô trắng, trang tự tính. Số có sẵn chỉ là ví dụ để hình dung, trang tự nhớ trên máy bạn.</p>
+<div class="card" id="in"></div>
+<div class="card">
+<p class="mute" style="margin:0">Còn lại để chia mỗi tháng</p>
+<div class="big" id="left"></div>
+<p id="rate" style="margin:6px 0 0"></p>
+</div>
+<h2 style="margin-top:26px">Chia phần còn lại thành 6 hũ</h2>
+<p class="mute">Chỉnh tỷ lệ % cho hợp nhà mình. Tổng phải đúng 100%.</p>
+<div class="card"><div class="strip" id="strip" aria-hidden="true"></div><div id="jars"></div><p id="tot" style="margin:10px 0 0;font-weight:600"></p></div>
+<h2 style="margin-top:26px">Quỹ dự phòng: cần bao nhiêu, còn bao lâu</h2>
+<div class="card">
+<div class="li"><label for="mo">Muốn dự phòng bao nhiêu tháng</label><input type="text" inputmode="numeric" id="mo"></div>
+<div class="li"><label for="have">Hiện đang có (tiền để riêng, rút được trong vài ngày)</label><input type="text" inputmode="numeric" id="have"></div>
+<div style="margin-top:12px" id="ef"></div>
+<div class="bar" style="margin-top:10px"><i id="efb"></i></div>
+<p class="mute" style="margin:8px 0 0">Nhà có con nhỏ, một nguồn thu chính: nên 6 tháng trở lên.</p>
+</div>
+<div class="card">
+<h2>Vài điều mình rút ra sau mấy năm tự quản lý tiền</h2>
+<ul><li>Quỹ dự phòng làm trước, đầu tư làm sau. Không có quỹ này, gặp chuyện là phải bán tài sản đúng lúc giá xấu.</li><li>Tiền học của con là khoản chắc chắn tăng theo năm. Tách riêng một hũ để không bị bất ngờ đầu năm học.</li><li>Chia ngay ngày lương về. Để cuối tháng mới chia thì thường không còn gì để chia.</li><li>Không cần đúng tuyệt đối. Ghi đều 3 tháng là đã thấy khác.</li></ul>
+</div>
+<div class="card">
+<h2>Chia xong rồi thì sao?</h2>
+<p>Bấm "Chép kết quả" rồi nhắn An. Nhà mình cũng chia theo kiểu này mấy năm nay, chỗ nào chưa hợp thì mình nói chuyện thêm.</p>
+<div class="row"><button class="btn alt" id="copy">Chép kết quả</button>
+<a class="btn cam" href="https://m.me/sotaycuaan" target="_blank" rel="noopener">Nhắn An qua Messenger</a></div>
+<p class="mute" id="copied" style="margin-top:10px"></p>
+</div>
+<p class="note">Đôi điều chia sẻ từ cá nhân của mình, mình không khuyến nghị đầu tư gì đâu nhé. Tỷ lệ phù hợp mỗi nhà một khác. Bản 12/2026 · Võ Quốc An.</p>
+</div>
+<script>
+{
+const IN=[["THU NHẬP",[["l1","Lương của mình",20000000],["l2","Lương của vợ/chồng",13000000],["l3","Thu nhập thêm (làm thêm, cho thuê...)",2000000]]],
+["CHI THIẾT YẾU (không cắt được)",[["c1","Tiền nhà / trả góp nhà",6000000],["c2","Ăn uống, chợ",7000000],["c3","Điện, nước, internet, điện thoại",1500000],["c4","Học phí, bán trú, học thêm của con",4500000],["c5","Xăng xe, đi lại",1200000],["c6","Bảo hiểm (y tế, nhân thọ...)",1000000],["c7","Gửi ông bà, hiếu hỉ",1500000]]],
+["CHI LINH HOẠT (bớt được khi cần)",[["f1","Ăn ngoài, cà phê",1500000],["f2","Mua sắm quần áo, đồ dùng",1000000],["f3","Giải trí, du lịch nhỏ",800000],["f4","Khác",500000]]]];
+const J=[["Quỹ dự phòng",40,"Ốm đau, mất việc, sửa xe sửa nhà. Đủ mức mục tiêu thì chuyển tỷ lệ này sang hũ khác.","#36452B"],["Học hành của con",15,"Học phí đầu năm, đồng phục, sách vở, học thêm, sau này là đại học.","#6E8B5A"],["Tích lũy dài hạn",20,"Phần để dành lâu năm: gửi tiết kiệm, vàng, chứng khoán... tùy cách nhà mình chọn.","#A9B98F"],["Mục tiêu lớn",10,"Đổi nhà, mua xe, sửa nhà. Đặt tên mục tiêu cụ thể cho dễ giữ.","#C2693A"],["Học cho bản thân",5,"Sách, khóa học. Đầu tư vào mình thường lời nhất.","#D9A05B"],["Cho đi, hưởng thụ",10,"Đi chơi cả nhà, quà cho ba mẹ, giúp người khác. Có hũ này thì đỡ thấy khổ.","#E8C9A0"]];
+const K="sotaycuaan-chiatien-v1",$=id=>document.getElementById(id);
+let st={};try{st=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const fmt=n=>Math.round(n).toLocaleString("vi-VN");
+const num=s=>{const d=String(s).replace(/[^\d]/g,"");return d?+d:0};
+const vnd=n=>(n<0?"-":"")+fmt(Math.abs(n))+" đ";
+const get=(k,d)=>st[k]===undefined?d:st[k];
+$("in").innerHTML=IN.map(g=>`<h3 style="margin:${g[0][0]==="T"?0:"16px"} 0 6px;font-size:14px;color:var(--cam)">${g[0]}</h3>`+g[1].map(x=>`<div class="li"><label for="i_${x[0]}">${x[1]}</label><input type="text" inputmode="numeric" id="i_${x[0]}" data-k="${x[0]}"></div>`).join("")+`<div class="sum"><span>Tổng</span><span id="s_${g[1][0][0][0]}"></span></div>`).join("");
+$("jars").innerHTML=J.map((j,i)=>`<div class="jar"><span class="dot" style="background:${j[3]}"></span><span class="t">${i+1}. ${j[0]}</span><input type="text" inputmode="numeric" id="j${i}" data-k="j${i}" aria-label="Tỷ lệ hũ ${j[0]} (%)"><span class="a" id="ja${i}"></span><span class="d">${j[2]}</span></div>`).join("");
+const all=[...IN.flatMap(g=>g[1].map(x=>[x[0],x[2]])),...J.map((j,i)=>["j"+i,j[1]]),["mo",6],["have",50000000]];
+for(const [k,d] of all){const el=$(k.startsWith("j")?k:(k==="mo"||k==="have")?k:"i_"+k);el.value=fmt(get(k,d));
+  el.addEventListener("input",()=>{st[k]=num(el.value);save();calc()});el.addEventListener("blur",()=>{el.value=fmt(get(k,d))})}
+let sum="";
+function calc(){
+  const v=k=>get(k,all.find(a=>a[0]===k)[1]);
+  const T=g=>IN[g][1].reduce((a,x)=>a+v(x[0]),0);
+  const thu=T(0),ty=T(1),lh=T(2),left=thu-ty-lh,rate=thu?left/thu:0;
+  $("s_l").textContent=vnd(thu);$("s_c").textContent=vnd(ty);$("s_f").textContent=vnd(lh);
+  $("left").textContent=vnd(left);
+  $("rate").textContent=left<0?"Đang chi nhiều hơn thu. Xem lại phần chi linh hoạt trước.":`Để dành được ${Math.round(rate*100)}% tổng thu. `+(rate>=.2?"Từ 20% trở lên là ổn.":rate>=.1?"Được. Thử nhích lên 20%.":"Dưới 10%. Nên rà lại chi tiêu.");
+  const base=Math.max(0,left),pc=J.map((j,i)=>v("j"+i)),tp=pc.reduce((a,b)=>a+b,0);
+  J.forEach((j,i)=>$("ja"+i).textContent=vnd(base*pc[i]/100));
+  $("strip").innerHTML=J.map((j,i)=>`<i style="width:${tp?pc[i]/tp*100:0}%;background:${j[3]}"></i>`).join("");
+  $("tot").textContent=tp===100?"Đã đủ 100%.":`Tổng tỷ lệ đang là ${tp}%. Chỉnh lại cho đúng 100%.`;
+  $("tot").style.color=tp===100?"var(--reu)":"var(--cam)";
+  const need=ty*v("mo"),have=v("have"),miss=Math.max(0,need-have),per=base*pc[0]/100;
+  const m=miss===0?0:per<=0?null:Math.ceil(miss/per);
+  $("ef").innerHTML=[["Chi thiết yếu mỗi tháng",vnd(ty)],["Mức quỹ cần có",vnd(need)],["Còn thiếu",vnd(miss)],["Góp mỗi tháng (từ hũ 1)",vnd(per)],["Số tháng nữa thì đủ",m===0?"Đã đủ":m===null?"Chưa góp được":m+" tháng"]].map(r=>`<div class="kv"><span>${r[0]}</span><b>${r[1]}</b></div>`).join("");
+  $("efb").style.width=(need?Math.min(1,have/need)*100:0)+"%";
+  sum=`Chào An, mình vừa chia tiền nhà mình thử.\nCòn lại mỗi tháng: ${vnd(left)} (${Math.round(rate*100)}% tổng thu).\nQuỹ dự phòng: có ${vnd(have)}, cần ${vnd(need)}`+(m?`, khoảng ${m} tháng nữa thì đủ.`:m===0?", đã đủ.":".")+`\nHũ: `+J.map((j,i)=>`${j[0]} ${pc[i]}%`).join(", ")+".";
+}
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(sum);$("copied").textContent="Đã chép. Mở Messenger và dán vào tin nhắn gửi An."}catch(e){$("copied").textContent=sum}});
+calc();
+}
+</script></body></html>
