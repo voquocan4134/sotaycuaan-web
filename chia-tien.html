@@ -73,9 +73,9 @@ input[type=text],textarea{width:100%;font:16px "Be Vietnam Pro",sans-serif;color
 </div>
 <div class="card">
 <h2>Chia xong rồi thì sao?</h2>
-<p>Bấm "Chép kết quả" rồi nhắn An. Nhà mình cũng chia theo kiểu này mấy năm nay, chỗ nào chưa hợp thì mình nói chuyện thêm.</p>
+<p>Bấm "Gửi kết quả cho An", Messenger sẽ mở sẵn tin nhắn có kết quả của bạn, chỉ cần bấm gửi. Nhà mình cũng chia theo kiểu này mấy năm nay, chỗ nào chưa hợp thì mình nói chuyện thêm.</p>
 <div class="row"><button class="btn alt" id="copy">Chép kết quả</button>
-<a class="btn cam" href="https://m.me/sotaycuaan" target="_blank" rel="noopener">Nhắn An qua Messenger</a></div>
+<a class="btn cam" id="send" href="https://m.me/sotaycuaan" target="_blank" rel="noopener">Gửi kết quả cho An</a></div>
 <p class="mute" id="copied" style="margin-top:10px"></p>
 </div>
 <p class="note">Đôi điều chia sẻ từ cá nhân của mình, mình không khuyến nghị đầu tư gì đâu nhé. Tỷ lệ phù hợp mỗi nhà một khác. Bản 12/2026 · Võ Quốc An.</p>
@@ -115,9 +115,11 @@ function calc(){
   const m=miss===0?0:per<=0?null:Math.ceil(miss/per);
   $("ef").innerHTML=[["Chi thiết yếu mỗi tháng",vnd(ty)],["Mức quỹ cần có",vnd(need)],["Còn thiếu",vnd(miss)],["Góp mỗi tháng (từ hũ 1)",vnd(per)],["Số tháng nữa thì đủ",m===0?"Đã đủ":m===null?"Chưa góp được":m+" tháng"]].map(r=>`<div class="kv"><span>${r[0]}</span><b>${r[1]}</b></div>`).join("");
   $("efb").style.width=(need?Math.min(1,have/need)*100:0)+"%";
-  sum=`Chào An, mình vừa chia tiền nhà mình thử.\nCòn lại mỗi tháng: ${vnd(left)} (${Math.round(rate*100)}% tổng thu).\nQuỹ dự phòng: có ${vnd(have)}, cần ${vnd(need)}`+(m?`, khoảng ${m} tháng nữa thì đủ.`:m===0?", đã đủ.":".")+`\nHũ: `+J.map((j,i)=>`${j[0]} ${pc[i]}%`).join(", ")+".";
+  sum=`Chào An, mình vừa thử chia các khoản trong nhà theo 6 hũ.\nCòn lại mỗi tháng: ${vnd(left)} (${Math.round(rate*100)}% tổng thu).\nQuỹ dự phòng: có ${vnd(have)}, cần ${vnd(need)}`+(m?`, khoảng ${m} tháng nữa thì đủ.`:m===0?", đã đủ.":".")+`\nHũ: `+J.map((j,i)=>`${j[0]} ${pc[i]}%`).join(", ")+".";
 }
 $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(sum);$("copied").textContent="Đã chép. Mở Messenger và dán vào tin nhắn gửi An."}catch(e){$("copied").textContent=sum}});
+$("send").addEventListener("click",()=>{const t=sum;$("send").href="https://m.me/sotaycuaan?text="+encodeURIComponent(t);try{navigator.clipboard.writeText(t).catch(()=>{})}catch(e){}$("copied").textContent="Messenger sẽ mở với tin nhắn điền sẵn. Nếu ô tin nhắn trống, bấm giữ để dán, kết quả đã được chép sẵn."});
+
 calc();
 }
-</script></body></html>
+</script><script data-goatcounter="https://sotaycuaan.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="m.me/sotaycuaan"]');if(!a||!window.goatcounter||!goatcounter.count)return;var p=location.pathname.replace(/\.html$/,"").replace(/^\/+|\/+$/g,"")||"trang-chu";goatcounter.count({path:"nhan-an-"+p,title:"Bấm nhắn An: "+(a.textContent||"").trim().slice(0,40),event:true})})</script></body></html>

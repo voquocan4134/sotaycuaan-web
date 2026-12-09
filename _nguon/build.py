@@ -150,8 +150,15 @@ def page(meta, body):
 <div><h4>Trong sổ</h4><ul><li><a href="qua-tang.html">Kho quà</a></li><li><a href="gioi-thieu.html">Giới thiệu</a></li><li><a href="lien-he.html">Liên hệ</a></li><li><a href="chinh-sach.html">Chính sách</a></li></ul></div>
 <div><h4>Gặp An ở</h4><ul><li><a href="{MSG}" target="_blank" rel="noopener">Messenger</a></li><li><a href="{FB}" target="_blank" rel="noopener">Fanpage</a></li><li><a href="{TT}" target="_blank" rel="noopener">TikTok</a></li></ul></div>
 </div></footer>
+{COUNTER}
 </body></html>
 '''
+
+# Đếm lượt xem không cookie (GoatCounter, Anh đồng ý 09/12). Đếm thêm lượt bấm link Messenger thành sự kiện "nhan-an-<trang>".
+COUNTER = ('<script data-goatcounter="https://sotaycuaan.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'
+           '<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(\'a[href*="m.me/sotaycuaan"]\');'
+           'if(!a||!window.goatcounter||!goatcounter.count)return;var p=location.pathname.replace(/\\.html$/,"").replace(/^\\/+|\\/+$/g,"")||"trang-chu";'
+           'goatcounter.count({path:"nhan-an-"+p,title:"Bấm nhắn An: "+(a.textContent||"").trim().slice(0,40),event:true})})</script>')
 
 
 GIFT_BAR = ('<div style="background:#36452B;padding:8px 16px;font:600 15px/1.4 \'Be Vietnam Pro\',system-ui,sans-serif;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap">'
@@ -188,6 +195,7 @@ def build_gift(g):
         h = h2
     assert not re.search(r"\.xlsx|\.pdf|dropbox\.com|\bExcel\b", h, re.I), "Quà còn nhắc file tải: " + g["file"]
     h = re.sub(r"<title>([^<]*)</title>", lambda m: f"<title>{m.group(1)} · Sổ Tay Của An</title>" if "Sổ Tay" not in m.group(1) else m.group(0), h, count=1)
+    h = h.replace("</body>", COUNTER + "</body>", 1)
     (DIST / f"{g['slug']}.html").write_text(tidy(h), encoding="utf-8")
     return True
 

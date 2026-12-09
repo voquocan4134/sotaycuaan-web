@@ -67,9 +67,9 @@ details.st summary::-webkit-details-marker{display:none}
 <div class="card" id="notes"></div>
 <div class="card">
 <h2>Tra xong vẫn còn chỗ chưa hiểu?</h2>
-<p>Bấm "Chép ghi chép" rồi nhắn An, gửi kèm số tờ, số thửa hoặc ảnh chụp bản đồ bạn tra được. Mình xem cùng trên bản đồ quy hoạch đã công bố công khai và nói bạn nghe mình thấy gì. Mình không môi giới và không nhận xét "khu nào sắp lên".</p>
+<p>Bấm "Gửi kết quả cho An", Messenger sẽ mở sẵn tin nhắn có ghi chép của bạn. Gửi kèm số tờ, số thửa hoặc ảnh chụp bản đồ bạn tra được. Mình xem cùng trên bản đồ quy hoạch đã công bố công khai và nói bạn nghe mình thấy gì. Mình không môi giới và không nhận xét "khu nào sắp lên".</p>
 <div class="row"><button class="btn alt" id="copy">Chép ghi chép</button>
-<a class="btn cam" href="https://m.me/sotaycuaan" target="_blank" rel="noopener">Nhắn An qua Messenger</a></div>
+<a class="btn cam" id="send" href="https://m.me/sotaycuaan" target="_blank" rel="noopener">Gửi kết quả cho An</a></div>
 <p class="mute" id="copied" style="margin-top:10px"></p>
 </div>
 <p class="note"><b>Nguồn và lưu ý.</b> Thông tin về cổng tra cứu và thủ tục được kiểm tra theo các nguồn công khai đến 12/2026: Luật Quy hoạch đô thị và nông thôn số 47/2024/QH15 (hiệu lực 01/7/2025); hướng dẫn tra cứu quy hoạch TP.HCM của Công ty Luật NH Legal (cập nhật 10/2026); bài "Cách tra cứu thửa đất online mới nhất năm 2026" trên báo Tuổi Trẻ (01/2026). Cổng GIS đang chạy thử, dữ liệu còn được bổ sung. Kết quả tra trên bản đồ chỉ để tham khảo, không thay cho văn bản của cơ quan nhà nước. Chia sẻ cá nhân, không phải tư vấn pháp lý. Bản 12/2026 · Võ Quốc An.</p>
@@ -101,12 +101,15 @@ function paint(){
   $("prog").textContent=`Đã kiểm ${ok}/8 bước`+(q?`, ${q} bước chưa chắc. Bước chưa chắc thì chưa xuống cọc vội.`:ok===8?". Đủ 8 bước rồi, giờ mới tính chuyện cọc.":".");
 }
 document.addEventListener("click",e=>{const b=e.target.closest(".mark button");if(!b)return;const i=b.dataset.i;st.m[i]=st.m[i]===b.dataset.v?"":b.dataset.v;save();paint()});
-$("copy").addEventListener("click",async()=>{
+function noteTxt(){
   const lines=N.filter(f=>(st.n[f[0]]||"").trim()).map(f=>`${f[1].split(" (")[0]}: ${st.n[f[0]].trim()}`);
   const chua=S.map((s,i)=>st.m[i]==="q"?s[0]:null).filter(Boolean);
   const txt=`Chào An, mình đang xem một lô đất, nhờ An xem giúp.\n`+(lines.length?lines.join("\n"):"(chưa ghi thông tin lô đất)")+(chua.length?`\nCòn chưa chắc: ${chua.join("; ")}.`:"");
+  return txt}
+$("copy").addEventListener("click",async()=>{const txt=noteTxt();
   try{await navigator.clipboard.writeText(txt);$("copied").textContent="Đã chép. Mở Messenger và dán vào tin nhắn gửi An."}catch(e){$("copied").textContent=txt}
 });
 paint();
+$("send").addEventListener("click",()=>{const t=noteTxt();$("send").href="https://m.me/sotaycuaan?text="+encodeURIComponent(t);try{navigator.clipboard.writeText(t).catch(()=>{})}catch(e){}$("copied").textContent="Messenger sẽ mở với tin nhắn điền sẵn. Nếu ô tin nhắn trống, bấm giữ để dán, kết quả đã được chép sẵn."});
 }
-</script></body></html>
+</script><script data-goatcounter="https://sotaycuaan.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="m.me/sotaycuaan"]');if(!a||!window.goatcounter||!goatcounter.count)return;var p=location.pathname.replace(/\.html$/,"").replace(/^\/+|\/+$/g,"")||"trang-chu";goatcounter.count({path:"nhan-an-"+p,title:"Bấm nhắn An: "+(a.textContent||"").trim().slice(0,40),event:true})})</script></body></html>
