@@ -49,6 +49,38 @@ LOGO = '<svg viewBox="0 0 30 34" aria-hidden="true"><rect x="3" y="1" width="26"
 NAV = [("index", "Trang chủ", "index.html"), ("qua-tang", "Kho quà", "qua-tang.html"),
        ("gioi-thieu", "Giới thiệu", "gioi-thieu.html"), ("lien-he", "Liên hệ", "lien-he.html")]
 
+import datetime
+TODAY = datetime.date.today().isoformat()
+PERSON = {"@type": "Person", "@id": DOMAIN + "/#an", "name": "Võ Quốc An", "alternateName": "An",
+          "description": "Làm quy hoạch đô thị, viết về chuyện tiền, chuyện đất, chuyện sống tuổi 40.",
+          "url": DOMAIN + "/gioi-thieu", "image": DOMAIN + "/assets/an.jpg",
+          "knowsAbout": ["Quy hoạch đô thị", "Quản lý tài chính gia đình", "Đầu tư dài hạn"],
+          "address": {"@type": "PostalAddress", "addressLocality": "TP. Hồ Chí Minh", "addressCountry": "VN"},
+          "sameAs": [FB, TT]}
+SITE = {"@type": "WebSite", "@id": DOMAIN + "/#site", "url": DOMAIN + "/", "name": "Sổ Tay Của An",
+        "alternateName": "sotaycuaan", "inLanguage": "vi-VN", "publisher": {"@id": DOMAIN + "/#an"}}
+LINKS = ["qua-tang", "gioi-thieu", "lien-he", "chinh-sach"] + [g["slug"] for g in GIFTS]
+
+
+def jsonld(*items):
+    return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": list(items)}, ensure_ascii=False) + "</script>"
+
+
+def crumbs(name, slug):
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": DOMAIN + "/"},
+        {"@type": "ListItem", "position": 2, "name": name, "item": f"{DOMAIN}/{slug}"}]}
+
+
+def tidy(h):
+    """Đường dẫn gọn (không .html) và tuyệt đối, để trang 404 ở đường dẫn sâu vẫn đủ ảnh, css."""
+    h = h.replace('href="index.html"', 'href="/"')
+    for k in LINKS:
+        h = h.replace(f'href="{k}.html"', f'href="/{k}"')
+    h = re.sub(r'(href|src)="(assets/|favicon\.svg)', r'\1="/\2', h)
+    h = h.replace("url(assets/", "url(/assets/")
+    return h
+
 
 def gift_cards(limit=None):
     out = []
@@ -66,22 +98,39 @@ def page(meta, body):
     url = DOMAIN + ("/" if path == "index" else f"/{path}")
     nav = "".join(f'<a href="{h}"{" aria-current=page" if k == meta.get("nav") else ""}>{t}</a>' for k, t, h in NAV)
     title = meta["title"] if path == "index" else f'{meta["title"]} · Sổ Tay Của An'
+    robots = "noindex" if path == "404" else "index,follow,max-image-preview:large"
+    if path == "index":
+        ld = jsonld(SITE, PERSON, {"@type": "WebPage", "@id": url, "url": url, "name": title, "isPartOf": {"@id": DOMAIN + "/#site"}, "about": {"@id": DOMAIN + "/#an"}, "inLanguage": "vi-VN"})
+    elif path == "gioi-thieu":
+        ld = jsonld(PERSON, {"@type": "ProfilePage", "url": url, "name": title, "mainEntity": {"@id": DOMAIN + "/#an"}, "isPartOf": {"@id": DOMAIN + "/#site"}}, crumbs(meta["title"], path))
+    elif path == "qua-tang":
+        ld = jsonld({"@type": "CollectionPage", "url": url, "name": title, "isPartOf": {"@id": DOMAIN + "/#site"}, "hasPart": [{"@type": "WebApplication", "name": g["ten"], "url": f"{DOMAIN}/{g['slug']}"} for g in GIFTS]}, crumbs(meta["title"], path))
+    elif path == "404":
+        ld = ""
+    else:
+        ld = jsonld({"@type": "WebPage", "url": url, "name": title, "isPartOf": {"@id": DOMAIN + "/#site"}}, crumbs(meta["title"], path))
     desc = html.escape(meta["desc"], quote=True)
     return f'''<!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
-<meta name="claude:search" content="{html.escape(meta.get("search", meta["desc"]), quote=True)}">
 <meta name="description" content="{desc}">
+<meta name="robots" content="{robots}">
+<meta name="author" content="Võ Quốc An">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website"><meta property="og:locale" content="vi_VN">
 <meta property="og:site_name" content="Sổ Tay Của An">
 <meta property="og:title" content="{html.escape(title, quote=True)}"><meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{DOMAIN}/assets/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sổ Tay Của An: chuyện tiền, chuyện đất, chuyện sống tuổi 40">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#36452B">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+{ld}
 <link rel="preload" href="assets/fonts/bvp-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 </head><body>
@@ -120,13 +169,15 @@ def build_gift(g):
         return False
     h = src.read_text(encoding="utf-8")
     h = re.sub(r'<link rel="preconnect"[^>]*>', "", h)
+    h = re.sub(r'<meta name="claude:search"[^>]*>\s*', "", h)
     h = re.sub(r'<link href="https://fonts\.googleapis\.com[^>]*>', FONT_FACE, h)
     url = f"{DOMAIN}/{g['slug']}"
     extra = (f'<meta name="description" content="{html.escape(g["mo"], quote=True)}"><link rel="canonical" href="{url}">'
              f'<meta property="og:type" content="website"><meta property="og:site_name" content="Sổ Tay Của An">'
              f'<meta property="og:title" content="{html.escape(g["ten"], quote=True)}"><meta property="og:description" content="{html.escape(g["mo"], quote=True)}">'
              f'<meta property="og:url" content="{url}"><meta property="og:image" content="{DOMAIN}/assets/og.jpg"><meta name="twitter:card" content="summary_large_image">'
-             '<link rel="icon" href="favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#36452B">')
+             '<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><meta name="theme-color" content="#36452B"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="Võ Quốc An">'
+             + jsonld({"@type": "WebApplication", "name": g["ten"], "url": url, "description": g["mo"], "applicationCategory": "FinanceApplication" if g["nhom"] == "Chuyện tiền" else "ReferenceApplication", "operatingSystem": "Mọi trình duyệt", "inLanguage": "vi-VN", "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "author": {"@id": DOMAIN + "/#an"}, "isPartOf": {"@id": DOMAIN + "/#site"}}, crumbs(g["ten"], g["slug"])))
     h = h.replace("</title>", "</title>" + extra, 1) if 'rel="canonical"' not in h else h
     h = re.sub(r"(<body[^>]*>)", r"\1" + GIFT_BAR, h, count=1)
     assert "m.me/sotaycuaan" in h, "Quà thiếu nút Messenger: " + g["file"]
@@ -136,7 +187,8 @@ def build_gift(g):
         print("  đã gỡ đoạn có link tải file trong", g["file"])
         h = h2
     assert not re.search(r"\.xlsx|\.pdf|dropbox\.com|\bExcel\b", h, re.I), "Quà còn nhắc file tải: " + g["file"]
-    (DIST / f"{g['slug']}.html").write_text(h, encoding="utf-8")
+    h = re.sub(r"<title>([^<]*)</title>", lambda m: f"<title>{m.group(1)} · Sổ Tay Của An</title>" if "Sổ Tay" not in m.group(1) else m.group(0), h, count=1)
+    (DIST / f"{g['slug']}.html").write_text(tidy(h), encoding="utf-8")
     return True
 
 
@@ -155,13 +207,13 @@ def main():
         m = re.match(r"<!--(.*?)-->\s*", raw, re.S)
         meta = json.loads(m.group(1))
         body = raw[m.end():].replace("{{GIFTS}}", gift_cards()).replace("{{MSG}}", MSG).replace("{{FB}}", FB).replace("{{TT}}", TT).replace("{{MSG_ICON}}", MSG_ICON).replace("{{UPDATED}}", UPDATED)
-        (DIST / f'{meta["path"]}.html').write_text(page(meta, body), encoding="utf-8")
+        (DIST / f'{meta["path"]}.html').write_text(tidy(page(meta, body)), encoding="utf-8")
         if meta["path"] != "404":
             urls.append("/" if meta["path"] == "index" else "/" + meta["path"])
     for g in GIFTS:
         if build_gift(g):
             urls.append("/" + g["slug"])
-    sm = "".join(f"<url><loc>{DOMAIN}{u}</loc></url>" for u in urls)
+    sm = "".join(f"<url><loc>{DOMAIN}{u}</loc><lastmod>{TODAY}</lastmod></url>" for u in urls)
     (DIST / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n', encoding="utf-8")
     print("Xong:", len(list(DIST.rglob("*"))), "file trong", DIST)
 
