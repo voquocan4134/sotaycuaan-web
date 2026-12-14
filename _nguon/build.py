@@ -32,9 +32,19 @@ GIFTS = [
          ten="Bảng chia tiền gia đình", meta="Nhập thu nhập · trang tự chia 6 hũ",
          mo="Chia lương thành 6 hũ có tên, tính luôn quỹ dự phòng cho nhà có con đi học. Làm ngay trên điện thoại.",
          kw="BẢNG CHIA TIỀN", icon="jars"),
+    dict(slug="bac-thang", file="gui-luong-bac-thang.html", nhom="Chuyện tiền", mau="t1",
+         ten="Gửi lương theo bậc thang 12 sổ", meta="Nhập lương, lãi suất · trang xếp lịch 12 sổ",
+         mo="Xếp lịch gửi lương thành 12 sổ xoay vòng, tháng nào cũng có sổ đáo hạn kèm tiền lãi. Làm ngay trên điện thoại.",
+         kw="", icon="stairs"),
 ]
 
+def kwline(g):
+    return f'<span class="mute" style="font-size:14px;color:var(--mute)">Hoặc nhắn An chữ <span class="kw">{g["kw"]}</span>.</span>' if g.get("kw") else ""
+
+
 ICONS = {
+ "stairs": '<svg viewBox="0 0 300 120" aria-hidden="true">' + "".join(
+     f'<rect x="{42+i*18}" y="{100-i*7}" width="16" height="{12+i*7}" rx="2" fill="{"#C2693A" if i==11 else ("#36452B" if i%2 else "#8FA57A")}"/>' for i in range(12)) + '</svg>',
  "gauge": '<svg viewBox="0 0 300 120" aria-hidden="true"><g transform="translate(150 108)"><path d="M-80 0A80 80 0 0 1-56.6-56.6" stroke="#C2693A" stroke-width="16" fill="none"/><path d="M-53 -59.6A80 80 0 0 1 0-80" stroke="#D9A05B" stroke-width="16" fill="none"/><path d="M4-80A80 80 0 0 1 56.6-56.6" stroke="#8FA57A" stroke-width="16" fill="none"/><path d="M59.6-53A80 80 0 0 1 80 0" stroke="#36452B" stroke-width="16" fill="none"/><line x1="0" y1="0" x2="38" y2="-52" stroke="currentColor" stroke-width="5" stroke-linecap="round" style="color:var(--reu)"/><circle r="8" fill="var(--reu)"/></g></svg>',
  "check": '<svg viewBox="0 0 300 120" aria-hidden="true"><rect x="70" y="14" width="160" height="96" rx="8" fill="#FBF7EC" stroke="#CFC5A8"/>' + "".join(
      f'<rect x="84" y="{26+i*20}" width="12" height="12" rx="3" fill="{"#36452B" if i<3 else "none"}" stroke="#36452B" stroke-width="2"/><rect x="104" y="{29+i*20}" width="{100-i*12}" height="6" rx="3" fill="#CFC5A8"/>' for i in range(4)) + '<path d="M196 60l22 22M218 60l-22 22" stroke="#C2693A" stroke-width="0"/><circle cx="212" cy="86" r="16" fill="#C2693A"/><path d="M204 86l6 6 10-12" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>',
@@ -88,7 +98,7 @@ def gift_cards(limit=None):
         out.append(f'''<article class="qua">{ICONS[g["icon"]]}
 <h3>{g["ten"]}</h3>
 <p class="meta">{g["nhom"]} · {g["meta"]}</p>
-<p>{g["mo"]} <span class="mute" style="font-size:14px;color:var(--mute)">Hoặc nhắn An chữ <span class="kw">{g["kw"]}</span>.</span></p>
+<p>{g["mo"]} {kwline(g)}</p>
 <a class="btn sm line" href="{g["slug"]}.html">Mở công cụ</a></article>''')
     return "\n".join(out)
 
