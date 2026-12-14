@@ -53,39 +53,42 @@ tr.yr td{background:var(--soft);font-weight:700;color:var(--reu);font-size:14px}
 </style></head><body><div style="background:#36452B;padding:8px 16px;font:600 15px/1.4 'Be Vietnam Pro',system-ui,sans-serif;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap"><a href="/" style="color:#F6F0E1;text-decoration:none;padding:6px 0">‹ Sổ Tay Của An</a><a href="/qua-tang" style="color:#E8B48F;text-decoration:none;padding:6px 0">Xem các quà khác</a></div>
 <div class="wrap">
 <p class="brand">Sổ Tay Của An · Dành riêng cho bạn</p>
-<h1>Đang có sẵn một khoản: chia thành sổ xoay vòng</h1>
-<p>Ý tưởng: tách quỹ dự phòng ra trước. Phần còn lại chia thành nhiều sổ với kỳ hạn từ 1 đến 12 tháng, để tháng nào cũng có sổ đáo hạn ngay từ đầu. Sổ nào đáo hạn thì gửi lại kỳ hạn 12 tháng. Sau 12 tháng, toàn bộ khoản tiền đã thành vòng 12 tháng, tháng nào cũng có sổ về.</p>
+<h1>Đang có sẵn một khoản: chia sổ xoay vòng</h1>
+<p>Ý tưởng: tách quỹ dự phòng ra trước. Phần còn lại chia thành vài sổ với kỳ hạn khác nhau để sớm có sổ đáo hạn đều đặn. Sổ nào đáo hạn thì gửi lại kỳ hạn 12 tháng. Sau 12 tháng, cả khoản tiền đã vào vòng 12 tháng.</p>
 <div class="card">
-<div class="li"><label for="tot">Tổng số tiền đang có</label><input type="text" inputmode="numeric" id="tot"></div>
+<div class="li"><label for="tot">Số tiền muốn chia sổ</label><input type="text" inputmode="numeric" id="tot"></div>
 <div class="li"><label for="exp">Chi tiêu thiết yếu mỗi tháng</label><input type="text" inputmode="numeric" id="exp"></div>
-<div class="li"><label for="em">Quỹ dự phòng giữ riêng (số tháng chi tiêu)</label><input type="text" inputmode="numeric" id="em"></div>
+<div class="li"><label for="em">Quỹ dự phòng giữ riêng (số tháng chi tiêu, đã có rồi thì để 0)</label><input type="text" inputmode="numeric" id="em"></div>
+<div class="li"><label for="mn">Chỉ dùng kỳ hạn từ (tháng) trở lên</label><select id="mn"></select></div>
 <div class="li"><label for="start">Tháng bắt đầu</label><select id="start"></select></div>
-<p style="margin:8px 0 6px;font-size:15px">Mỗi kỳ hạn chia mấy sổ</p>
-<div class="seg" id="seg"><button data-n="1">1 sổ</button><button data-n="2">2 sổ</button><button data-n="3">3 sổ</button></div>
-<p class="mute" style="margin:8px 0 0">Chọn 3 sổ và mở vào ngày 01, 11, 21 thì sổ đáo hạn đúng nhịp đó, như cách An đang gửi.</p>
+<p class="mute" style="margin:8px 0 0">Mỗi kỳ hạn chọn ra gửi 1 sổ lớn, gửi luôn trong cùng một ngày, không cần chia nhỏ hay chờ tới ngày 01, 11, 21. Gửi online thì rút được một phần gốc khi cần, nên một sổ lớn đã đủ linh hoạt. Chỉ khi ngân hàng của bạn không cho rút một phần gốc thì mới nên chia nhỏ thêm.</p>
 </div>
-<details class="card"><summary style="cursor:pointer;font-weight:700;color:var(--reu);min-height:28px">Lãi suất theo kỳ hạn (bấm để sửa theo ngân hàng của bạn)</summary>
-<div class="rates" id="rates" style="margin-top:12px"></div></details>
 <div class="card">
-<p class="mute" style="margin:0">Mỗi sổ khoảng</p>
-<div class="big" id="per"></div>
-<p style="margin:6px 0 12px" id="pertxt"></p>
+<h2>Lãi suất từng kỳ hạn của ngân hàng bạn</h2>
+<p class="mute">Mở ứng dụng ngân hàng, xem bảng lãi gửi online rồi điền vào. Nhiều ngân hàng có kỳ lãi cao xen kẽ kỳ lãi rất thấp, kỳ nào lãi thấp thì bỏ qua. Số có sẵn là một bảng lãi thực tế để làm ví dụ.</p>
+<div class="rates" id="rates"></div>
+</div>
+<div class="card">
+<p class="mute" style="margin:0">Nên gửi các kỳ hạn</p>
+<div class="big" id="pick"></div>
+<p style="margin:6px 0 12px" id="picktxt"></p>
 <div id="kv"></div>
 </div>
 <h2 style="margin-top:26px">Lịch mở sổ</h2>
-<div class="card" style="padding:10px 14px"><table><thead><tr><th>Kỳ hạn</th><th>Đáo hạn</th><th class="r">Tổng nhóm sổ</th><th class="r">Lãi 12 tháng đầu</th></tr></thead><tbody id="tb"></tbody></table>
+<div class="card" style="padding:10px 14px"><table><thead><tr><th>Kỳ hạn</th><th>Đáo hạn</th><th class="r">Số tiền</th><th class="r">Lãi 12 tháng đầu</th></tr></thead><tbody id="tb"></tbody></table>
 <p class="mute" style="margin:8px 0 0">"Lãi 12 tháng đầu" gồm lãi kỳ đầu và lãi phần thời gian còn lại sau khi gửi lại 12 tháng.</p></div>
 <div class="card">
-<h2>So với gửi hết một sổ 12 tháng</h2>
+<h2>So 3 cách gửi trong 12 tháng đầu</h2>
 <div id="cmp"></div>
-<ul style="margin:12px 0 0"><li>Chia sổ xoay vòng ngay: năm đầu lãi thấp hơn một chút, vì sổ kỳ hạn ngắn có lãi suất thấp hơn. Bù lại, ngay từ tháng đầu tháng nào cũng có sổ đáo hạn, cần tiền không phải rút trước hạn.</li>
-<li>Gửi hết 12 tháng một lần: lãi năm đầu cao nhất. Cần tiền thì rút một phần gốc, phần rút chỉ được lãi không kỳ hạn. Đến khi đáo hạn cả khoản về cùng lúc, lúc đó mới chia ra.</li></ul>
+<ul style="margin:12px 0 0"><li>Chỉ gửi kỳ lãi cao: lãi gần bằng gửi hết 12 tháng, mà vẫn có sổ về đều hơn.</li>
+<li>Chia đều mọi kỳ hạn: nghe thì đều đặn, nhưng dính các kỳ lãi thấp nên mất lãi nhiều nhất.</li>
+<li>Gửi hết 12 tháng một lần: lãi năm đầu cao nhất, nhưng cả khoản về cùng lúc. Cần tiền thì rút một phần gốc, phần rút chỉ được lãi không kỳ hạn.</li></ul>
 </div>
 <div class="card">
 <h2>Vài điều nên nhớ</h2>
 <ul style="margin:0"><li>Quỹ dự phòng An gửi sổ 12 tháng riêng, chỉ rút khi có sự cố. Không có chuyện gì thì tiền dự phòng vẫn sinh lãi.</li>
-<li>Lương mỗi tháng vẫn gửi thêm sổ mới như bình thường, vòng sổ sẽ dày dần.</li>
-<li>Cần tiền gấp: có sổ chỉ còn vài ngày là đáo hạn thì chờ, còn không thì rút từ sổ vừa gửi gần nhất, vì sổ mới gửi mất ít lãi nhất khi rút trước hạn.</li></ul>
+<li>Những tháng chưa có sổ về sẽ được lấp dần bằng tiền lương gửi sổ 12 tháng vào ngày 01, 11, 21 hằng tháng. Nhịp 01, 11, 21 là cho tiền lương, còn khoản có sẵn thì gửi luôn một lần.</li>
+<li>Cần tiền gấp: có sổ chỉ còn vài ngày là đáo hạn thì chờ, còn không thì rút một phần gốc vừa đủ dùng, phần còn lại vẫn giữ lãi theo kỳ hạn.</li></ul>
 </div>
 <div class="card">
 <h2>Tính xong rồi thì sao?</h2>
@@ -96,9 +99,7 @@ tr.yr td{background:var(--soft);font-weight:700;color:var(--reu);font-size:14px}
 </div>
 <p class="note">Lãi suất có sẵn chỉ là ví dụ theo mức phổ biến khi gửi online tháng 12/2026; mỗi ngân hàng mỗi khác và thay đổi theo thời gian, bạn điền mức của ngân hàng mình dùng. Trang tính lãi đơn, chưa tính lãi nhập gốc. Đôi điều chia sẻ từ cá nhân của mình, mình không khuyến nghị đầu tư gì đâu nhé. Bản 12/2026 · Võ Quốc An.</p>
 </div>
-<script>
-{
-const $=id=>document.getElementById(id);
+<script>const $=id=>document.getElementById(id);
 const fmt=n=>Math.round(n).toLocaleString("vi-VN"),vnd=n=>fmt(n)+" đ",tr=n=>(n/1e6).toLocaleString("vi-VN",{maximumFractionDigits:1})+" tr";
 const num=s=>{const d=String(s).replace(/[^\d]/g,"");return d?+d:0};
 const dec=s=>{const v=parseFloat(String(s).replace(",","."));return isFinite(v)?v:0};
@@ -115,24 +116,30 @@ function bindMonth(id,st,k,K,cb){const el=$(id);el.innerHTML=months.map(o=>`<opt
 let SUM="";
 $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(SUM);$("copied").textContent="Đã chép. Mở Messenger và dán vào tin nhắn gửi An."}catch(e){$("copied").textContent=SUM}});
 $("send").addEventListener("click",()=>{$("send").href="https://m.me/sotaycuaan?text="+encodeURIComponent(SUM);try{navigator.clipboard.writeText(SUM).catch(()=>{})}catch(e){}$("copied").textContent="Messenger sẽ mở với tin nhắn điền sẵn. Nếu ô tin nhắn trống, bấm giữ để dán, kết quả đã được chép sẵn."});
-const K="sotaycuaan-cosan-v1";const R0=[4.5,4.5,4.5,4.5,4.5,6.3,6.3,6.3,6.3,6.3,6.3,6.5];
-let st=load(K,{tot:300000000,exp:20000000,em:6,start:"",n:3,r:R0.slice()});
+const K="sotaycuaan-cosan-v3";const R0=[2.2,2.2,2.2,2.2,2.2,7,2.8,2.8,7.2,2.8,2.8,7.4];
+let st=load(K,{tot:130000000,exp:20000000,em:0,mn:4,start:"",n:1,r:R0.slice()});
+$("mn").innerHTML=Array.from({length:12},(_,i)=>`<option value="${i+1}">${i+1} tháng</option>`).join("");$("mn").value=st.mn;
+$("mn").addEventListener("change",()=>{st.mn=+$("mn").value;store(K,st);calc()});
 $("rates").innerHTML=st.r.map((v,i)=>`<div><label for="r${i}">${i+1} tháng (%)</label><input type="text" inputmode="decimal" id="r${i}"></div>`).join("");
 st.r.forEach((v,i)=>{const el=$("r"+i);el.value=String(v).replace(".",",");el.addEventListener("input",()=>{st.r[i]=dec(el.value);store(K,st);calc()})});
 function calc(){
-  paintSeg("seg",st.n);const n=st.n,r=st.r.map(x=>x/100),r12=r[11];
-  const quy=Math.min(st.tot,st.exp*st.em),part=Math.max(0,st.tot-quy),so=12*n,per=so?Math.floor(part/so/100000)*100000:0,le=part-per*so;
+  const n=1,r=st.r.map(x=>x/100),r12=r[11],mn=Math.min(st.mn,12);
+  const quy=Math.min(st.tot,st.exp*st.em),part=Math.max(0,st.tot-quy);
+  const range=[];for(let k=mn;k<=12;k++)range.push(k);
+  const pick=range.filter(k=>k===12||r[k-1]>=0.85*r12);
+  const y1=ks=>{const g=part/ks.length;return ks.reduce((a,k)=>a+g*(r[k-1]*k+r12*(12-k))/12,0)};
+  const so=pick.length*n,per=so?Math.floor(part/so/100000)*100000:0,le=part-per*so;
   let rows="",ln=0;
-  for(let k=1;k<=12;k++){const g=per*n+(k===12?le:0),l=g*(r[k-1]*k+r12*(12-k))/12;ln+=l;
+  for(const k of pick){const g=per*n+(k===12?le:0),l=g*(r[k-1]*k+r12*(12-k))/12;ln+=l;
     rows+=`<tr><td style="white-space:nowrap">${k} tháng</td><td>${addM(st.start,k)}</td><td class="r">${vnd(g)}</td><td class="r">${vnd(l)}</td></tr>`}
-  const l1=part*r12;
-  $("tb").innerHTML=rows;$("per").textContent=vnd(per);
-  $("pertxt").textContent=`Mở ${so} sổ, mỗi kỳ hạn từ 1 đến 12 tháng ${n} sổ.`+(le>0?` Phần lẻ ${vnd(le)} gộp vào nhóm sổ 12 tháng.`:"");
-  $("kv").innerHTML=[["Quỹ dự phòng (sổ 12 tháng riêng)",vnd(quy)],["Phần chia sổ xoay vòng",vnd(part)],["Tháng đầu tiên có sổ đáo hạn",addM(st.start,1)],["Lãi quỹ dự phòng mỗi năm",vnd(quy*r12)]].map(x=>`<div class="kv"><span>${x[0]}</span><b>${x[1]}</b></div>`).join("");
-  $("cmp").innerHTML=[["Chia sổ xoay vòng: lãi 12 tháng đầu",vnd(ln)],["Gửi hết một sổ 12 tháng: lãi 12 tháng đầu",vnd(l1)],["Chia sổ ít hơn khoảng",vnd(l1-ln)]].map(x=>`<div class="kv"><span>${x[0]}</span><b>${x[1]}</b></div>`).join("");
-  SUM=`Chào An, mình đang có một khoản và muốn chia thành sổ xoay vòng 12 tháng.\nTổng ${vnd(st.tot)}, giữ quỹ dự phòng ${vnd(quy)}, chia ${so} sổ, mỗi sổ khoảng ${vnd(per)}.\nMình muốn hỏi thêm cách làm cho hợp.`;
+  const skip=range.filter(k=>!pick.includes(k));
+  $("tb").innerHTML=rows;$("pick").textContent=pick.join(", ")+" tháng";
+  $("picktxt").textContent=`Gửi luôn ${so} sổ lớn trong cùng một ngày, mỗi sổ khoảng ${vnd(per)}.`+(le>0?` Phần lẻ ${vnd(le)} gộp vào nhóm 12 tháng.`:"")+(skip.length?` Bỏ qua kỳ ${skip.join(", ")} tháng vì lãi thấp hơn hẳn kỳ 12 tháng.`:"");
+  $("kv").innerHTML=[["Quỹ dự phòng (sổ 12 tháng riêng)",vnd(quy)],["Phần chia sổ",vnd(part)],["Các tháng có sổ về",pick.map(k=>addM(st.start,k)).join(", ")]].map(x=>`<div class="kv"><span>${x[0]}</span><b style="white-space:normal">${x[1]}</b></div>`).join("");
+  const eq=y1(range),all=part*r12;
+  $("cmp").innerHTML=[["Chỉ gửi kỳ lãi cao ("+pick.join(", ")+" tháng)",vnd(ln)],["Chia đều mọi kỳ từ "+mn+" đến 12 tháng",vnd(eq)],["Gửi hết một sổ 12 tháng",vnd(all)]].map(x=>`<div class="kv"><span>${x[0]}</span><b>${x[1]}</b></div>`).join("");
+  SUM=`Chào An, mình đang có một khoản và muốn chia thành sổ xoay vòng 12 tháng.\nSố tiền ${vnd(st.tot)}, phần chia sổ ${vnd(part)}, dự tính gửi kỳ ${pick.join(", ")} tháng.\nMình muốn hỏi thêm cách làm cho hợp.`;
 }
-bindMoney("tot",st,"tot",K,calc);bindMoney("exp",st,"exp",K,calc);bindMoney("em",st,"em",K,calc);bindMonth("start",st,"start",K,calc);bindSeg("seg",st,"n",K,calc);calc();
-
-}
-</script><script data-goatcounter="https://sotaycuaan.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="m.me/sotaycuaan"]');if(!a||!window.goatcounter||!goatcounter.count)return;var p=location.pathname.replace(/\.html$/,"").replace(/^\/+|\/+$/g,"")||"trang-chu";goatcounter.count({path:"nhan-an-"+p,title:"Bấm nhắn An: "+(a.textContent||"").trim().slice(0,40),event:true})})</script></body></html>
+bindMoney("tot",st,"tot",K,calc);bindMoney("exp",st,"exp",K,calc);bindMoney("em",st,"em",K,calc);bindMonth("start",st,"start",K,calc);calc();
+</script>
+<script data-goatcounter="https://sotaycuaan.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="m.me/sotaycuaan"]');if(!a||!window.goatcounter||!goatcounter.count)return;var p=location.pathname.replace(/\.html$/,"").replace(/^\/+|\/+$/g,"")||"trang-chu";goatcounter.count({path:"nhan-an-"+p,title:"Bấm nhắn An: "+(a.textContent||"").trim().slice(0,40),event:true})})</script></body></html>
