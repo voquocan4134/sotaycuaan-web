@@ -138,7 +138,7 @@ function calc(){
   $("kv").innerHTML=[["Quỹ dự phòng (sổ 12 tháng riêng)",vnd(quy)],["Phần chia sổ",vnd(part)],["Các tháng có sổ về",pick.map(k=>addM(st.start,k)).join(", ")]].map(x=>`<div class="kv"><span>${x[0]}</span><b style="white-space:normal">${x[1]}</b></div>`).join("");
   const eq=y1(range),all=part*r12;
   $("cmp").innerHTML=[["Chỉ gửi kỳ lãi cao ("+pick.join(", ")+" tháng)",vnd(ln)],["Chia đều mọi kỳ từ "+mn+" đến 12 tháng",vnd(eq)],["Gửi hết một sổ 12 tháng",vnd(all)]].map(x=>`<div class="kv"><span>${x[0]}</span><b>${x[1]}</b></div>`).join("");
-  SUM=`Chào An, mình đang có một khoản và muốn chia thành sổ xoay vòng 12 tháng.\nSố tiền ${vnd(st.tot)}, phần chia sổ ${vnd(part)}, dự tính gửi kỳ ${pick.join(", ")} tháng.\nMình muốn hỏi thêm cách làm cho hợp.`;
+  SUM=`Chào An, mình đang có một khoản, muốn chia ra vài sổ lớn rồi xoay vòng 12 tháng.\nSố tiền ${vnd(st.tot)}, phần chia sổ ${vnd(part)}, dự tính gửi kỳ ${pick.join(", ")} tháng.\nMình muốn hỏi thêm cách làm cho hợp.`;
 }
 bindMoney("tot",st,"tot",K,calc);bindMoney("exp",st,"exp",K,calc);bindMoney("em",st,"em",K,calc);bindMonth("start",st,"start",K,calc);calc();
 </script>
