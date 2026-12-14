@@ -40,7 +40,7 @@ select{width:100%;font:16px "Be Vietnam Pro",sans-serif;color:var(--ink);backgro
 .seg button{min-height:44px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink);font:600 16px "Be Vietnam Pro",sans-serif;cursor:pointer}
 .seg button.on{background:var(--reu);border-color:var(--reu);color:var(--onreu)}
 .kv{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.kv:first-of-type{border-top:0}
-.kv b{color:var(--reu);text-align:right}
+.kv b{white-space:nowrap;color:var(--reu);text-align:right}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:6px 4px;border-bottom:1.5px solid var(--line)}
 td{padding:9px 4px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -52,14 +52,12 @@ td.r,th.r{text-align:right;white-space:nowrap}
 <p class="brand">Sổ Tay Của An · Tư duy tiền bạc</p>
 <h1>Gửi lương theo bậc thang 12 sổ</h1>
 <div class="fig"><svg id="stairs" role="img" aria-label="12 sổ tiết kiệm xếp thành bậc thang, mỗi tháng một sổ tới hạn"></svg></div>
-<p>Cách nhà mình đang làm: lương về là gửi vào sổ 12 tháng, chia thành vài sổ nhỏ. Sau một năm, tháng nào cũng có sổ đáo hạn, kèm theo tiền lãi. Lương tháng đó lại gửi tiếp thành sổ mới, còn tiền từ sổ đáo hạn thì lấy ra dùng. Bạn nhập số của mình bên dưới, trang tự xếp lịch.</p>
+<p>Cách nhà mình đang làm: lương về là gửi hết vào một sổ 12 tháng. Sau một năm, tháng nào cũng có sổ đáo hạn, kèm theo tiền lãi. Lương tháng đó lại gửi tiếp thành sổ mới, còn tiền từ sổ đáo hạn thì lấy ra dùng. Bạn nhập số của mình bên dưới, trang tự xếp lịch.</p>
 <div class="card">
 <div class="li"><label for="amt">Số tiền gửi mỗi tháng (lương, hoặc phần bạn gửi được)</label><input type="text" inputmode="numeric" id="amt"></div>
 <div class="li"><label for="rate">Lãi suất sổ 12 tháng (%/năm)</label><input type="text" inputmode="decimal" id="rate"></div>
 <div class="li"><label for="start">Bắt đầu từ tháng</label><select id="start"></select></div>
-<p style="margin:10px 0 6px;font-size:15px">Mỗi tháng chia thành mấy sổ</p>
-<div class="seg" id="seg"><button data-n="1">1 sổ</button><button data-n="2">2 sổ</button><button data-n="3">3 sổ</button></div>
-<p class="mute" style="margin:8px 0 0">Chia nhiều sổ để khi cần một khoản nhỏ thì chỉ tất toán một sổ nhỏ, các sổ khác vẫn giữ nguyên lãi.</p>
+<p class="mute" style="margin:8px 0 0">Mỗi tháng An gửi một sổ lớn. Gửi online thì đa số ngân hàng giờ cho rút một phần gốc khi cần, không phải tất toán cả sổ. Phần rút ra hưởng lãi không kỳ hạn, phần còn lại vẫn giữ lãi 12 tháng.</p>
 </div>
 <div class="card">
 <p class="mute" style="margin:0" id="fromlbl"></p>
@@ -69,7 +67,7 @@ td.r,th.r{text-align:right;white-space:nowrap}
 </div>
 <h2 style="margin-top:26px">Lịch 12 sổ của bạn</h2>
 <p class="mute">Mỗi dòng là lương của một tháng. Đáo hạn xong thì rút ra dùng, lương tháng đó lại gửi thành sổ mới.</p>
-<div class="card" style="padding:10px 14px"><table><thead><tr><th>Gửi</th><th>Chia sổ</th><th class="r">Đáo hạn nhận về</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="card" style="padding:10px 14px"><table><thead><tr><th>Sổ gửi tháng</th><th class="r">Đáo hạn nhận về</th></tr></thead><tbody id="tb"></tbody></table></div>
 <div class="card">
 <h2>Năm đầu sống bằng gì?</h2>
 <p>12 tháng đầu chưa có sổ nào đáo hạn, nên đây là chỗ khó nhất, và đây là 02 cách An làm:</p>
@@ -80,7 +78,7 @@ td.r,th.r{text-align:right;white-space:nowrap}
 </div>
 <div class="card">
 <h2>Vài điều mình rút ra</h2>
-<ul><li>Gửi online thường được lãi cao hơn gửi tại quầy, và mở sổ nhỏ cũng tiện hơn.</li><li>Phần tất toán trước hạn thường chỉ được lãi không kỳ hạn, rất thấp. Chia sổ nhỏ thì khi cần chỉ rút đúng sổ nhỏ, các sổ còn lại vẫn giữ lãi.</li><li>Chọn tự động tái tục gốc và lãi cho sổ nào chưa cần dùng, để tháng đó lỡ quên cũng không mất lãi.</li><li>Lãi suất mỗi ngân hàng mỗi khác và thay đổi theo thời gian. Xem lại trước khi mở sổ.</li></ul>
+<ul><li>Gửi online thường được lãi cao hơn gửi tại quầy, mở sổ cũng nhanh, vài phút là xong.</li><li>Cần tiền gấp thì rút một phần gốc của sổ gần đáo hạn nhất. Phần rút chỉ được lãi không kỳ hạn, rất thấp, nhưng phần còn lại trong sổ vẫn giữ nguyên lãi 12 tháng. Trước khi mở sổ, hỏi kỹ ngân hàng có cho rút một phần gốc không.</li><li>Chọn tự động tái tục gốc và lãi cho sổ nào chưa cần dùng, để tháng đó lỡ quên cũng không mất lãi.</li><li>Lãi suất mỗi ngân hàng mỗi khác và thay đổi theo thời gian. Xem lại trước khi mở sổ.</li></ul>
 </div>
 <div class="card">
 <h2>Xếp xong rồi thì sao?</h2>
@@ -94,7 +92,7 @@ td.r,th.r{text-align:right;white-space:nowrap}
 <script>
 {
 const $=id=>document.getElementById(id),K="sotaycuaan-bacthang-v1";
-let st={amt:15000000,rate:6.5,n:2,start:""};try{Object.assign(st,JSON.parse(localStorage.getItem(K))||{})}catch(e){}
+let st={amt:15000000,rate:6.5,start:""};try{Object.assign(st,JSON.parse(localStorage.getItem(K))||{})}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
 const fmt=n=>Math.round(n).toLocaleString("vi-VN"),vnd=n=>fmt(n)+" đ";
 const num=s=>{const d=String(s).replace(/[^\d]/g,"");return d?+d:0};
@@ -109,7 +107,6 @@ $("amt").addEventListener("input",()=>{st.amt=num($("amt").value);save();calc()}
 $("amt").addEventListener("blur",()=>{$("amt").value=fmt(st.amt)});
 $("rate").addEventListener("input",()=>{st.rate=dec($("rate").value);save();calc()});
 $("start").addEventListener("change",()=>{st.start=$("start").value;save();calc()});
-for(const b of $("seg").children)b.addEventListener("click",()=>{st.n=+b.dataset.n;save();calc()});
 const addM=(s,k)=>{const[m,y]=s.split("/").map(Number);const d=new Date(y,m-1+k,1);return`${d.getMonth()+1}/${d.getFullYear()}`};
 function split(a,n){if(n===1)return[a];const step=100000,base=Math.floor(a/n/step)*step,arr=Array(n-1).fill(base);arr.push(a-base*(n-1));return arr}
 function stairs(hi){const s=$("stairs"),W=s.clientWidth||340,H=s.clientHeight||190,w=W/12;let h="";
@@ -120,16 +117,15 @@ function stairs(hi){const s=$("stairs"),W=s.clientWidth||340,H=s.clientHeight||1
   s.innerHTML=h}
 let sum="";
 function calc(){
-  for(const b of $("seg").children)b.classList.toggle("on",+b.dataset.n===st.n);
-  const a=st.amt,r=st.rate/100,lai=a*r,parts=split(a,st.n),first=addM(st.start,12);
+  const a=st.amt,r=st.rate/100,lai=a*r,first=addM(st.start,12);
   $("fromlbl").textContent=`Từ tháng ${first}, mỗi tháng có thêm khoảng`;
   $("perm").textContent=vnd(lai)+" tiền lãi";
-  $("permtxt").textContent=a?`Tháng nào cũng có ${st.n} sổ đáo hạn, nhận về ${vnd(a+lai)}: ${vnd(a)} tiền gốc của lương năm trước cộng ${vnd(lai)} tiền lãi.`:"Nhập số tiền gửi mỗi tháng để xem lịch.";
-  $("kv").innerHTML=[["Số sổ đang chạy cùng lúc",12*st.n+" sổ"],["Mỗi tháng chia thành",parts.map(vnd).join(" + ")],["Tiền lãi cộng thêm mỗi năm",vnd(lai*12)],["Tổng tiền nằm trong 12 tháng sổ",vnd(a*12)]].map(x=>`<div class="kv"><span>${x[0]}</span><b>${x[1]}</b></div>`).join("");
+  $("permtxt").textContent=a?`Tháng nào cũng có một sổ đáo hạn, nhận về ${vnd(a+lai)}: ${vnd(a)} tiền gốc của lương năm trước cộng ${vnd(lai)} tiền lãi.`:"Nhập số tiền gửi mỗi tháng để xem lịch.";
+  $("kv").innerHTML=[["Số sổ đang chạy cùng lúc","12 sổ"],["Tiền lãi cộng thêm mỗi năm",vnd(lai*12)],["Tổng tiền nằm trong 12 tháng sổ",vnd(a*12)]].map(x=>`<div class="kv"><span>${x[0]}</span><b>${x[1]}</b></div>`).join("");
   $("tb").innerHTML=Array.from({length:12},(_,i)=>{const g=addM(st.start,i),d=addM(st.start,i+12);
-    return`<tr><td><b>${g}</b><br><span class="mute">đáo hạn ${d}</span></td><td><div class="chips">${parts.map(p=>`<span>${(p/1e6).toLocaleString("vi-VN",{maximumFractionDigits:1})} tr</span>`).join("")}</div></td><td class="r"><b>${vnd(a+lai)}</b></td></tr>`}).join("");
+    return`<tr><td><b>${g}</b><br><span class="mute">đáo hạn ${d}</span></td><td class="r"><b>${vnd(a+lai)}</b></td></tr>`}).join("");
   stairs(11);
-  sum=`Chào An, mình vừa thử xếp lịch gửi lương 12 sổ xoay vòng.\nGửi mỗi tháng: ${vnd(a)}, chia ${st.n} sổ (${parts.map(vnd).join(" + ")}).\nLãi suất: ${String(st.rate).replace(".",",")}%/năm, bắt đầu ${st.start}.\nTừ ${first} mỗi tháng có thêm khoảng ${vnd(lai)} tiền lãi.`;
+  sum=`Chào An, mình vừa thử xếp lịch gửi lương 12 sổ xoay vòng.\nGửi mỗi tháng: ${vnd(a)}, mỗi tháng một sổ.\nLãi suất: ${String(st.rate).replace(".",",")}%/năm, bắt đầu ${st.start}.\nTừ ${first} mỗi tháng có thêm khoảng ${vnd(lai)} tiền lãi.`;
 }
 const copyIt=()=>{try{navigator.clipboard.writeText(sum).catch(()=>{})}catch(e){}};
 $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(sum);$("copied").textContent="Đã chép. Mở Messenger và dán vào tin nhắn gửi An."}catch(e){$("copied").textContent=sum}});
