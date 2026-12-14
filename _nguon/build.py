@@ -23,22 +23,22 @@ GIFTS = [
     dict(slug="tu-cham", file="tu-cham-suc-khoe-tai-chinh.html", nhom="Chuyện tiền", mau="t1",
          ten="Tự chấm sức khỏe tài chính", meta="12 câu · khoảng 3 phút",
          mo="Trả lời 12 câu, biết ngay điểm trên thang 100, chỗ nào đang hở và 3 việc nên làm trước.",
-         kw="SỨC KHỎE TÀI CHÍNH", the="Nhà bạn khỏe về tiền tới đâu?", nut="Chấm thử 3 phút",
+         kw="SỨC KHỎE TÀI CHÍNH", the="3 phút biết nhà bạn đang hở tiền ở đâu", nut="Chấm điểm nhà bạn", loi=['Điểm sức khỏe tài chính của nhà bạn, thang 100', 'Biết nhóm nào đang yếu: dòng tiền, phòng thủ, tích lũy hay tương lai', '3 việc nên làm trước, viết sẵn cách làm', 'Không đăng nhập, không hỏi số điện thoại'],
          icon="gauge"),
     dict(slug="checklist", file="checklist-truoc-khi-coc.html", nhom="Chuyện đất", mau="t2",
          ten="8 việc nên làm trước khi xuống cọc", meta="8 bước · cổng công khai",
          mo="Lô đất có dính lộ giới, đất cây xanh hay hành lang điện cao thế không? Tự tra trên cổng công khai của TP.HCM trước khi đưa tiền.",
-         kw="CHECKLIST", the="Sắp xuống cọc mua đất? Tra 8 điều này trước", nut="Xem 8 việc cần tra",
+         kw="CHECKLIST", the="Đừng mất cọc vì lô đất dính quy hoạch", nut="Kiểm tra lô đất của bạn", loi=['Biết lô đất có dính lộ giới, đất cây xanh, hành lang điện cao thế không', 'Biết được xây mấy tầng trước khi đưa tiền', '5 câu hay nghe lúc đi xem đất mà bạn nên chậm lại', 'Có sẵn ô ghi chép, gửi An xem cùng trên bản đồ'],
          icon="check"),
     dict(slug="chia-tien", file="chia-tien-gia-dinh.html", nhom="Chuyện tiền", mau="t1",
          ten="Bảng chia tiền gia đình", meta="Nhập thu chi · tự chia",
          mo="Nhập thu chi, trang tự chia lương thành 6 hũ và cho biết quỹ dự phòng còn thiếu bao nhiêu, bao lâu nữa thì đủ.",
-         kw="BẢNG CHIA TIỀN", the="Lương về là hết? Chia thử 6 hũ xem", nut="Chia lương nhà bạn",
+         kw="BẢNG CHIA TIỀN", the="Lương về là hết? Biết ngay tiền nhà bạn đi đâu", nut="Chia lương nhà bạn", loi=['Biết mỗi tháng nhà bạn thật sự còn dư bao nhiêu', 'Lương chia sẵn vào 6 hũ, ra số tiền cụ thể từng hũ', 'Quỹ dự phòng còn thiếu bao nhiêu, mấy tháng nữa thì đủ'],
          icon="jars"),
     dict(slug="tiet-kiem-bac-thang", file="gui-luong-bac-thang.html", nhom="Chuyện tiền", mau="t1",
          ten="Gửi lương theo bậc thang 12 tháng", meta="3 sổ mỗi tháng",
          mo="Cách Nhà An gửi lương: mỗi tháng 3 sổ 12 tháng. Sau một năm, tháng nào cũng có sổ tới hạn kèm tiền lãi, cần tiền không phải phá sổ lớn.",
-         kw="TIẾT KIỆM BẬC THANG", the="Tháng nào cũng có sổ đáo hạn", nut="Xếp lịch sổ của bạn",
+         kw="TIẾT KIỆM BẬC THANG", the="Tháng nào cũng có thêm một khoản lãi về tay", nut="Xếp lịch gửi lương của bạn", loi=['Lịch gửi 3 sổ mỗi tháng, xếp sẵn theo ngày nhận lương', 'Biết từ tháng nào có sổ đáo hạn, mỗi tháng thêm bao nhiêu tiền lãi', 'Cần tiền gấp vẫn rút được một phần, không phải phá cả sổ'],
          icon="stairs"),
 ]
 
@@ -110,7 +110,7 @@ def gift_cards(limit=None):
         out.append(f'''<article class="qua">{ICONS[g["icon"]]}
 <h3>{g.get("the", g["ten"])}</h3>
 <p class="meta">{g["nhom"]} · {g["meta"]}</p>
-<p>{g["mo"]} {kwline(g)}</p>
+{("<ul class=\"loi\">" + "".join(f"<li>{x}</li>" for x in g["loi"]) + "</ul><p>" + kwline(g) + "</p>") if g.get("loi") else f"<p>{g['mo']} {kwline(g)}</p>"}
 <a class="btn sm line" href="{g["slug"]}.html">{g.get("nut", "Mở công cụ")} ›</a></article>''')
     return "\n".join(out)
 
