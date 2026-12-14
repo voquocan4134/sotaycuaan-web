@@ -32,7 +32,7 @@ GIFTS = [
          ten="Bảng chia tiền gia đình", meta="Nhập thu nhập · trang tự chia 6 hũ",
          mo="Chia lương thành 6 hũ có tên, tính luôn quỹ dự phòng cho nhà có con đi học. Làm ngay trên điện thoại.",
          kw="BẢNG CHIA TIỀN", icon="jars"),
-    dict(slug="bac-thang", file="gui-luong-bac-thang.html", nhom="Chuyện tiền", mau="t1",
+    dict(slug="tiet-kiem-bac-thang", file="gui-luong-bac-thang.html", nhom="Chuyện tiền", mau="t1",
          ten="Gửi lương theo bậc thang 12 sổ", meta="Nhập lương, lãi suất · trang xếp lịch 12 sổ",
          mo="Xếp lịch gửi lương thành 12 sổ xoay vòng, tháng nào cũng có sổ đáo hạn kèm tiền lãi. Làm ngay trên điện thoại.",
          kw="TIẾT KIỆM BẬC THANG", icon="stairs"),
@@ -210,6 +210,21 @@ def build_gift(g):
     return True
 
 
+# Đường dẫn cũ → mới (giữ link đã gửi đi không bị gãy)
+REDIRECTS = {"bac-thang": "tiet-kiem-bac-thang"}
+
+
+def write_redirects():
+    for old, new in REDIRECTS.items():
+        url = f"{DOMAIN}/{new}"
+        (DIST / f"{old}.html").write_text(
+            f'<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>Sổ Tay Của An</title>'
+            f'<meta name="robots" content="noindex"><link rel="canonical" href="{url}">'
+            f'<meta http-equiv="refresh" content="0; url=/{new}">'
+            f'<script>location.replace("/{new}"+location.search+location.hash)</script></head>'
+            f'<body><p><a href="/{new}">Mở trang mới</a></p></body></html>', encoding="utf-8")
+
+
 def main():
     if DIST.exists():
         shutil.rmtree(DIST)
@@ -233,6 +248,7 @@ def main():
             urls.append("/" + g["slug"])
     sm = "".join(f"<url><loc>{DOMAIN}{u}</loc><lastmod>{TODAY}</lastmod></url>" for u in urls)
     (DIST / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n', encoding="utf-8")
+    write_redirects()
     print("Xong:", len(list(DIST.rglob("*"))), "file trong", DIST)
 
 

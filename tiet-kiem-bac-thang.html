@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gửi lương 12 sổ xoay vòng · Sổ Tay Của An</title><meta name="description" content="Xếp lịch gửi lương thành 12 sổ xoay vòng, tháng nào cũng có sổ đáo hạn kèm tiền lãi. Làm ngay trên điện thoại."><link rel="canonical" href="https://sotaycuaan.com/tiet-kiem-bac-thang"><meta property="og:type" content="website"><meta property="og:site_name" content="Sổ Tay Của An"><meta property="og:title" content="Gửi lương theo bậc thang 12 sổ"><meta property="og:description" content="Xếp lịch gửi lương thành 12 sổ xoay vòng, tháng nào cũng có sổ đáo hạn kèm tiền lãi. Làm ngay trên điện thoại."><meta property="og:url" content="https://sotaycuaan.com/tiet-kiem-bac-thang"><meta property="og:image" content="https://sotaycuaan.com/assets/og.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><meta name="theme-color" content="#36452B"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="Võ Quốc An"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Gửi lương theo bậc thang 12 sổ", "url": "https://sotaycuaan.com/tiet-kiem-bac-thang", "description": "Xếp lịch gửi lương thành 12 sổ xoay vòng, tháng nào cũng có sổ đáo hạn kèm tiền lãi. Làm ngay trên điện thoại.", "applicationCategory": "FinanceApplication", "operatingSystem": "Mọi trình duyệt", "inLanguage": "vi-VN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "author": {"@id": "https://sotaycuaan.com/#an"}, "isPartOf": {"@id": "https://sotaycuaan.com/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://sotaycuaan.com/"}, {"@type": "ListItem", "position": 2, "name": "Gửi lương theo bậc thang 12 sổ", "item": "https://sotaycuaan.com/tiet-kiem-bac-thang"}]}]}</script>
+<style>@font-face{font-family:"Be Vietnam Pro";src:url(/assets/fonts/bvp-400.woff2) format("woff2");font-weight:400 500;font-display:swap}@font-face{font-family:"Be Vietnam Pro";src:url(/assets/fonts/bvp-600.woff2) format("woff2");font-weight:600;font-display:swap}@font-face{font-family:"Be Vietnam Pro";src:url(/assets/fonts/bvp-700.woff2) format("woff2");font-weight:700 900;font-display:swap}</style>
+<style>
+/* VOICE: người đi làm kể cách mình gửi lương, chậm và chắc
+   IDEA: 12 cuốn sổ tiết kiệm xếp thành bậc thang, mỗi tháng một bậc tới hạn
+   PICTURE: cầu thang 12 bậc, bậc nào cũng là một sổ, bậc tháng này sáng màu
+   COLOUR and TYPE: kem, xanh rêu, cam đất (nhận diện kênh); Be Vietnam Pro
+   LAYOUT: một cột: hình, ô nhập, con số lãi lớn, lịch 12 sổ, gửi An */
+:root{color-scheme:light dark;--bg:light-dark(#F6F0E1,#1B211A);--card:light-dark(#FBF7EC,#242C22);--ink:light-dark(#2B2B2B,#EFE8D6);--reu:light-dark(#36452B,#B9CBA4);--cam:light-dark(#C2693A,#E39462);--mute:light-dark(#6B6F5E,#A8AC98);--line:light-dark(#CFC5A8,#3D4738);--onreu:light-dark(#F6F0E1,#1B211A);--soft:light-dark(#E7EBDD,#2F3A2B);--warn:light-dark(#F7E3D3,#3A2A1F)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:620px;margin:0 auto;padding:clamp(20px,5vw,40px) 18px 56px}
+.brand{font-size:13px;font-weight:700;color:var(--cam);margin:0 0 6px}
+h1{font-size:clamp(30px,8vw,42px);line-height:1.08;margin:0 0 12px;color:var(--reu);text-wrap:balance;font-weight:800}
+h2{font-size:22px;line-height:1.25;margin:0 0 12px;color:var(--reu);text-wrap:balance}
+h3{font-size:17px;line-height:1.3;margin:0;color:var(--reu)}
+p{margin:0 0 12px}ul{margin:0 0 12px;padding-left:20px}li{margin-bottom:6px}
+.mute{color:var(--mute);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px 0}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--reu);color:var(--onreu);font:700 17px "Be Vietnam Pro",sans-serif;cursor:pointer;text-decoration:none;padding:12px 18px}
+.btn.alt{background:transparent;color:var(--reu);border:2px solid var(--reu)}.btn.cam{background:var(--cam);color:#fff}
+.row{display:grid;gap:10px;margin-top:14px}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--cam);outline-offset:2px}
+.bar{height:10px;border-radius:10px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--cam);transition:width .3s}
+.note{font-size:14px;color:var(--mute);margin-top:18px}
+.warn{background:var(--warn);border-radius:12px;padding:12px 14px;margin-top:10px;font-size:15px}
+input[type=text],textarea{width:100%;font:16px "Be Vietnam Pro",sans-serif;color:var(--ink);background:light-dark(#fff,#1B211A);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+
+.fig{position:relative;height:190px;margin:6px 0 10px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.big{font-size:clamp(30px,8.5vw,44px);font-weight:800;color:var(--cam);line-height:1.1;white-space:nowrap}
+.li{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px;align-items:center;padding:7px 0}
+.li label{font-size:15px}.li input,.li select{text-align:right}
+select{width:100%;font:16px "Be Vietnam Pro",sans-serif;color:var(--ink);background:light-dark(#fff,#1B211A);border:1.5px solid var(--line);border-radius:10px;padding:10px 8px;min-height:44px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg button{min-height:44px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink);font:600 16px "Be Vietnam Pro",sans-serif;cursor:pointer}
+.seg button.on{background:var(--reu);border-color:var(--reu);color:var(--onreu)}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.kv:first-of-type{border-top:0}
+.kv b{color:var(--reu);text-align:right}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:6px 4px;border-bottom:1.5px solid var(--line)}
+td{padding:9px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+td.r,th.r{text-align:right;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}.chips span{font-size:12px;background:var(--soft);color:var(--reu);border-radius:6px;padding:1px 6px;white-space:nowrap}
+@media(max-width:420px){.li{grid-template-columns:minmax(0,1fr) 128px}table{font-size:14px}}
+</style></head><body><div style="background:#36452B;padding:8px 16px;font:600 15px/1.4 'Be Vietnam Pro',system-ui,sans-serif;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap"><a href="/" style="color:#F6F0E1;text-decoration:none;padding:6px 0">‹ Sổ Tay Của An</a><a href="/qua-tang" style="color:#E8B48F;text-decoration:none;padding:6px 0">Xem các quà khác</a></div>
+<div class="wrap">
+<p class="brand">Sổ Tay Của An · Tư duy tiền bạc</p>
+<h1>Gửi lương theo bậc thang 12 sổ</h1>
+<div class="fig"><svg id="stairs" role="img" aria-label="12 sổ tiết kiệm xếp thành bậc thang, mỗi tháng một sổ tới hạn"></svg></div>
+<p>Cách nhà mình đang làm: lương về là gửi vào sổ 12 tháng, chia thành vài sổ nhỏ. Sau một năm, tháng nào cũng có sổ đáo hạn, kèm theo tiền lãi. Lương tháng đó lại gửi tiếp thành sổ mới, còn tiền từ sổ đáo hạn thì lấy ra dùng. Bạn nhập số của mình bên dưới, trang tự xếp lịch.</p>
+<div class="card">
+<div class="li"><label for="amt">Số tiền gửi mỗi tháng (lương, hoặc phần bạn gửi được)</label><input type="text" inputmode="numeric" id="amt"></div>
+<div class="li"><label for="rate">Lãi suất sổ 12 tháng (%/năm)</label><input type="text" inputmode="decimal" id="rate"></div>
+<div class="li"><label for="start">Bắt đầu từ tháng</label><select id="start"></select></div>
+<p style="margin:10px 0 6px;font-size:15px">Mỗi tháng chia thành mấy sổ</p>
+<div class="seg" id="seg"><button data-n="1">1 sổ</button><button data-n="2">2 sổ</button><button data-n="3">3 sổ</button></div>
+<p class="mute" style="margin:8px 0 0">Chia nhiều sổ để khi cần một khoản nhỏ thì chỉ tất toán một sổ nhỏ, các sổ khác vẫn giữ nguyên lãi.</p>
+</div>
+<div class="card">
+<p class="mute" style="margin:0" id="fromlbl"></p>
+<div class="big" id="perm"></div>
+<p style="margin:6px 0 12px" id="permtxt"></p>
+<div id="kv"></div>
+</div>
+<h2 style="margin-top:26px">Lịch 12 sổ của bạn</h2>
+<p class="mute">Mỗi dòng là lương của một tháng. Đáo hạn xong thì rút ra dùng, lương tháng đó lại gửi thành sổ mới.</p>
+<div class="card" style="padding:10px 14px"><table><thead><tr><th>Gửi</th><th>Chia sổ</th><th class="r">Đáo hạn nhận về</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="card">
+<h2>Năm đầu sống bằng gì?</h2>
+<p>12 tháng đầu chưa có sổ nào đáo hạn, nên đây là chỗ khó nhất, và đây là 02 cách An làm:</p>
+<ul><li>Có sẵn một khoản đủ chi tiêu 12 tháng thì gửi hết lương ngay từ đầu, sống bằng khoản đó.</li><li>Chưa có thì gửi dần: tháng đầu gửi một phần, mỗi tháng nhích lên một chút. Mất lâu hơn một năm nhưng không bị kẹt tiền.</li></ul>
+<p>Quỹ dự phòng và tiền chưa sử dụng trong tháng, An cũng đưa vào sổ riêng theo cách này luôn. Hiện nay gửi online thì hầu như ngân hàng nào cũng cho tất toán từng phần hoặc tất toán toàn bộ trước hạn, nên khi cần mình vẫn rút ra dùng ngay được.</p>
+<p style="margin:0 0 6px"><b>Kinh nghiệm thực tế của An:</b></p>
+<ul style="margin:0"><li>Quỹ dự phòng: An thường gửi kỳ hạn 12 tháng, chỉ rút khi có sự cố. Không có chuyện gì thì tiền dự phòng vẫn đẻ ra tiền.</li><li>Tiền chưa sử dụng: An chỉ gửi kỳ hạn 1 đến 3 tháng, vì tiền để dùng thì thường sẽ cần tới sớm.</li></ul>
+</div>
+<div class="card">
+<h2>Vài điều mình rút ra</h2>
+<ul><li>Gửi online thường được lãi cao hơn gửi tại quầy, và mở sổ nhỏ cũng tiện hơn.</li><li>Phần tất toán trước hạn thường chỉ được lãi không kỳ hạn, rất thấp. Chia sổ nhỏ thì khi cần chỉ rút đúng sổ nhỏ, các sổ còn lại vẫn giữ lãi.</li><li>Chọn tự động tái tục gốc và lãi cho sổ nào chưa cần dùng, để tháng đó lỡ quên cũng không mất lãi.</li><li>Lãi suất mỗi ngân hàng mỗi khác và thay đổi theo thời gian. Xem lại trước khi mở sổ.</li></ul>
+</div>
+<div class="card">
+<h2>Xếp xong rồi thì sao?</h2>
+<p>Bấm "Gửi kết quả cho An", Messenger sẽ mở sẵn tin nhắn có lịch của bạn, chỉ cần bấm gửi. Nhà mình gửi kiểu này mấy năm nay, chỗ nào bạn còn vướng thì mình nói chuyện thêm.</p>
+<div class="row"><button class="btn alt" id="copy">Chép kết quả</button>
+<a class="btn cam" id="send" href="https://m.me/sotaycuaan" target="_blank" rel="noopener">Gửi kết quả cho An</a></div>
+<p class="mute" id="copied" style="margin-top:10px"></p>
+</div>
+<p class="note">Lãi suất mặc định 6,5%/năm là mức tham khảo cho sổ gửi online 12 tháng, tháng 12/2026 các ngân hàng đang trả khoảng 5,2% tới 7,5%/năm (theo bảng so sánh của Topi, cập nhật 12/2026). Trang tính lãi đơn cho mỗi sổ 12 tháng, chưa tính lãi nhập gốc khi tái tục. Đôi điều chia sẻ từ cá nhân của mình, mình không khuyến nghị đầu tư gì đâu nhé. Bậc thang này leo chậm, nhưng chưa thấy ai té 😄 Bản 12/2026 · Võ Quốc An.</p>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id),K="sotaycuaan-bacthang-v1";
+let st={amt:15000000,rate:6.5,n:2,start:""};try{Object.assign(st,JSON.parse(localStorage.getItem(K))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const fmt=n=>Math.round(n).toLocaleString("vi-VN"),vnd=n=>fmt(n)+" đ";
+const num=s=>{const d=String(s).replace(/[^\d]/g,"");return d?+d:0};
+const dec=s=>{const v=parseFloat(String(s).replace(",","."));return isFinite(v)?v:0};
+const now=new Date(),opts=[];
+for(let i=1;i<=12;i++){const d=new Date(now.getFullYear(),now.getMonth()+i,1);opts.push(`${d.getMonth()+1}/${d.getFullYear()}`)}
+$("start").innerHTML=opts.map(o=>`<option>${o}</option>`).join("");
+if(!opts.includes(st.start))st.start=opts[0];
+$("start").value=st.start;
+$("amt").value=fmt(st.amt);$("rate").value=String(st.rate).replace(".",",");
+$("amt").addEventListener("input",()=>{st.amt=num($("amt").value);save();calc()});
+$("amt").addEventListener("blur",()=>{$("amt").value=fmt(st.amt)});
+$("rate").addEventListener("input",()=>{st.rate=dec($("rate").value);save();calc()});
+$("start").addEventListener("change",()=>{st.start=$("start").value;save();calc()});
+for(const b of $("seg").children)b.addEventListener("click",()=>{st.n=+b.dataset.n;save();calc()});
+const addM=(s,k)=>{const[m,y]=s.split("/").map(Number);const d=new Date(y,m-1+k,1);return`${d.getMonth()+1}/${d.getFullYear()}`};
+function split(a,n){if(n===1)return[a];const step=100000,base=Math.floor(a/n/step)*step,arr=Array(n-1).fill(base);arr.push(a-base*(n-1));return arr}
+function stairs(hi){const s=$("stairs"),W=s.clientWidth||340,H=s.clientHeight||190,w=W/12;let h="";
+  for(let i=0;i<12;i++){const sh=26+(i+1)/12*(H-34),x=i*w,y=H-sh,on=i===hi;
+    h+=`<rect x="${x+1}" y="${y}" width="${w-2}" height="${sh}" rx="4" fill="${on?"#C2693A":i%2?"#6E8B5A":"#36452B"}" opacity="${on?1:.88}"/>`;
+    h+=`<rect x="${x+1}" y="${y}" width="${w-2}" height="5" rx="2" fill="#F6F0E1" opacity=".35"/>`;
+    if(W>300||i%2===0)h+=`<text x="${x+w/2}" y="${H-8}" text-anchor="middle" font-size="${W<360?9:11}" font-weight="700" fill="#F6F0E1">T${i+1}</text>`}
+  s.innerHTML=h}
+let sum="";
+function calc(){
+  for(const b of $("seg").children)b.classList.toggle("on",+b.dataset.n===st.n);
+  const a=st.amt,r=st.rate/100,lai=a*r,parts=split(a,st.n),first=addM(st.start,12);
+  $("fromlbl").textContent=`Từ tháng ${first}, mỗi tháng có thêm khoảng`;
+  $("perm").textContent=vnd(lai)+" tiền lãi";
+  $("permtxt").textContent=a?`Tháng nào cũng có ${st.n} sổ đáo hạn, nhận về ${vnd(a+lai)}: ${vnd(a)} tiền gốc của lương năm trước cộng ${vnd(lai)} tiền lãi.`:"Nhập số tiền gửi mỗi tháng để xem lịch.";
+  $("kv").innerHTML=[["Số sổ đang chạy cùng lúc",12*st.n+" sổ"],["Mỗi tháng chia thành",parts.map(vnd).join(" + ")],["Tiền lãi cộng thêm mỗi năm",vnd(lai*12)],["Tổng tiền nằm trong 12 tháng sổ",vnd(a*12)]].map(x=>`<div class="kv"><span>${x[0]}</span><b>${x[1]}</b></div>`).join("");
+  $("tb").innerHTML=Array.from({length:12},(_,i)=>{const g=addM(st.start,i),d=addM(st.start,i+12);
+    return`<tr><td><b>${g}</b><br><span class="mute">đáo hạn ${d}</span></td><td><div class="chips">${parts.map(p=>`<span>${(p/1e6).toLocaleString("vi-VN",{maximumFractionDigits:1})} tr</span>`).join("")}</div></td><td class="r"><b>${vnd(a+lai)}</b></td></tr>`}).join("");
+  stairs(11);
+  sum=`Chào An, mình vừa thử xếp lịch gửi lương 12 sổ xoay vòng.\nGửi mỗi tháng: ${vnd(a)}, chia ${st.n} sổ (${parts.map(vnd).join(" + ")}).\nLãi suất: ${String(st.rate).replace(".",",")}%/năm, bắt đầu ${st.start}.\nTừ ${first} mỗi tháng có thêm khoảng ${vnd(lai)} tiền lãi.`;
+}
+const copyIt=()=>{try{navigator.clipboard.writeText(sum).catch(()=>{})}catch(e){}};
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(sum);$("copied").textContent="Đã chép. Mở Messenger và dán vào tin nhắn gửi An."}catch(e){$("copied").textContent=sum}});
+$("send").addEventListener("click",()=>{$("send").href="https://m.me/sotaycuaan?text="+encodeURIComponent(sum);copyIt();$("copied").textContent="Messenger sẽ mở với tin nhắn điền sẵn. Nếu ô tin nhắn trống, bấm giữ để dán, kết quả đã được chép sẵn."});
+const ro=new ResizeObserver(()=>calc());ro.observe($("stairs"));
+calc();
+}
+</script><script data-goatcounter="https://sotaycuaan.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="m.me/sotaycuaan"]');if(!a||!window.goatcounter||!goatcounter.count)return;var p=location.pathname.replace(/\.html$/,"").replace(/^\/+|\/+$/g,"")||"trang-chu";goatcounter.count({path:"nhan-an-"+p,title:"Bấm nhắn An: "+(a.textContent||"").trim().slice(0,40),event:true})})</script></body></html>
