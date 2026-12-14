@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Có sẵn một khoản: chia sổ xoay vòng · Sổ Tay Của An</title><meta name="description" content="Chia khoản tiền có sẵn thành các sổ xoay vòng, so sánh tiền lãi."><link rel="canonical" href="https://sotaycuaan.com/co-san-chia-so"><meta property="og:type" content="website"><meta property="og:site_name" content="Sổ Tay Của An"><meta property="og:title" content="Có sẵn một khoản: chia sổ xoay vòng"><meta property="og:description" content="Chia khoản tiền có sẵn thành các sổ xoay vòng, so sánh tiền lãi."><meta property="og:url" content="https://sotaycuaan.com/co-san-chia-so"><meta property="og:image" content="https://sotaycuaan.com/assets/og.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><meta name="theme-color" content="#36452B"><meta name="robots" content="noindex,nofollow"><meta name="author" content="Võ Quốc An">
+<style>@font-face{font-family:"Be Vietnam Pro";src:url(/assets/fonts/bvp-400.woff2) format("woff2");font-weight:400 500;font-display:swap}@font-face{font-family:"Be Vietnam Pro";src:url(/assets/fonts/bvp-600.woff2) format("woff2");font-weight:600;font-display:swap}@font-face{font-family:"Be Vietnam Pro";src:url(/assets/fonts/bvp-700.woff2) format("woff2");font-weight:700 900;font-display:swap}</style>
+<style>
+/* VOICE: An ngồi cạnh tính giúp một người quen, cụ thể từng con số
+   IDEA: tờ lịch gửi sổ riêng cho một người
+   PICTURE: con số nhận về mỗi tháng thật lớn, bảng lịch theo năm
+   COLOUR and TYPE: kem, xanh rêu, cam đất (nhận diện kênh); Be Vietnam Pro
+   LAYOUT: một cột: ô nhập, kết quả, bảng lịch, lưu ý, gửi An */
+:root{color-scheme:light dark;--bg:light-dark(#F6F0E1,#1B211A);--card:light-dark(#FBF7EC,#242C22);--ink:light-dark(#2B2B2B,#EFE8D6);--reu:light-dark(#36452B,#B9CBA4);--cam:light-dark(#C2693A,#E39462);--mute:light-dark(#6B6F5E,#A8AC98);--line:light-dark(#CFC5A8,#3D4738);--onreu:light-dark(#F6F0E1,#1B211A);--soft:light-dark(#E7EBDD,#2F3A2B);--warn:light-dark(#F7E3D3,#3A2A1F)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:620px;margin:0 auto;padding:clamp(20px,5vw,40px) 18px 56px}
+.brand{font-size:13px;font-weight:700;color:var(--cam);margin:0 0 6px}
+h1{font-size:clamp(30px,8vw,42px);line-height:1.08;margin:0 0 12px;color:var(--reu);text-wrap:balance;font-weight:800}
+h2{font-size:22px;line-height:1.25;margin:0 0 12px;color:var(--reu);text-wrap:balance}
+h3{font-size:17px;line-height:1.3;margin:0;color:var(--reu)}
+p{margin:0 0 12px}ul{margin:0 0 12px;padding-left:20px}li{margin-bottom:6px}
+.mute{color:var(--mute);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px 0}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--reu);color:var(--onreu);font:700 17px "Be Vietnam Pro",sans-serif;cursor:pointer;text-decoration:none;padding:12px 18px}
+.btn.alt{background:transparent;color:var(--reu);border:2px solid var(--reu)}.btn.cam{background:var(--cam);color:#fff}
+.row{display:grid;gap:10px;margin-top:14px}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--cam);outline-offset:2px}
+.bar{height:10px;border-radius:10px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--cam);transition:width .3s}
+.note{font-size:14px;color:var(--mute);margin-top:18px}
+.warn{background:var(--warn);border-radius:12px;padding:12px 14px;margin-top:10px;font-size:15px}
+input[type=text],textarea{width:100%;font:16px "Be Vietnam Pro",sans-serif;color:var(--ink);background:light-dark(#fff,#1B211A);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+
+.big{font-size:clamp(30px,8.5vw,44px);font-weight:800;color:var(--cam);line-height:1.1;white-space:nowrap}
+.li{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px;align-items:center;padding:7px 0}
+.li label{font-size:15px}.li input,.li select{text-align:right}
+select{width:100%;font:16px "Be Vietnam Pro",sans-serif;color:var(--ink);background:light-dark(#fff,#1B211A);border:1.5px solid var(--line);border-radius:10px;padding:10px 8px;min-height:44px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg button{min-height:44px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink);font:600 16px "Be Vietnam Pro",sans-serif;cursor:pointer}
+.seg button.on{background:var(--reu);border-color:var(--reu);color:var(--onreu)}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.kv:first-of-type{border-top:0}
+.kv b{white-space:nowrap;color:var(--reu);text-align:right}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:6px 4px;border-bottom:1.5px solid var(--line)}
+td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+td.r,th.r{text-align:right;white-space:nowrap}
+tr.yr td{background:var(--soft);font-weight:700;color:var(--reu);font-size:14px}
+.rates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rates label{font-size:13px;color:var(--mute);display:block;margin-bottom:2px}.rates input{text-align:right;padding:8px}
+.hi{color:var(--cam);font-weight:700}
+@media(max-width:420px){.li{grid-template-columns:minmax(0,1fr) 128px}table{font-size:14px}}
+</style></head><body><div style="background:#36452B;padding:8px 16px;font:600 15px/1.4 'Be Vietnam Pro',system-ui,sans-serif;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap"><a href="/" style="color:#F6F0E1;text-decoration:none;padding:6px 0">‹ Sổ Tay Của An</a><a href="/qua-tang" style="color:#E8B48F;text-decoration:none;padding:6px 0">Xem các quà khác</a></div>
+<div class="wrap">
+<p class="brand">Sổ Tay Của An · Dành riêng cho bạn</p>
+<h1>Đang có sẵn một khoản: chia thành sổ xoay vòng</h1>
+<p>Ý tưởng: tách quỹ dự phòng ra trước. Phần còn lại chia thành nhiều sổ với kỳ hạn từ 1 đến 12 tháng, để tháng nào cũng có sổ đáo hạn ngay từ đầu. Sổ nào đáo hạn thì gửi lại kỳ hạn 12 tháng. Sau 12 tháng, toàn bộ khoản tiền đã thành vòng 12 tháng, tháng nào cũng có sổ về.</p>
+<div class="card">
+<div class="li"><label for="tot">Tổng số tiền đang có</label><input type="text" inputmode="numeric" id="tot"></div>
+<div class="li"><label for="exp">Chi tiêu thiết yếu mỗi tháng</label><input type="text" inputmode="numeric" id="exp"></div>
+<div class="li"><label for="em">Quỹ dự phòng giữ riêng (số tháng chi tiêu)</label><input type="text" inputmode="numeric" id="em"></div>
+<div class="li"><label for="start">Tháng bắt đầu</label><select id="start"></select></div>
+<p style="margin:8px 0 6px;font-size:15px">Mỗi kỳ hạn chia mấy sổ</p>
+<div class="seg" id="seg"><button data-n="1">1 sổ</button><button data-n="2">2 sổ</button><button data-n="3">3 sổ</button></div>
+<p class="mute" style="margin:8px 0 0">Chọn 3 sổ và mở vào ngày 01, 11, 21 thì sổ đáo hạn đúng nhịp đó, như cách An đang gửi.</p>
+</div>
+<details class="card"><summary style="cursor:pointer;font-weight:700;color:var(--reu);min-height:28px">Lãi suất theo kỳ hạn (bấm để sửa theo ngân hàng của bạn)</summary>
+<div class="rates" id="rates" style="margin-top:12px"></div></details>
+<div class="card">
+<p class="mute" style="margin:0">Mỗi sổ khoảng</p>
+<div class="big" id="per"></div>
+<p style="margin:6px 0 12px" id="pertxt"></p>
+<div id="kv"></div>
+</div>
+<h2 style="margin-top:26px">Lịch mở sổ</h2>
+<div class="card" style="padding:10px 14px"><table><thead><tr><th>Kỳ hạn</th><th>Đáo hạn</th><th class="r">Tổng nhóm sổ</th><th class="r">Lãi 12 tháng đầu</th></tr></thead><tbody id="tb"></tbody></table>
+<p class="mute" style="margin:8px 0 0">"Lãi 12 tháng đầu" gồm lãi kỳ đầu và lãi phần thời gian còn lại sau khi gửi lại 12 tháng.</p></div>
+<div class="card">
+<h2>So với gửi hết một sổ 12 tháng</h2>
+<div id="cmp"></div>
+<ul style="margin:12px 0 0"><li>Chia sổ xoay vòng ngay: năm đầu lãi thấp hơn một chút, vì sổ kỳ hạn ngắn có lãi suất thấp hơn. Bù lại, ngay từ tháng đầu tháng nào cũng có sổ đáo hạn, cần tiền không phải rút trước hạn.</li>
+<li>Gửi hết 12 tháng một lần: lãi năm đầu cao nhất. Cần tiền thì rút một phần gốc, phần rút chỉ được lãi không kỳ hạn. Đến khi đáo hạn cả khoản về cùng lúc, lúc đó mới chia ra.</li></ul>
+</div>
+<div class="card">
+<h2>Vài điều nên nhớ</h2>
+<ul style="margin:0"><li>Quỹ dự phòng An gửi sổ 12 tháng riêng, chỉ rút khi có sự cố. Không có chuyện gì thì tiền dự phòng vẫn sinh lãi.</li>
+<li>Lương mỗi tháng vẫn gửi thêm sổ mới như bình thường, vòng sổ sẽ dày dần.</li>
+<li>Cần tiền gấp: có sổ chỉ còn vài ngày là đáo hạn thì chờ, còn không thì rút từ sổ vừa gửi gần nhất, vì sổ mới gửi mất ít lãi nhất khi rút trước hạn.</li></ul>
+</div>
+<div class="card">
+<h2>Tính xong rồi thì sao?</h2>
+<p>Bấm "Gửi kết quả cho An", Messenger sẽ mở sẵn tin nhắn có con số của bạn, chỉ cần bấm gửi. Chỗ nào còn vướng thì mình nói chuyện thêm.</p>
+<div class="row"><button class="btn alt" id="copy">Chép kết quả</button>
+<a class="btn cam" id="send" href="https://m.me/sotaycuaan" target="_blank" rel="noopener">Gửi kết quả cho An</a></div>
+<p class="mute" id="copied" style="margin-top:10px"></p>
+</div>
+<p class="note">Lãi suất có sẵn chỉ là ví dụ theo mức phổ biến khi gửi online tháng 12/2026; mỗi ngân hàng mỗi khác và thay đổi theo thời gian, bạn điền mức của ngân hàng mình dùng. Trang tính lãi đơn, chưa tính lãi nhập gốc. Đôi điều chia sẻ từ cá nhân của mình, mình không khuyến nghị đầu tư gì đâu nhé. Bản 12/2026 · Võ Quốc An.</p>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString("vi-VN"),vnd=n=>fmt(n)+" đ",tr=n=>(n/1e6).toLocaleString("vi-VN",{maximumFractionDigits:1})+" tr";
+const num=s=>{const d=String(s).replace(/[^\d]/g,"");return d?+d:0};
+const dec=s=>{const v=parseFloat(String(s).replace(",","."));return isFinite(v)?v:0};
+const pct=v=>String(v).replace(".",",")+"%";
+function load(K,d){try{return Object.assign(d,JSON.parse(localStorage.getItem(K))||{})}catch(e){return d}}
+function store(K,st){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+function bindMoney(id,st,k,K,cb){const el=$(id);el.value=fmt(st[k]);el.addEventListener("input",()=>{st[k]=num(el.value);store(K,st);cb()});el.addEventListener("blur",()=>{el.value=fmt(st[k])})}
+function bindDec(id,st,k,K,cb){const el=$(id);el.value=String(st[k]).replace(".",",");el.addEventListener("input",()=>{st[k]=dec(el.value);store(K,st);cb()})}
+function bindSeg(id,st,k,K,cb){for(const b of $(id).children)b.addEventListener("click",()=>{st[k]=+b.dataset.n;store(K,st);cb()})}
+function paintSeg(id,v){for(const b of $(id).children)b.classList.toggle("on",+b.dataset.n===v)}
+const now=new Date(),months=[];for(let i=1;i<=12;i++){const d=new Date(now.getFullYear(),now.getMonth()+i,1);months.push(`${d.getMonth()+1}/${d.getFullYear()}`)}
+const addM=(s,k)=>{const[m,y]=s.split("/").map(Number);const d=new Date(y,m-1+k,1);return`${d.getMonth()+1}/${d.getFullYear()}`};
+function bindMonth(id,st,k,K,cb){const el=$(id);el.innerHTML=months.map(o=>`<option>${o}</option>`).join("");if(!months.includes(st[k]))st[k]=months[0];el.value=st[k];el.addEventListener("change",()=>{st[k]=el.value;store(K,st);cb()})}
+let SUM="";
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(SUM);$("copied").textContent="Đã chép. Mở Messenger và dán vào tin nhắn gửi An."}catch(e){$("copied").textContent=SUM}});
+$("send").addEventListener("click",()=>{$("send").href="https://m.me/sotaycuaan?text="+encodeURIComponent(SUM);try{navigator.clipboard.writeText(SUM).catch(()=>{})}catch(e){}$("copied").textContent="Messenger sẽ mở với tin nhắn điền sẵn. Nếu ô tin nhắn trống, bấm giữ để dán, kết quả đã được chép sẵn."});
+const K="sotaycuaan-cosan-v1";const R0=[4.5,4.5,4.5,4.5,4.5,6.3,6.3,6.3,6.3,6.3,6.3,6.5];
+let st=load(K,{tot:300000000,exp:20000000,em:6,start:"",n:3,r:R0.slice()});
+$("rates").innerHTML=st.r.map((v,i)=>`<div><label for="r${i}">${i+1} tháng (%)</label><input type="text" inputmode="decimal" id="r${i}"></div>`).join("");
+st.r.forEach((v,i)=>{const el=$("r"+i);el.value=String(v).replace(".",",");el.addEventListener("input",()=>{st.r[i]=dec(el.value);store(K,st);calc()})});
+function calc(){
+  paintSeg("seg",st.n);const n=st.n,r=st.r.map(x=>x/100),r12=r[11];
+  const quy=Math.min(st.tot,st.exp*st.em),part=Math.max(0,st.tot-quy),so=12*n,per=so?Math.floor(part/so/100000)*100000:0,le=part-per*so;
+  let rows="",ln=0;
+  for(let k=1;k<=12;k++){const g=per*n+(k===12?le:0),l=g*(r[k-1]*k+r12*(12-k))/12;ln+=l;
+    rows+=`<tr><td style="white-space:nowrap">${k} tháng</td><td>${addM(st.start,k)}</td><td class="r">${vnd(g)}</td><td class="r">${vnd(l)}</td></tr>`}
+  const l1=part*r12;
+  $("tb").innerHTML=rows;$("per").textContent=vnd(per);
+  $("pertxt").textContent=`Mở ${so} sổ, mỗi kỳ hạn từ 1 đến 12 tháng ${n} sổ.`+(le>0?` Phần lẻ ${vnd(le)} gộp vào nhóm sổ 12 tháng.`:"");
+  $("kv").innerHTML=[["Quỹ dự phòng (sổ 12 tháng riêng)",vnd(quy)],["Phần chia sổ xoay vòng",vnd(part)],["Tháng đầu tiên có sổ đáo hạn",addM(st.start,1)],["Lãi quỹ dự phòng mỗi năm",vnd(quy*r12)]].map(x=>`<div class="kv"><span>${x[0]}</span><b>${x[1]}</b></div>`).join("");
+  $("cmp").innerHTML=[["Chia sổ xoay vòng: lãi 12 tháng đầu",vnd(ln)],["Gửi hết một sổ 12 tháng: lãi 12 tháng đầu",vnd(l1)],["Chia sổ ít hơn khoảng",vnd(l1-ln)]].map(x=>`<div class="kv"><span>${x[0]}</span><b>${x[1]}</b></div>`).join("");
+  SUM=`Chào An, mình đang có một khoản và muốn chia thành sổ xoay vòng 12 tháng.\nTổng ${vnd(st.tot)}, giữ quỹ dự phòng ${vnd(quy)}, chia ${so} sổ, mỗi sổ khoảng ${vnd(per)}.\nMình muốn hỏi thêm cách làm cho hợp.`;
+}
+bindMoney("tot",st,"tot",K,calc);bindMoney("exp",st,"exp",K,calc);bindMoney("em",st,"em",K,calc);bindMonth("start",st,"start",K,calc);bindSeg("seg",st,"n",K,calc);calc();
+
+}
+</script><script data-goatcounter="https://sotaycuaan.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="m.me/sotaycuaan"]');if(!a||!window.goatcounter||!goatcounter.count)return;var p=location.pathname.replace(/\.html$/,"").replace(/^\/+|\/+$/g,"")||"trang-chu";goatcounter.count({path:"nhan-an-"+p,title:"Bấm nhắn An: "+(a.textContent||"").trim().slice(0,40),event:true})})</script></body></html>

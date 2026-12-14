@@ -42,6 +42,14 @@ def kwline(g):
     return f'<span class="mute" style="font-size:14px;color:var(--mute)">Hoặc nhắn An chữ <span class="kw">{g["kw"]}</span>.</span>' if g.get("kw") else ""
 
 
+# Quà RIÊNG (Anh 14/12): có link để Anh gửi tay, KHÔNG hiện ở Kho quà, menu, trang chủ, sitemap; noindex; không từ khóa bot.
+PRIVATE_GIFTS = [
+    dict(slug="bat-dau-tu-0", file="bat-dau-tu-0.html", nhom="Chuyện tiền", ten="Bắt đầu gửi tiết kiệm từ con số 0",
+         mo="Lịch gửi tiết kiệm bậc thang cho người bắt đầu từ con số 0."),
+    dict(slug="co-san-chia-so", file="co-san-chia-so.html", nhom="Chuyện tiền", ten="Có sẵn một khoản: chia sổ xoay vòng",
+         mo="Chia khoản tiền có sẵn thành các sổ xoay vòng, so sánh tiền lãi."),
+]
+
 ICONS = {
  "stairs": '<svg viewBox="0 0 300 120" aria-hidden="true">' + "".join(
      f'<rect x="{42+i*18}" y="{100-i*7}" width="16" height="{12+i*7}" rx="2" fill="{"#C2693A" if i==11 else ("#36452B" if i%2 else "#8FA57A")}"/>' for i in range(12)) + '</svg>',
@@ -179,7 +187,7 @@ FONT_FACE = ('<style>@font-face{font-family:"Be Vietnam Pro";src:url(assets/font
              '@font-face{font-family:"Be Vietnam Pro";src:url(assets/fonts/bvp-700.woff2) format("woff2");font-weight:700 900;font-display:swap}</style>')
 
 
-def build_gift(g):
+def build_gift(g, private=False):
     src = QUA_SRC / g["file"]
     if not src.exists():
         print("  thiếu quà:", src)
@@ -193,8 +201,8 @@ def build_gift(g):
              f'<meta property="og:type" content="website"><meta property="og:site_name" content="Sổ Tay Của An">'
              f'<meta property="og:title" content="{html.escape(g["ten"], quote=True)}"><meta property="og:description" content="{html.escape(g["mo"], quote=True)}">'
              f'<meta property="og:url" content="{url}"><meta property="og:image" content="{DOMAIN}/assets/og.jpg"><meta name="twitter:card" content="summary_large_image">'
-             '<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><meta name="theme-color" content="#36452B"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="Võ Quốc An">'
-             + jsonld({"@type": "WebApplication", "name": g["ten"], "url": url, "description": g["mo"], "applicationCategory": "FinanceApplication" if g["nhom"] == "Chuyện tiền" else "ReferenceApplication", "operatingSystem": "Mọi trình duyệt", "inLanguage": "vi-VN", "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "author": {"@id": DOMAIN + "/#an"}, "isPartOf": {"@id": DOMAIN + "/#site"}}, crumbs(g["ten"], g["slug"])))
+             '<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><meta name="theme-color" content="#36452B"><meta name="robots" content="' + ("noindex,nofollow" if private else "index,follow,max-image-preview:large") + '"><meta name="author" content="Võ Quốc An">'
+             + ("" if private else jsonld({"@type": "WebApplication", "name": g["ten"], "url": url, "description": g["mo"], "applicationCategory": "FinanceApplication" if g["nhom"] == "Chuyện tiền" else "ReferenceApplication", "operatingSystem": "Mọi trình duyệt", "inLanguage": "vi-VN", "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "author": {"@id": DOMAIN + "/#an"}, "isPartOf": {"@id": DOMAIN + "/#site"}}, crumbs(g["ten"], g["slug"]))))
     h = h.replace("</title>", "</title>" + extra, 1) if 'rel="canonical"' not in h else h
     h = re.sub(r"(<body[^>]*>)", r"\1" + GIFT_BAR, h, count=1)
     assert "m.me/sotaycuaan" in h, "Quà thiếu nút Messenger: " + g["file"]
@@ -243,6 +251,8 @@ def main():
         (DIST / f'{meta["path"]}.html').write_text(tidy(page(meta, body)), encoding="utf-8")
         if meta["path"] != "404":
             urls.append("/" if meta["path"] == "index" else "/" + meta["path"])
+    for g in PRIVATE_GIFTS:
+        build_gift(g, private=True)
     for g in GIFTS:
         if build_gift(g):
             urls.append("/" + g["slug"])
