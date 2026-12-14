@@ -35,7 +35,7 @@ GIFTS = [
     dict(slug="bac-thang", file="gui-luong-bac-thang.html", nhom="Chuyện tiền", mau="t1",
          ten="Gửi lương theo bậc thang 12 sổ", meta="Nhập lương, lãi suất · trang xếp lịch 12 sổ",
          mo="Xếp lịch gửi lương thành 12 sổ xoay vòng, tháng nào cũng có sổ đáo hạn kèm tiền lãi. Làm ngay trên điện thoại.",
-         kw="", icon="stairs"),
+         kw="TIẾT KIỆM BẬC THANG", icon="stairs"),
 ]
 
 def kwline(g):
