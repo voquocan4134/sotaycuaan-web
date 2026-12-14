@@ -33,8 +33,8 @@ GIFTS = [
          mo="Chia lương thành 6 hũ có tên, tính luôn quỹ dự phòng cho nhà có con đi học. Làm ngay trên điện thoại.",
          kw="BẢNG CHIA TIỀN", icon="jars"),
     dict(slug="tiet-kiem-bac-thang", file="gui-luong-bac-thang.html", nhom="Chuyện tiền", mau="t1",
-         ten="Gửi lương theo bậc thang 12 sổ", meta="Nhập lương, lãi suất · trang xếp lịch 12 sổ",
-         mo="Xếp lịch gửi lương thành 12 sổ xoay vòng, tháng nào cũng có sổ đáo hạn kèm tiền lãi. Làm ngay trên điện thoại.",
+         ten="Gửi lương theo bậc thang 12 tháng", meta="3 sổ mỗi tháng vào ngày 01, 11, 21 · trang tự xếp lịch",
+         mo="Xếp lịch gửi lương theo bậc thang 12 tháng, tháng nào cũng có sổ đáo hạn kèm tiền lãi. Làm ngay trên điện thoại.",
          kw="TIẾT KIỆM BẬC THANG", icon="stairs"),
 ]
 
