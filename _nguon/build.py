@@ -16,6 +16,7 @@ DOMAIN = "https://sotaycuaan.com"
 MSG = "https://m.me/sotaycuaan"
 FB = "https://www.facebook.com/sotaycuaan"
 TT = "https://www.tiktok.com/@sotaycuaan"
+YT = "https://www.youtube.com/@sotaycuaan"
 UPDATED = "08/12/2026"
 
 # Kho quà. "file" = tên file luồng quà gửi sang; "slug" = đường dẫn trên web.
@@ -78,7 +79,7 @@ PERSON = {"@type": "Person", "@id": DOMAIN + "/#an", "name": "Võ Quốc An", "a
           "url": DOMAIN + "/gioi-thieu", "image": DOMAIN + "/assets/an.jpg",
           "knowsAbout": ["Quy hoạch đô thị", "Quản lý tài chính gia đình", "Đầu tư dài hạn"],
           "address": {"@type": "PostalAddress", "addressLocality": "TP. Hồ Chí Minh", "addressCountry": "VN"},
-          "sameAs": [FB, TT]}
+          "sameAs": [FB, TT, YT]}
 SITE = {"@type": "WebSite", "@id": DOMAIN + "/#site", "url": DOMAIN + "/", "name": "Sổ Tay Của An",
         "alternateName": "sotaycuaan", "inLanguage": "vi-VN", "publisher": {"@id": DOMAIN + "/#an"}}
 LINKS = ["qua-tang", "gioi-thieu", "lien-he", "chinh-sach"] + [g["slug"] for g in GIFTS]
@@ -170,7 +171,7 @@ def page(meta, body):
 <p class="mute">Chuyện tiền, chuyện đất, chuyện sống tuổi 40. Đôi điều chia sẻ từ cá nhân của mình, không phải khuyến nghị đầu tư hay tư vấn pháp lý.</p>
 <p class="mute">© 2026 Võ Quốc An · <a href="chinh-sach.html" style="padding:0;text-decoration:underline">Miễn trừ và dữ liệu</a></p></div>
 <div><h4>Trong sổ</h4><ul><li><a href="qua-tang.html">Kho quà</a></li><li><a href="gioi-thieu.html">Giới thiệu</a></li><li><a href="lien-he.html">Liên hệ</a></li><li><a href="chinh-sach.html">Chính sách</a></li></ul></div>
-<div><h4>Gặp An ở</h4><ul><li><a href="{MSG}" target="_blank" rel="noopener">Messenger</a></li><li><a href="{FB}" target="_blank" rel="noopener">Fanpage</a></li><li><a href="{TT}" target="_blank" rel="noopener">TikTok</a></li></ul></div>
+<div><h4>Gặp An ở</h4><ul><li><a href="{MSG}" target="_blank" rel="noopener">Messenger</a></li><li><a href="{FB}" target="_blank" rel="noopener">Fanpage</a></li><li><a href="{TT}" target="_blank" rel="noopener">TikTok</a></li><li><a href="{YT}" target="_blank" rel="noopener">YouTube</a></li></ul></div>
 </div></footer>
 {COUNTER}
 </body></html>
