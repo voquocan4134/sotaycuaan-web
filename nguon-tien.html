@@ -58,9 +58,9 @@ input[type=text],textarea{width:100%;font:16px "Be Vietnam Pro",sans-serif;color
 <div class="warn"><b>Một việc nên làm trước:</b> <span id="todo"></span></div>
 </div>
   <div data-res class="card cta">
-<h2 id="ctaT">Con số này có làm bạn giật mình?</h2>
-<p>Nếu cả nhà đang trông vào một nguồn tiền, đừng đợi nó tắt mới tính. An cũng đang tìm thêm nguồn thu và tìm người cùng làm. Nhắn An, mình ngồi xem nhà bạn có thể bắt đầu từ đâu, hợp tác được gì.</p>
-<a class="btn cam" id="send" href="https://m.me/sotaycuaan" target="_blank" rel="noopener">Nhắn tin với An: tìm thêm nguồn tiền</a>
+<h2 id="ctaT">Muốn nhà mình có thêm một nguồn tiền?</h2>
+<p>Mình cũng đi làm lương như bạn, con còn nhỏ, và đang làm thêm ngoài giờ. Nhắn An, kể mình nghe bạn rảnh được bao nhiêu giờ, giỏi việc gì. Đủ duyên thì cùng nhau làm, không thì có thêm một người bạn mới cũng không mất gì.</p>
+<a class="btn cam" id="send" href="https://m.me/sotaycuaan" target="_blank" rel="noopener">Nhắn tin với An</a>
 <p class="mute" style="margin:8px 0 14px;text-align:center">Messenger mở sẵn kết quả của bạn, chỉ cần bấm gửi.</p>
 <button class="btn alt sm" id="copy">Chép kết quả</button>
 <p class="mute" id="copied" style="margin-top:10px"></p>
@@ -101,7 +101,7 @@ function calc(){
     res=m>=120?"trụ được hơn 10 năm":`trụ được ${m.toLocaleString("vi-VN")} tháng`;
     why=`Mỗi tháng còn thiếu ${vnd(gap)}, lấy từ ${vnd(save)} để dành.`;
     todo=m<3?`Để dành cho đủ 3 tháng phần còn thiếu, khoảng ${vnd(gap*3)}.`:m<6?`Nâng tiền dự phòng lên đủ 6 tháng phần còn thiếu, khoảng ${vnd(gap*6)}.`:"Phần dự phòng đã khá ổn. Giờ xem tiền lương đang chiếm bao nhiêu phần trăm và bạn có thấy yên tâm với con số đó không."}
-  $("ctaT").textContent=gap<=0?"Bạn đang ở thế tốt. Muốn làm thêm cùng nhau?":"Con số này có làm bạn giật mình?";
+  $("ctaT").textContent=gap<=0?"Bạn đang ở thế tốt. Muốn làm thêm cùng nhau?":"Muốn nhà mình có thêm một nguồn tiền?";
   $("res").textContent=res;$("why").textContent=why;$("todo").textContent=todo;
   sum=`Chào An, mình vừa thử xem nếu mất lương thì nhà mình xoay xở ra sao.\nKết quả: ${res}.\n`+G.map((g,i)=>`${g[3]} ${pc[i]}%`).join(", ")+".";
 }
