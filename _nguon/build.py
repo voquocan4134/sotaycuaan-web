@@ -203,7 +203,7 @@ FONT_FACE = ('<style>@font-face{font-family:"Be Vietnam Pro";src:url(assets/font
 
 
 # Ô tiền (inputmode="numeric") tự chèn dấu chấm hàng nghìn ngay khi gõ. Chạy ở pha capture để trang đọc số đã chấm.
-MONEY_DOTS = r"""<script>document.addEventListener("input",function(e){var el=e.target;if(!el.matches||!el.matches('input[inputmode="numeric"]'))return;var v=el.value,c=el.selectionStart,n=v.slice(0,c).replace(/\D/g,"").length,d=v.replace(/\D/g,"").replace(/^0+(?=\d)/,""),f=d.replace(/\B(?=(\d{3})+(?!\d))/g,".");if(f===v)return;el.value=f;if(document.activeElement===el){var i=0,k=0;while(i<f.length&&k<n){if(f[i]!==".")k++;i++}el.setSelectionRange(i,i)}},true);document.addEventListener("focusin",function(e){var el=e.target;if(el.matches&&el.matches('input[inputmode="numeric"]')&&el.value==="0")setTimeout(function(){if(el.value==="0")el.select()},0)})</script>"""
+MONEY_DOTS = r"""<script>document.addEventListener("input",function(e){var el=e.target;if(!el.matches||!el.matches('input[inputmode="numeric"]'))return;var v=el.value,c=el.selectionStart,n=v.slice(0,c).replace(/\D/g,"").length,d=v.replace(/\D/g,"").replace(/^0+(?=\d)/,""),f=d.replace(/\B(?=(\d{3})+(?!\d))/g,".");if(f===v)return;el.value=f;if(document.activeElement===el){var i=0,k=0;while(i<f.length&&k<n){if(f[i]!==".")k++;i++}el.setSelectionRange(i,i)}},true);document.addEventListener("click",function(e){var el=e.target;if(el.matches&&el.matches('input[inputmode="numeric"]')&&el.value==="0")el.select()})</script>"""
 
 
 def build_gift(g, private=False):
