@@ -45,22 +45,23 @@ input[type=text],textarea{width:100%;font:16px "Be Vietnam Pro",sans-serif;color
 .kv{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line)}.kv:first-of-type{border-top:0}
 .kv b{white-space:nowrap;color:var(--reu)}
 @media(max-width:420px){.li{grid-template-columns:minmax(0,1fr) 128px}}
+.gate{border:2px solid var(--cam);border-radius:16px;padding:14px 16px;margin:16px 0 0;display:grid;gap:8px;background:var(--card)}.gate b{font-size:19px;color:var(--cam)}.gate button{min-height:44px;font-size:15px}[data-res][hidden]{display:none!important}input::placeholder{color:var(--mute);opacity:.55}
 </style></head><body><div style="background:#36452B;padding:8px 16px;font:600 15px/1.4 'Be Vietnam Pro',system-ui,sans-serif;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap"><a href="/" style="color:#F6F0E1;text-decoration:none;padding:6px 0">‹ Sổ Tay Của An</a><a href="/qua-tang" style="color:#E8B48F;text-decoration:none;padding:6px 0">Xem các quà khác</a></div>
 <div class="wrap">
 <p class="brand">Sổ Tay Của An · Tư duy tiền bạc</p>
 <h1>Bảng chia tiền cho gia đình có con đi học</h1>
 <p>Mỗi tháng lương về, mình chia ngay thành từng phần có tên, thay vì tiêu trước rồi để dành phần còn lại. Điền số của nhà bạn vào ô trắng, trang tự tính. Số có sẵn chỉ là ví dụ để hình dung, trang tự nhớ trên máy bạn.</p>
 <div class="card" id="in"></div>
-<div class="card">
+<div data-res class="card">
 <p class="mute" style="margin:0">Còn lại để chia mỗi tháng</p>
 <div class="big" id="left"></div>
 <p id="rate" style="margin:6px 0 0"></p>
 </div>
-<h2 style="margin-top:26px">Chia phần còn lại thành 6 hũ</h2>
-<p class="mute">Chỉnh tỷ lệ % cho hợp nhà mình. Tổng phải đúng 100%.</p>
-<div class="card"><div class="strip" id="strip" aria-hidden="true"></div><div id="jars"></div><p id="tot" style="margin:10px 0 0;font-weight:600"></p></div>
-<h2 style="margin-top:26px">Quỹ dự phòng: cần bao nhiêu, còn bao lâu</h2>
-<div class="card">
+<h2 data-res style="margin-top:26px">Chia phần còn lại thành 6 hũ</h2>
+<p data-res class="mute">Chỉnh tỷ lệ % cho hợp nhà mình. Tổng phải đúng 100%.</p>
+<div data-res class="card"><div class="strip" id="strip" aria-hidden="true"></div><div id="jars"></div><p id="tot" style="margin:10px 0 0;font-weight:600"></p></div>
+<h2 data-res style="margin-top:26px">Quỹ dự phòng: cần bao nhiêu, còn bao lâu</h2>
+<div data-res class="card">
 <div class="li"><label for="mo">Muốn dự phòng bao nhiêu tháng</label><input type="text" inputmode="numeric" id="mo"></div>
 <div class="li"><label for="have">Hiện đang có (tiền để riêng, rút được trong vài ngày)</label><input type="text" inputmode="numeric" id="have"></div>
 <div style="margin-top:12px" id="ef"></div>
@@ -82,9 +83,9 @@ input[type=text],textarea{width:100%;font:16px "Be Vietnam Pro",sans-serif;color
 </div>
 <script>
 {
-const IN=[["THU NHẬP",[["l1","Lương của mình",20000000],["l2","Lương của vợ/chồng",13000000],["l3","Thu nhập thêm (làm thêm, cho thuê...)",2000000]]],
-["CHI THIẾT YẾU (không cắt được)",[["c1","Tiền nhà / trả góp nhà",6000000],["c2","Ăn uống, chợ",7000000],["c3","Điện, nước, internet, điện thoại",1500000],["c4","Học phí, bán trú, học thêm của con",4500000],["c5","Xăng xe, đi lại",1200000],["c6","Bảo hiểm (y tế, nhân thọ...)",1000000],["c7","Gửi ông bà, hiếu hỉ",1500000]]],
-["CHI LINH HOẠT (bớt được khi cần)",[["f1","Ăn ngoài, cà phê",1500000],["f2","Mua sắm quần áo, đồ dùng",1000000],["f3","Giải trí, du lịch nhỏ",800000],["f4","Khác",500000]]]];
+const IN=[["THU NHẬP (mỗi tháng)",[["l1","Lương của mình",0],["l2","Lương của vợ/chồng",0],["l3","Thu nhập thêm (làm thêm, cho thuê...)",0]]],
+["CHI THIẾT YẾU (đ/tháng)",[["c1","Tiền nhà / trả góp nhà",0],["c2","Ăn uống, chợ",0],["c3","Điện, nước, internet, điện thoại",0],["c4","Học phí, bán trú, học thêm của con",0],["c5","Xăng xe, đi lại",0],["c6","Bảo hiểm (y tế, nhân thọ...)",0],["c7","Gửi ông bà, hiếu hỉ",0]]],
+["CHI LINH HOẠT (đ/tháng)",[["f1","Ăn ngoài, cà phê",0],["f2","Mua sắm quần áo, đồ dùng",0],["f3","Giải trí, du lịch nhỏ",0],["f4","Khác",0]]]];
 const J=[["Quỹ dự phòng",40,"Ốm đau, mất việc, sửa xe sửa nhà. Đủ mức mục tiêu thì chuyển tỷ lệ này sang hũ khác.","#36452B"],["Học hành của con",15,"Học phí đầu năm, đồng phục, sách vở, học thêm, sau này là đại học.","#6E8B5A"],["Tích lũy dài hạn",20,"Phần để dành lâu năm: gửi tiết kiệm, vàng, chứng khoán... tùy cách nhà mình chọn.","#A9B98F"],["Mục tiêu lớn",10,"Đổi nhà, mua xe, sửa nhà. Đặt tên mục tiêu cụ thể cho dễ giữ.","#C2693A"],["Học cho bản thân",5,"Sách, khóa học. Đầu tư vào mình thường lời nhất.","#D9A05B"],["Cho đi, hưởng thụ",10,"Đi chơi cả nhà, quà cho ba mẹ, giúp người khác. Có hũ này thì đỡ thấy khổ.","#E8C9A0"]];
 const K="sotaycuaan-chiatien-v1",$=id=>document.getElementById(id);
 let st={};try{st=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
@@ -95,7 +96,7 @@ const vnd=n=>(n<0?"-":"")+fmt(Math.abs(n))+" đ";
 const get=(k,d)=>st[k]===undefined?d:st[k];
 $("in").innerHTML=IN.map(g=>`<h3 style="margin:${g[0][0]==="T"?0:"16px"} 0 6px;font-size:14px;color:var(--cam)">${g[0]}</h3>`+g[1].map(x=>`<div class="li"><label for="i_${x[0]}">${x[1]}</label><input type="text" inputmode="numeric" id="i_${x[0]}" data-k="${x[0]}"></div>`).join("")+`<div class="sum"><span>Tổng</span><span id="s_${g[1][0][0][0]}"></span></div>`).join("");
 $("jars").innerHTML=J.map((j,i)=>`<div class="jar"><span class="dot" style="background:${j[3]}"></span><span class="t">${i+1}. ${j[0]}</span><input type="text" inputmode="numeric" id="j${i}" data-k="j${i}" aria-label="Tỷ lệ hũ ${j[0]} (%)"><span class="a" id="ja${i}"></span><span class="d">${j[2]}</span></div>`).join("");
-const all=[...IN.flatMap(g=>g[1].map(x=>[x[0],x[2]])),...J.map((j,i)=>["j"+i,j[1]]),["mo",6],["have",50000000]];
+const all=[...IN.flatMap(g=>g[1].map(x=>[x[0],x[2]])),...J.map((j,i)=>["j"+i,j[1]]),["mo",6],["have",0]];
 for(const [k,d] of all){const el=$(k.startsWith("j")?k:(k==="mo"||k==="have")?k:"i_"+k);el.value=fmt(get(k,d));
   el.addEventListener("input",()=>{st[k]=num(el.value);save();calc()});el.addEventListener("blur",()=>{el.value=fmt(get(k,d))})}
 let sum="";
@@ -121,5 +122,35 @@ $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.write
 $("send").addEventListener("click",()=>{const t=sum;$("send").href="https://m.me/sotaycuaan?text="+encodeURIComponent(t);try{navigator.clipboard.writeText(t).catch(()=>{})}catch(e){}$("copied").textContent="Messenger sẽ mở với tin nhắn điền sẵn. Nếu ô tin nhắn trống, bấm giữ để dán, kết quả đã được chép sẵn."});
 
 calc();
+
+// Ô để trống cho người dùng điền số thật; kết quả chỉ hiện khi đã điền (Anh 23/12).
+(function(EXV,need,key,before){
+  const ids=Object.keys(EXV),el=id=>document.getElementById(id),n=id=>+String(el(id).value).replace(/[^\d]/g,"")||0;
+  const ready=()=>need.every(g=>g.some(id=>n(id)>0));
+  let ex=false,prev={};
+  const box=document.createElement("div");box.className="gate";
+  const anchor=el(before).closest(".card");anchor.parentNode.insertBefore(box,anchor);
+  const clean=()=>ids.forEach(id=>{if(!n(id))el(id).value=""});
+  const set=vals=>ids.forEach(id=>{el(id).value=vals[id];el(id).dispatchEvent(new Event("input",{bubbles:true}))});
+  function paint(){
+    const ok=ready();
+    document.querySelectorAll("[data-res]").forEach(x=>x.hidden=!ok);
+    box.innerHTML='<p style="margin:0;font-size:15px"><b style="font-size:15px;color:var(--reu)">📌 Ghi chú:</b> Mọi khoản thu chi tính theo <u>THÁNG</u>. Khoản trả theo năm (học phí, bảo hiểm, Tết) thì lấy cả năm chia 12. Riêng ô "Hiện đang có" là tiền đang để dành.</p>'+(ex?'<b>Đây là số ví dụ</b><span>Chưa phải số của bạn. Xóa đi rồi điền số thật để xem kết quả của mình.</span><button type="button" class="btn">Xóa, điền số của tôi</button>'
+      :'<b>✍️ Điền số thật của bạn</b><span>'+(ok?'Sửa số nào, kết quả đổi theo ngay.':'Các ô đang để trống. Điền xong là kết quả hiện ra bên dưới.')+'</span>'+(ok?'':'<button type="button" class="btn alt">Xem thử ví dụ</button>'));
+  }
+  function leave(){if(!ex)return;ex=false;set(prev);clean();paint()}
+  box.addEventListener("click",e=>{if(!e.target.closest("button"))return;
+    if(ex){leave();el(ids[0]).focus();return}
+    prev={};ids.forEach(id=>prev[id]=el(id).value);const snap=localStorage.getItem(key);
+    ex=true;set(Object.fromEntries(ids.map(id=>[id,EXV[id].toLocaleString("vi-VN")])));
+    try{snap===null?localStorage.removeItem(key):localStorage.setItem(key,snap)}catch(_){}
+    paint()});
+  document.addEventListener("focusin",e=>{if(ex&&e.target.matches("input,select"))leave()});
+  document.addEventListener("input",()=>paint());
+  document.addEventListener("click",e=>{const b=e.target.closest("#send,#copy");if(!b||(ready()&&!ex))return;
+    e.stopPropagation();if(b.id==="send")b.href="https://m.me/sotaycuaan";else el("copied").textContent="Điền số thật của bạn trước rồi hãy chép kết quả."},true);
+  ids.forEach(id=>{el(id).placeholder="VD: "+EXV[id].toLocaleString("vi-VN");el(id).addEventListener("blur",()=>{if(!n(id))el(id).value=""})});
+  clean();paint();
+})({"i_l1": 20000000, "i_l2": 13000000, "i_l3": 2000000, "i_c1": 6000000, "i_c2": 7000000, "i_c3": 1500000, "i_c4": 4500000, "i_c5": 1200000, "i_c6": 1000000, "i_c7": 1500000, "i_f1": 1500000, "i_f2": 1000000, "i_f3": 800000, "i_f4": 500000, "have": 50000000},[["i_l1", "i_l2", "i_l3"], ["i_c1", "i_c2", "i_c3", "i_c4", "i_c5", "i_c6", "i_c7"]],K,"in");
 }
 </script><script data-goatcounter="https://sotaycuaan.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="m.me/sotaycuaan"]');if(!a||!window.goatcounter||!goatcounter.count)return;var p=location.pathname.replace(/\.html$/,"").replace(/^\/+|\/+$/g,"")||"trang-chu";goatcounter.count({path:"nhan-an-"+p,title:"Bấm nhắn An: "+(a.textContent||"").trim().slice(0,40),event:true})})</script></body></html>

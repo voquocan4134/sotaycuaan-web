@@ -50,6 +50,7 @@ tr.yr td{background:var(--soft);font-weight:700;color:var(--reu);font-size:14px}
 .rates label{font-size:13px;color:var(--mute);display:block;margin-bottom:2px}.rates input{text-align:right;padding:8px}
 .hi{color:var(--cam);font-weight:700}
 @media(max-width:420px){.li{grid-template-columns:minmax(0,1fr) 128px}table{font-size:14px}}
+.gate{border:2px solid var(--cam);border-radius:16px;padding:14px 16px;margin:16px 0 0;display:grid;gap:8px;background:var(--card)}.gate b{font-size:19px;color:var(--cam)}.gate button{min-height:44px;font-size:15px}[data-res][hidden]{display:none!important}input::placeholder{color:var(--mute);opacity:.55}
 </style></head><body><div style="background:#36452B;padding:8px 16px;font:600 15px/1.4 'Be Vietnam Pro',system-ui,sans-serif;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap"><a href="/" style="color:#F6F0E1;text-decoration:none;padding:6px 0">‹ Sổ Tay Của An</a><a href="/qua-tang" style="color:#E8B48F;text-decoration:none;padding:6px 0">Xem các quà khác</a></div>
 <div class="wrap">
 <p class="brand">Sổ Tay Của An · Dành riêng cho bạn</p>
@@ -60,19 +61,19 @@ tr.yr td{background:var(--soft);font-weight:700;color:var(--reu);font-size:14px}
 <p style="margin:8px 0 6px;font-size:15px">Mỗi tháng mở mấy sổ</p>
 <div class="seg" id="seg"><button data-n="1">1 sổ</button><button data-n="2">2 sổ</button><button data-n="3">3 sổ</button></div>
 <p class="mute" style="margin:8px 0 4px">An gửi 3 sổ vào ngày 01, 11, 21. Bạn chọn ngày ngay sau ngày mình nhận tiền.</p>
-<div class="li"><label for="a">Tiền mỗi sổ năm đầu (tối thiểu 1.000.000đ)</label><input type="text" inputmode="numeric" id="a"></div>
-<div class="li"><label for="inc">Từ năm thứ hai, mỗi năm mỗi sổ tăng thêm</label><input type="text" inputmode="numeric" id="inc"></div>
+<div class="li"><label for="a">Tiền mỗi sổ gửi hằng tháng, năm đầu (tối thiểu 1.000.000đ)</label><input type="text" inputmode="numeric" id="a"></div>
+<div class="li"><label for="inc">Từ năm thứ hai, mỗi năm tăng mỗi sổ thêm</label><input type="text" inputmode="numeric" id="inc"></div>
 <div class="li"><label for="rate">Lãi suất sổ 12 tháng (%/năm)</label><input type="text" inputmode="decimal" id="rate"></div>
 </div>
-<div class="card">
+<div data-res class="card">
 <p class="mute" style="margin:0" id="fromlbl"></p>
 <div class="big" id="perm"></div>
 <p style="margin:6px 0 12px" id="permtxt"></p>
 <div id="kv"></div>
 </div>
-<h2 style="margin-top:26px">Lịch 36 tháng của bạn</h2>
-<p class="mute">Cột "Nhận về" là tiền sổ đáo hạn tháng đó, rút ra dùng. Cột "Gửi" là tiền lương tháng đó gửi thành sổ mới.</p>
-<div class="card" style="padding:10px 14px"><table><thead><tr><th>Tháng</th><th class="r">Gửi</th><th class="r">Nhận về</th></tr></thead><tbody id="tb"></tbody></table></div>
+<h2 data-res style="margin-top:26px">Lịch 36 tháng của bạn</h2>
+<p data-res class="mute">Cột "Nhận về" là tiền sổ đáo hạn tháng đó, rút ra dùng. Cột "Gửi" là tiền lương tháng đó gửi thành sổ mới.</p>
+<div data-res class="card" style="padding:10px 14px"><table><thead><tr><th>Tháng</th><th class="r">Gửi/tháng</th><th class="r">Nhận về/tháng</th></tr></thead><tbody id="tb"></tbody></table></div>
 <div class="card">
 <h2>Vài điều nên nhớ</h2>
 <ul style="margin:0"><li>12 tháng đầu chưa có sổ nào đáo hạn. Tiền mỗi sổ nhỏ nên chi tiêu trong nhà gần như không bị ảnh hưởng, mà thói quen gửi đúng ngày đã thành nếp.</li>
@@ -107,7 +108,7 @@ function bindMonth(id,st,k,K,cb){const el=$(id);el.innerHTML=months.map(o=>`<opt
 let SUM="";
 $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(SUM);$("copied").textContent="Đã chép. Mở Messenger và dán vào tin nhắn gửi An."}catch(e){$("copied").textContent=SUM}});
 $("send").addEventListener("click",()=>{$("send").href="https://m.me/sotaycuaan?text="+encodeURIComponent(SUM);try{navigator.clipboard.writeText(SUM).catch(()=>{})}catch(e){}$("copied").textContent="Messenger sẽ mở với tin nhắn điền sẵn. Nếu ô tin nhắn trống, bấm giữ để dán, kết quả đã được chép sẵn."});
-const K="sotaycuaan-batdau0-v1";let st=load(K,{start:"",n:3,a:1000000,inc:1000000,rate:6.5});
+const K="sotaycuaan-batdau0-v2";let st=load(K,{start:"",n:3,a:0,inc:0,rate:6.5});
 function calc(){
   paintSeg("seg",st.n);const r=st.rate/100,n=st.n;
   const dep=i=>n*(st.a+Math.floor((i-1)/12)*st.inc);
@@ -126,5 +127,35 @@ function calc(){
 }
 bindMonth("start",st,"start",K,calc);bindSeg("seg",st,"n",K,calc);bindMoney("a",st,"a",K,calc);bindMoney("inc",st,"inc",K,calc);bindDec("rate",st,"rate",K,calc);calc();
 
+
+// Ô để trống cho người dùng điền số thật; kết quả chỉ hiện khi đã điền (Anh 23/12).
+(function(EXV,need,key,before){
+  const ids=Object.keys(EXV),el=id=>document.getElementById(id),n=id=>+String(el(id).value).replace(/[^\d]/g,"")||0;
+  const ready=()=>need.every(g=>g.some(id=>n(id)>0));
+  let ex=false,prev={};
+  const box=document.createElement("div");box.className="gate";
+  const anchor=el(before).closest(".card");anchor.parentNode.insertBefore(box,anchor);
+  const clean=()=>ids.forEach(id=>{if(!n(id))el(id).value=""});
+  const set=vals=>ids.forEach(id=>{el(id).value=vals[id];el(id).dispatchEvent(new Event("input",{bubbles:true}))});
+  function paint(){
+    const ok=ready();
+    document.querySelectorAll("[data-res]").forEach(x=>x.hidden=!ok);
+    box.innerHTML='<p style="margin:0;font-size:15px"><b style="font-size:15px;color:var(--reu)">📌 Ghi chú:</b> Tiền gửi và tiền nhận về tính theo <u>THÁNG</u>. Phần tăng thêm mỗi sổ là <u>mỗi NĂM</u> một lần. Lãi suất là %/năm.</p>'+(ex?'<b>Đây là số ví dụ</b><span>Chưa phải số của bạn. Xóa đi rồi điền số thật để xem kết quả của mình.</span><button type="button" class="btn">Xóa, điền số của tôi</button>'
+      :'<b>✍️ Điền số thật của bạn</b><span>'+(ok?'Sửa số nào, kết quả đổi theo ngay.':'Các ô đang để trống. Điền xong là kết quả hiện ra bên dưới.')+'</span>'+(ok?'':'<button type="button" class="btn alt">Xem thử ví dụ</button>'));
+  }
+  function leave(){if(!ex)return;ex=false;set(prev);clean();paint()}
+  box.addEventListener("click",e=>{if(!e.target.closest("button"))return;
+    if(ex){leave();el(ids[0]).focus();return}
+    prev={};ids.forEach(id=>prev[id]=el(id).value);const snap=localStorage.getItem(key);
+    ex=true;set(Object.fromEntries(ids.map(id=>[id,EXV[id].toLocaleString("vi-VN")])));
+    try{snap===null?localStorage.removeItem(key):localStorage.setItem(key,snap)}catch(_){}
+    paint()});
+  document.addEventListener("focusin",e=>{if(ex&&e.target.matches("input,select"))leave()});
+  document.addEventListener("input",()=>paint());
+  document.addEventListener("click",e=>{const b=e.target.closest("#send,#copy");if(!b||(ready()&&!ex))return;
+    e.stopPropagation();if(b.id==="send")b.href="https://m.me/sotaycuaan";else el("copied").textContent="Điền số thật của bạn trước rồi hãy chép kết quả."},true);
+  ids.forEach(id=>{el(id).placeholder="VD: "+EXV[id].toLocaleString("vi-VN");el(id).addEventListener("blur",()=>{if(!n(id))el(id).value=""})});
+  clean();paint();
+})({a:1000000,inc:1000000},[["a"]],K,"a");
 }
 </script><script data-goatcounter="https://sotaycuaan.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="m.me/sotaycuaan"]');if(!a||!window.goatcounter||!goatcounter.count)return;var p=location.pathname.replace(/\.html$/,"").replace(/^\/+|\/+$/g,"")||"trang-chu";goatcounter.count({path:"nhan-an-"+p,title:"Bấm nhắn An: "+(a.textContent||"").trim().slice(0,40),event:true})})</script></body></html>
