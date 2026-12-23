@@ -29,6 +29,11 @@ GIFTS = [
              "Thấy mỗi nguồn thu đang chiếm bao nhiêu phần trăm",
              "Biết một việc nên làm trước"],
          icon="sources"),
+    dict(slug="tiet-kiem-bac-thang", file="gui-luong-bac-thang.html", nhom="Chuyện tiền", mau="t1",
+         ten="Gửi tiết kiệm sao cho tối ưu?", meta="3 sổ mỗi tháng",
+         mo="Cách Nhà An gửi lương: mỗi tháng 3 sổ 12 tháng. Sau một năm, tháng nào cũng có sổ tới hạn kèm tiền lãi, cần tiền không phải phá sổ lớn.",
+         kw="TIẾT KIỆM BẬC THANG", the="Gửi tiết kiệm sao cho tối ưu?", nut="Xếp lịch gửi lương của bạn", loi=['Lịch gửi 3 sổ mỗi tháng, xếp sẵn theo ngày nhận lương', 'Biết từ tháng nào có sổ đáo hạn, mỗi tháng thêm bao nhiêu tiền lãi', 'Cần tiền gấp vẫn rút được một phần, không phải phá cả sổ'],
+         icon="stairs"),
     dict(slug="tu-cham", file="tu-cham-suc-khoe-tai-chinh.html", nhom="Chuyện tiền", mau="t1",
          ten="Tự chấm sức khỏe tài chính", meta="12 câu · khoảng 3 phút",
          mo="Trả lời 12 câu, biết ngay điểm trên thang 100, chỗ nào đang hở và 3 việc nên làm trước.",
@@ -44,11 +49,6 @@ GIFTS = [
          mo="Nhập thu chi, trang tự chia lương thành 6 hũ và cho biết quỹ dự phòng còn thiếu bao nhiêu, bao lâu nữa thì đủ.",
          kw="BẢNG CHIA TIỀN", the="Lương về là hết? Chia 6 hũ để cuối tháng vẫn còn tiền", nut="Chia lương nhà bạn", loi=['Biết mỗi tháng nhà bạn thật sự còn dư bao nhiêu', 'Lương chia sẵn vào 6 hũ, ra số tiền cụ thể từng hũ', 'Quỹ dự phòng còn thiếu bao nhiêu, mấy tháng nữa thì đủ'],
          icon="jars"),
-    dict(slug="tiet-kiem-bac-thang", file="gui-luong-bac-thang.html", nhom="Chuyện tiền", mau="t1",
-         ten="Gửi tiết kiệm sao cho tối ưu?", meta="3 sổ mỗi tháng",
-         mo="Cách Nhà An gửi lương: mỗi tháng 3 sổ 12 tháng. Sau một năm, tháng nào cũng có sổ tới hạn kèm tiền lãi, cần tiền không phải phá sổ lớn.",
-         kw="TIẾT KIỆM BẬC THANG", the="Gửi tiết kiệm sao cho tối ưu?", nut="Xếp lịch gửi lương của bạn", loi=['Lịch gửi 3 sổ mỗi tháng, xếp sẵn theo ngày nhận lương', 'Biết từ tháng nào có sổ đáo hạn, mỗi tháng thêm bao nhiêu tiền lãi', 'Cần tiền gấp vẫn rút được một phần, không phải phá cả sổ'],
-         icon="stairs"),
 ]
 
 def kwline(g):
