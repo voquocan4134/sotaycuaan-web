@@ -19,6 +19,7 @@ p{margin:0 0 12px}ul{margin:0 0 12px;padding-left:20px}li{margin-bottom:6px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px 0}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--reu);color:var(--onreu);font:700 17px "Be Vietnam Pro",sans-serif;cursor:pointer;text-decoration:none;padding:12px 18px}
 .btn.alt{background:transparent;color:var(--reu);border:2px solid var(--reu)}.btn.cam{background:var(--cam);color:#fff}
+.cta{border:3px solid var(--cam)}.cta h2{font-size:25px;line-height:1.25;color:var(--cam)}.cta .btn.cam{min-height:68px;font-size:19px;text-align:center}.cta .btn.sm{width:auto;min-height:40px;font-size:14px;margin:0 auto;border-width:1px}
 .row{display:grid;gap:10px;margin-top:14px}
 button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--cam);outline-offset:2px}
 .bar{height:10px;border-radius:10px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--cam);transition:width .3s}
@@ -48,26 +49,27 @@ input[type=text],textarea{width:100%;font:16px "Be Vietnam Pro",sans-serif;color
 <p class="brand">Sổ Tay Của An · Tư duy tiền bạc</p>
 <h1>Mất tiền lương, nhà bạn trụ được mấy tháng?</h1>
 <p>Tiền vào nhà thường đến từ 4 nhóm. Điền số của cả nhà để xem mỗi nhóm đang chiếm bao nhiêu, và nếu tiền lương dừng lại thì còn trụ được bao lâu.</p>
-<div class="card">
-<h2>Xem xong rồi thì sao?</h2>
-<p>Bấm "Nhắn tin với An", Messenger sẽ mở sẵn tin nhắn có kết quả của bạn, chỉ cần bấm gửi. Chỗ nào chưa hiểu thì nhắn An, An chia sẻ thêm cho.</p>
-<div class="row"><button class="btn alt" id="copy">Chép kết quả</button>
-<a class="btn cam" id="send" href="https://m.me/sotaycuaan" target="_blank" rel="noopener">Nhắn tin với An</a></div>
-<p class="mute" id="copied" style="margin-top:10px"></p>
-</div>
-<div data-res class="card">
+<div class="card" id="in"></div>
+  <div data-res class="card">
 <p class="mute" style="margin:0">Nếu mất tiền lương, nhà bạn</p>
 <div class="big" id="res" style="white-space:normal"></div>
 <p id="why" style="margin:8px 0 0"></p>
 <div class="grid4" id="pc"></div>
 <div class="warn"><b>Một việc nên làm trước:</b> <span id="todo"></span></div>
 </div>
-<div data-res class="card">
+  <div data-res class="card cta">
+<h2 id="ctaT">Con số này có làm bạn giật mình?</h2>
+<p>Nếu cả nhà đang trông vào một nguồn tiền, đừng đợi nó tắt mới tính. An cũng đang tìm thêm nguồn thu và tìm người cùng làm. Nhắn An, mình ngồi xem nhà bạn có thể bắt đầu từ đâu, hợp tác được gì.</p>
+<a class="btn cam" id="send" href="https://m.me/sotaycuaan" target="_blank" rel="noopener">Nhắn tin với An: tìm thêm nguồn tiền</a>
+<p class="mute" style="margin:8px 0 14px;text-align:center">Messenger mở sẵn kết quả của bạn, chỉ cần bấm gửi.</p>
+<button class="btn alt sm" id="copy">Chép kết quả</button>
+<p class="mute" id="copied" style="margin-top:10px"></p>
+</div>
+  <div data-res class="card">
 <h2>Muốn biết mỗi tháng để dành được bao nhiêu?</h2>
 <p>Thử chia tiền cả nhà theo 6 hũ, trang tính luôn quỹ dự phòng cần bao nhiêu.</p>
 <a class="btn alt" href="https://sotaycuaan.com/chia-tien?ref=nguon-tien">Mở Bảng chia tiền</a>
 </div>
-<div class="card" id="in"></div>
 <p class="note">Cách chia 4 nhóm thu nhập theo ý tưởng của Robert Kiyosaki. Đây là chia sẻ cá nhân, không phải khuyến nghị đầu tư. Bản 12/2026 · Võ Quốc An.</p>
 </div>
 <script>
@@ -99,6 +101,7 @@ function calc(){
     res=m>=120?"trụ được hơn 10 năm":`trụ được ${m.toLocaleString("vi-VN")} tháng`;
     why=`Mỗi tháng còn thiếu ${vnd(gap)}, lấy từ ${vnd(save)} để dành.`;
     todo=m<3?`Để dành cho đủ 3 tháng phần còn thiếu, khoảng ${vnd(gap*3)}.`:m<6?`Nâng tiền dự phòng lên đủ 6 tháng phần còn thiếu, khoảng ${vnd(gap*6)}.`:"Phần dự phòng đã khá ổn. Giờ xem tiền lương đang chiếm bao nhiêu phần trăm và bạn có thấy yên tâm với con số đó không."}
+  $("ctaT").textContent=gap<=0?"Bạn đang ở thế tốt. Muốn làm thêm cùng nhau?":"Con số này có làm bạn giật mình?";
   $("res").textContent=res;$("why").textContent=why;$("todo").textContent=todo;
   sum=`Chào An, mình vừa thử xem nếu mất lương thì nhà mình xoay xở ra sao.\nKết quả: ${res}.\n`+G.map((g,i)=>`${g[3]} ${pc[i]}%`).join(", ")+".";
 }
