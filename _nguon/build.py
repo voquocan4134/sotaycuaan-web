@@ -202,6 +202,10 @@ FONT_FACE = ('<style>@font-face{font-family:"Be Vietnam Pro";src:url(assets/font
              '@font-face{font-family:"Be Vietnam Pro";src:url(assets/fonts/bvp-700.woff2) format("woff2");font-weight:700 900;font-display:swap}</style>')
 
 
+# Ô tiền (inputmode="numeric") tự chèn dấu chấm hàng nghìn ngay khi gõ. Chạy ở pha capture để trang đọc số đã chấm.
+MONEY_DOTS = r"""<script>document.addEventListener("input",function(e){var el=e.target;if(!el.matches||!el.matches('input[inputmode="numeric"]'))return;var v=el.value,c=el.selectionStart,n=v.slice(0,c).replace(/\D/g,"").length,d=v.replace(/\D/g,"").replace(/^0+(?=\d)/,""),f=d.replace(/\B(?=(\d{3})+(?!\d))/g,".");if(f===v)return;el.value=f;if(document.activeElement===el){var i=0,k=0;while(i<f.length&&k<n){if(f[i]!==".")k++;i++}el.setSelectionRange(i,i)}},true);document.addEventListener("focusin",function(e){var el=e.target;if(el.matches&&el.matches('input[inputmode="numeric"]')&&el.value==="0")setTimeout(function(){el.select()},0)})</script>"""
+
+
 def build_gift(g, private=False):
     src = QUA_SRC / g["file"]
     if not src.exists():
@@ -228,7 +232,7 @@ def build_gift(g, private=False):
         h = h2
     assert not re.search(r"\.xlsx|\.pdf|dropbox\.com|\bExcel\b", h, re.I), "Quà còn nhắc file tải: " + g["file"]
     h = re.sub(r"<title>([^<]*)</title>", lambda m: f"<title>{m.group(1)} · Sổ Tay Của An</title>" if "Sổ Tay" not in m.group(1) else m.group(0), h, count=1)
-    h = h.replace("</body>", COUNTER + "</body>", 1)
+    h = h.replace("</body>", MONEY_DOTS + COUNTER + "</body>", 1)
     (DIST / f"{g['slug']}.html").write_text(tidy(h), encoding="utf-8")
     return True
 
