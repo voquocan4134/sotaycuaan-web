@@ -21,6 +21,14 @@ UPDATED = "08/12/2026"
 
 # Kho quà. "file" = tên file luồng quà gửi sang; "slug" = đường dẫn trên web.
 GIFTS = [
+    dict(slug="nguon-tien", file="nguon-tien.html", nhom="Chuyện tiền", mau="t1",
+         ten="Mất tiền lương, nhà bạn trụ được mấy tháng?", meta="4 nguồn thu · khoảng 3 phút",
+         mo="Xem tiền vào nhà đến từ đâu và nếu mất lương thì còn trụ được bao lâu.",
+         kw="NGUỒN TIỀN", the="Nếu mai mất lương, nhà bạn trụ được mấy tháng?", nut="Tính thử nhà bạn", loi=[
+             "Số tháng nhà bạn còn trụ được nếu lương dừng lại",
+             "Thấy mỗi nguồn thu đang chiếm bao nhiêu phần trăm",
+             "Biết một việc nên làm trước"],
+         icon="sources"),
     dict(slug="tu-cham", file="tu-cham-suc-khoe-tai-chinh.html", nhom="Chuyện tiền", mau="t1",
          ten="Tự chấm sức khỏe tài chính", meta="12 câu · khoảng 3 phút",
          mo="Trả lời 12 câu, biết ngay điểm trên thang 100, chỗ nào đang hở và 3 việc nên làm trước.",
@@ -41,14 +49,6 @@ GIFTS = [
          mo="Cách Nhà An gửi lương: mỗi tháng 3 sổ 12 tháng. Sau một năm, tháng nào cũng có sổ tới hạn kèm tiền lãi, cần tiền không phải phá sổ lớn.",
          kw="TIẾT KIỆM BẬC THANG", the="Tháng nào cũng có thêm một khoản lãi về tay", nut="Xếp lịch gửi lương của bạn", loi=['Lịch gửi 3 sổ mỗi tháng, xếp sẵn theo ngày nhận lương', 'Biết từ tháng nào có sổ đáo hạn, mỗi tháng thêm bao nhiêu tiền lãi', 'Cần tiền gấp vẫn rút được một phần, không phải phá cả sổ'],
          icon="stairs"),
-    dict(slug="nguon-tien", file="nguon-tien.html", nhom="Chuyện tiền", mau="t1",
-         ten="Mất tiền lương, nhà bạn trụ được mấy tháng?", meta="4 nguồn thu · khoảng 3 phút",
-         mo="Xem tiền vào nhà đến từ đâu và nếu mất lương thì còn trụ được bao lâu.",
-         kw="NGUỒN TIỀN", the="Nếu mai mất lương, nhà bạn trụ được mấy tháng?", nut="Tính thử nhà bạn", loi=[
-             "Số tháng nhà bạn còn trụ được nếu lương dừng lại",
-             "Thấy mỗi nguồn thu đang chiếm bao nhiêu phần trăm",
-             "Biết một việc nên làm trước"],
-         icon="sources"),
 ]
 
 def kwline(g):

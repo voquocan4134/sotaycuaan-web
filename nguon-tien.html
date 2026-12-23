@@ -19,7 +19,7 @@ p{margin:0 0 12px}ul{margin:0 0 12px;padding-left:20px}li{margin-bottom:6px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px 0}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--reu);color:var(--onreu);font:700 17px "Be Vietnam Pro",sans-serif;cursor:pointer;text-decoration:none;padding:12px 18px}
 .btn.alt{background:transparent;color:var(--reu);border:2px solid var(--reu)}.btn.cam{background:var(--cam);color:#fff}
-.cta{border:3px solid var(--cam)}.cta h2{font-size:25px;line-height:1.25;color:var(--cam)}.cta .btn.cam{min-height:68px;font-size:19px;text-align:center}.cta .btn.sm{width:auto;min-height:40px;font-size:14px;margin:0 auto;border-width:1px}
+.cta{border:3px solid var(--cam)}.cta h2{font-size:25px;line-height:1.25;color:var(--cam)}.cta .btn.cam{min-height:68px;font-size:19px;text-align:center}
 .row{display:grid;gap:10px;margin-top:14px}
 button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--cam);outline-offset:2px}
 .bar{height:10px;border-radius:10px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--cam);transition:width .3s}
@@ -62,7 +62,6 @@ input[type=text],textarea{width:100%;font:16px "Be Vietnam Pro",sans-serif;color
 <p>Mình cũng đi làm lương như bạn, con còn nhỏ, và đang làm thêm ngoài giờ. Nhắn An, kể mình nghe bạn rảnh được bao nhiêu giờ, giỏi việc gì. Đủ duyên thì cùng nhau làm, không thì có thêm một người bạn mới cũng không mất gì.</p>
 <a class="btn cam" id="send" href="https://m.me/sotaycuaan" target="_blank" rel="noopener">Nhắn tin với An</a>
 <p class="mute" style="margin:8px 0 14px;text-align:center">Messenger mở sẵn kết quả của bạn, chỉ cần bấm gửi.</p>
-<button class="btn alt sm" id="copy">Chép kết quả</button>
 <p class="mute" id="copied" style="margin-top:10px"></p>
 </div>
   <div data-res class="card">
@@ -105,7 +104,7 @@ function calc(){
   $("res").textContent=res;$("why").textContent=why;$("todo").textContent=todo;
   sum=`Chào An, mình vừa thử xem nếu mất lương thì nhà mình xoay xở ra sao.\nKết quả: ${res}.\n`+G.map((g,i)=>`${g[3]} ${pc[i]}%`).join(", ")+".";
 }
-$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(sum);$("copied").textContent="Đã chép. Mở Messenger và dán vào tin nhắn gửi An."}catch(e){$("copied").textContent=sum}});
+
 $("send").addEventListener("click",()=>{const t=sum;$("send").href="https://m.me/sotaycuaan?text="+encodeURIComponent(t);try{navigator.clipboard.writeText(t).catch(()=>{})}catch(e){}$("copied").textContent="Messenger sẽ mở với tin nhắn điền sẵn. Nếu ô tin nhắn trống, bấm giữ để dán, kết quả đã được chép sẵn."});
 
 calc();
@@ -138,8 +137,8 @@ calc();
     paint()});
   document.addEventListener("focusin",e=>{if(ex&&e.target.matches("input,select"))leave()});
   document.addEventListener("input",()=>paint());
-  document.addEventListener("click",e=>{const b=e.target.closest("#send,#copy");if(!b||(ready()&&!ex))return;
-    e.stopPropagation();if(b.id==="send")b.href="https://m.me/sotaycuaan";else el("copied").textContent="Điền số thật của bạn trước rồi hãy chép kết quả."},true);
+  document.addEventListener("click",e=>{const b=e.target.closest("#send");if(!b||(ready()&&!ex))return;
+    e.stopPropagation();b.href="https://m.me/sotaycuaan"},true);
   ids.forEach(id=>{el(id).placeholder="VD: "+EXV[id].toLocaleString("vi-VN");el(id).addEventListener("blur",()=>{if(!n(id))el(id).value=zero(id)})});
   clean();paint();
 })({"n1":30000000,"n2":4000000,"n3":0,"n4":1000000,"chi":22000000,"save":60000000},[["n1","n2","n3","n4"],["chi"]],K,"in");

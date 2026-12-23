@@ -46,11 +46,12 @@ input[type=text],textarea{width:100%;font:16px "Be Vietnam Pro",sans-serif;color
 .kv b{white-space:nowrap;color:var(--reu)}
 @media(max-width:420px){.li{grid-template-columns:minmax(0,1fr) 128px}}
 .gate{border:2px solid var(--cam);border-radius:16px;padding:14px 16px;margin:16px 0 0;display:grid;gap:8px;background:var(--card)}.gate b{font-size:19px;color:var(--cam)}.gate button{min-height:44px;font-size:15px}[data-res][hidden]{display:none!important}input::placeholder{color:var(--mute);opacity:.55}
+.cta{border:3px solid var(--cam)}.cta h2{font-size:25px;line-height:1.25;color:var(--cam);margin-top:0}.cta .btn.cam{min-height:68px;font-size:19px;text-align:center}
 </style></head><body><div style="background:#36452B;padding:8px 16px;font:600 15px/1.4 'Be Vietnam Pro',system-ui,sans-serif;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap"><a href="/" style="color:#F6F0E1;text-decoration:none;padding:6px 0">‹ Sổ Tay Của An</a><a href="/qua-tang" style="color:#E8B48F;text-decoration:none;padding:6px 0">Xem các quà khác</a></div>
 <div class="wrap">
 <p class="brand">Sổ Tay Của An · Tư duy tiền bạc</p>
 <h1>Bảng chia tiền cho gia đình có con đi học</h1>
-<p>Mỗi tháng lương về, mình chia ngay thành từng phần có tên, thay vì tiêu trước rồi để dành phần còn lại. Điền số của nhà bạn vào ô trắng, trang tự tính. Số có sẵn chỉ là ví dụ để hình dung, trang tự nhớ trên máy bạn.</p>
+<p>Mỗi tháng lương về, mình chia ngay thành từng phần có tên, thay vì tiêu trước rồi để dành phần còn lại. Điền số của nhà bạn vào ô trắng, trang tự tính. Trang tự nhớ số trên máy bạn.</p>
 <div class="card" id="in"></div>
 <div data-res class="card">
 <p class="mute" style="margin:0">Còn lại để chia mỗi tháng</p>
@@ -72,11 +73,11 @@ input[type=text],textarea{width:100%;font:16px "Be Vietnam Pro",sans-serif;color
 <h2>Vài điều mình rút ra sau mấy năm tự quản lý tiền</h2>
 <ul><li>Quỹ dự phòng làm trước, đầu tư làm sau. Không có quỹ này, gặp chuyện là phải bán tài sản đúng lúc giá xấu.</li><li>Tiền học của con là khoản chắc chắn tăng theo năm. Tách riêng một hũ để không bị bất ngờ đầu năm học.</li><li>Chia ngay ngày lương về. Để cuối tháng mới chia thì thường không còn gì để chia.</li><li>Không cần đúng tuyệt đối. Ghi đều 3 tháng là đã thấy khác.</li></ul>
 </div>
-<div class="card">
-<h2>Chia xong rồi thì sao?</h2>
-<p>Bấm "Nhắn tin với An", Messenger sẽ mở sẵn tin nhắn có kết quả của bạn, chỉ cần bấm gửi. Nhà An cũng chia theo kiểu này mấy năm nay. Chỗ nào chưa hiểu thì nhắn An, An chia sẻ thêm cho.</p>
-<div class="row"><button class="btn alt" id="copy">Chép kết quả</button>
-<a class="btn cam" id="send" href="https://m.me/sotaycuaan" target="_blank" rel="noopener">Nhắn tin với An</a></div>
+<div data-res class="card cta">
+<h2>Chia xong, nhà bạn còn dư được bao nhiêu?</h2>
+<p>Mình cũng đi làm lương như bạn, con còn nhỏ, nhà An chia tiền kiểu này mấy năm nay và mình đang làm thêm ngoài giờ. Nhắn An, kể mình nghe hũ nào nhà bạn đang chật. Đủ duyên thì cùng nhau làm, không thì có thêm một người bạn mới cũng không mất gì.</p>
+<a class="btn cam" id="send" href="https://m.me/sotaycuaan" target="_blank" rel="noopener">Nhắn tin với An</a>
+<p class="mute" style="margin:8px 0 0;text-align:center">Messenger mở sẵn kết quả của bạn, chỉ cần bấm gửi.</p>
 <p class="mute" id="copied" style="margin-top:10px"></p>
 </div>
 <p class="note">Đôi điều chia sẻ từ cá nhân của mình, mình không khuyến nghị đầu tư gì đâu nhé. Tỷ lệ phù hợp mỗi nhà một khác. Bản 12/2026 · Võ Quốc An.</p>
@@ -118,7 +119,7 @@ function calc(){
   $("efb").style.width=(need?Math.min(1,have/need)*100:0)+"%";
   sum=`Chào An, mình vừa thử chia các khoản trong nhà theo 6 hũ.\nCòn lại mỗi tháng: ${vnd(left)} (${Math.round(rate*100)}% tổng thu).\nQuỹ dự phòng: có ${vnd(have)}, cần ${vnd(need)}`+(m?`, khoảng ${m} tháng nữa thì đủ.`:m===0?", đã đủ.":".")+`\nHũ: `+J.map((j,i)=>`${j[0]} ${pc[i]}%`).join(", ")+".";
 }
-$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(sum);$("copied").textContent="Đã chép. Mở Messenger và dán vào tin nhắn gửi An."}catch(e){$("copied").textContent=sum}});
+
 $("send").addEventListener("click",()=>{const t=sum;$("send").href="https://m.me/sotaycuaan?text="+encodeURIComponent(t);try{navigator.clipboard.writeText(t).catch(()=>{})}catch(e){}$("copied").textContent="Messenger sẽ mở với tin nhắn điền sẵn. Nếu ô tin nhắn trống, bấm giữ để dán, kết quả đã được chép sẵn."});
 
 calc();
@@ -151,8 +152,8 @@ calc();
     paint()});
   document.addEventListener("focusin",e=>{if(ex&&e.target.matches("input,select"))leave()});
   document.addEventListener("input",()=>paint());
-  document.addEventListener("click",e=>{const b=e.target.closest("#send,#copy");if(!b||(ready()&&!ex))return;
-    e.stopPropagation();if(b.id==="send")b.href="https://m.me/sotaycuaan";else el("copied").textContent="Điền số thật của bạn trước rồi hãy chép kết quả."},true);
+  document.addEventListener("click",e=>{const b=e.target.closest("#send");if(!b||(ready()&&!ex))return;
+    e.stopPropagation();b.href="https://m.me/sotaycuaan"},true);
   ids.forEach(id=>{el(id).placeholder="VD: "+EXV[id].toLocaleString("vi-VN");el(id).addEventListener("blur",()=>{if(!n(id))el(id).value=zero(id)})});
   clean();paint();
 })({"i_l1": 20000000, "i_l2": 13000000, "i_l3": 2000000, "i_c1": 6000000, "i_c2": 7000000, "i_c3": 1500000, "i_c4": 4500000, "i_c5": 1200000, "i_c6": 1000000, "i_c7": 1500000, "i_f1": 1500000, "i_f2": 1000000, "i_f3": 800000, "i_f4": 500000, "have": 50000000},[["i_l1", "i_l2", "i_l3"], ["i_c1", "i_c2", "i_c3", "i_c4", "i_c5", "i_c6", "i_c7"]],K,"in");

@@ -48,6 +48,7 @@ details.st summary::-webkit-details-marker{display:none}
 .mark button.on[data-v=q]{border-color:var(--cam);background:var(--cam);color:#fff}
 .flag{padding:10px 0;border-top:1px solid var(--line)}.flag:first-of-type{border-top:0}.flag b{color:var(--cam)}
 .f{margin-bottom:12px}.f label{display:block;font-size:14px;font-weight:600;color:var(--reu);margin-bottom:4px}
+.cta{border:3px solid var(--cam)}.cta h2{font-size:25px;line-height:1.25;color:var(--cam);margin-top:0}.cta .btn.cam{min-height:68px;font-size:19px;text-align:center}
 </style></head><body><div style="background:#36452B;padding:8px 16px;font:600 15px/1.4 'Be Vietnam Pro',system-ui,sans-serif;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap"><a href="/" style="color:#F6F0E1;text-decoration:none;padding:6px 0">‹ Sổ Tay Của An</a><a href="/qua-tang" style="color:#E8B48F;text-decoration:none;padding:6px 0">Xem các quà khác</a></div>
 <div class="wrap">
 <p class="brand">Sổ Tay Của An · Hiểu đúng quy hoạch</p>
@@ -65,11 +66,11 @@ details.st summary::-webkit-details-marker{display:none}
 <h2 style="margin-top:28px">Ghi chép khi đi xem đất</h2>
 <p class="mute">Điền tới đâu hay tới đó. Chỉ lưu trên máy của bạn.</p>
 <div class="card" id="notes"></div>
-<div class="card">
-<h2>Tra xong vẫn còn chỗ chưa hiểu?</h2>
-<p>Bấm "Nhắn tin với An", Messenger sẽ mở sẵn tin nhắn có ghi chép của bạn. Gửi kèm số tờ, số thửa hoặc ảnh chụp bản đồ bạn tra được. An xem cùng trên bản đồ quy hoạch đã công bố công khai và nói bạn nghe An thấy gì. An không môi giới và không nhận xét "khu nào sắp lên".</p>
-<div class="row"><button class="btn alt" id="copy">Chép ghi chép</button>
-<a class="btn cam" id="send" href="https://m.me/sotaycuaan" target="_blank" rel="noopener">Nhắn tin với An</a></div>
+<div class="card cta">
+<h2>Tra xong vẫn còn chỗ chưa yên tâm?</h2>
+<p>Gửi kèm số tờ, số thửa hoặc ảnh chụp bản đồ bạn tra được. An xem cùng trên bản đồ quy hoạch đã công bố công khai và nói bạn nghe An thấy gì. An không môi giới và không nhận xét "khu nào sắp lên". Trước khi cọc có thêm một người bạn cùng xem bản đồ cũng không mất gì.</p>
+<a class="btn cam" id="send" href="https://m.me/sotaycuaan" target="_blank" rel="noopener">Nhắn tin với An</a>
+<p class="mute" style="margin:8px 0 0;text-align:center">Messenger mở sẵn ghi chép của bạn, chỉ cần bấm gửi.</p>
 <p class="mute" id="copied" style="margin-top:10px"></p>
 </div>
 <p class="note"><b>Nguồn và lưu ý.</b> Thông tin về cổng tra cứu và thủ tục được kiểm tra theo các nguồn công khai đến 12/2026: Luật Quy hoạch đô thị và nông thôn số 47/2024/QH15 (hiệu lực 01/7/2025); hướng dẫn tra cứu quy hoạch TP.HCM của Công ty Luật NH Legal (cập nhật 10/2026); bài "Cách tra cứu thửa đất online mới nhất năm 2026" trên báo Tuổi Trẻ (01/2026). Cổng GIS đang chạy thử, dữ liệu còn được bổ sung. Kết quả tra trên bản đồ chỉ để tham khảo, không thay cho văn bản của cơ quan nhà nước. Chia sẻ cá nhân, không phải tư vấn pháp lý. Bản 12/2026 · Võ Quốc An.</p>
@@ -106,9 +107,7 @@ function noteTxt(){
   const chua=S.map((s,i)=>st.m[i]==="q"?s[0]:null).filter(Boolean);
   const txt=`Chào An, mình đang xem một lô đất, nhờ An xem giúp.\n`+(lines.length?lines.join("\n"):"(chưa ghi thông tin lô đất)")+(chua.length?`\nCòn chưa chắc: ${chua.join("; ")}.`:"");
   return txt}
-$("copy").addEventListener("click",async()=>{const txt=noteTxt();
-  try{await navigator.clipboard.writeText(txt);$("copied").textContent="Đã chép. Mở Messenger và dán vào tin nhắn gửi An."}catch(e){$("copied").textContent=txt}
-});
+
 paint();
 $("send").addEventListener("click",()=>{const t=noteTxt();$("send").href="https://m.me/sotaycuaan?text="+encodeURIComponent(t);try{navigator.clipboard.writeText(t).catch(()=>{})}catch(e){}$("copied").textContent="Messenger sẽ mở với tin nhắn điền sẵn. Nếu ô tin nhắn trống, bấm giữ để dán, kết quả đã được chép sẵn."});
 }

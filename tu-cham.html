@@ -42,6 +42,7 @@ p{margin:0 0 14px}.mute{color:var(--mute);font-size:14px}
 .hide{display:none}
 #q{animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#q{animation:none}.bar i{transition:none}}
+.cta{border:3px solid var(--cam)}.cta h2{font-size:25px;line-height:1.25;color:var(--cam);margin-top:0}.cta .btn.cam{min-height:68px;font-size:19px;text-align:center}
 </style></head><body><div style="background:#36452B;padding:8px 16px;font:600 15px/1.4 'Be Vietnam Pro',system-ui,sans-serif;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap"><a href="/" style="color:#F6F0E1;text-decoration:none;padding:6px 0">‹ Sổ Tay Của An</a><a href="/qua-tang" style="color:#E8B48F;text-decoration:none;padding:6px 0">Xem các quà khác</a></div>
 <div class="wrap">
 <section id="intro">
@@ -67,15 +68,13 @@ p{margin:0 0 14px}.mute{color:var(--mute);font-size:14px}
   <div id="groups"></div>
   <div class="card"><h2>3 việc nên làm trước</h2><div id="todos"></div>
   <p class="mute" style="margin-top:8px">Chọn theo những câu bạn được điểm thấp nhất. Cùng điểm thì ưu tiên quỹ dự phòng và nợ.</p></div>
-  <div class="card">
-    <h2>Chấm xong rồi thì sao?</h2>
-    <p>Bấm "Nhắn tin với An", Messenger sẽ mở sẵn tin nhắn có điểm của bạn, chỉ cần bấm gửi. An kể bạn nghe nhà An đang xử lý mấy chỗ đó thế nào. Chỗ nào chưa hiểu thì nhắn An, An chia sẻ thêm cho.</p>
-    <div class="row">
-      <button class="btn alt" id="copy">Chép kết quả</button>
-      <a class="btn cam" id="send" href="https://m.me/sotaycuaan" target="_blank" rel="noopener">Nhắn tin với An</a>
-    </div>
-    <p class="mute" id="copied" style="margin-top:10px"></p>
-  </div>
+  <div class="card cta">
+<h2>Điểm này, bạn thấy yên tâm chưa?</h2>
+<p>Mình cũng đi làm lương như bạn, con còn nhỏ, và đang làm thêm ngoài giờ. Nhắn An, kể mình nghe chỗ nào nhà bạn đang lo nhất. Đủ duyên thì cùng nhau làm, không thì có thêm một người bạn mới cũng không mất gì.</p>
+<a class="btn cam" id="send" href="https://m.me/sotaycuaan" target="_blank" rel="noopener">Nhắn tin với An</a>
+<p class="mute" style="margin:8px 0 0;text-align:center">Messenger mở sẵn kết quả của bạn, chỉ cần bấm gửi.</p>
+<p class="mute" id="copied" style="margin-top:10px"></p>
+</div>
   <button class="btn alt" id="again">Chấm lại từ đầu</button>
   <p class="note">Mốc trong từng câu là mốc An tự đặt cho nhà mình, tham khảo từ những nguyên tắc quản lý tiền phổ biến. Nhà bạn có thể khác. Đôi điều chia sẻ từ cá nhân của mình, mình không khuyến nghị đầu tư gì đâu nhé. Điểm thấp cũng đừng buồn, cân nặng còn lên xuống được thì điểm này cũng vậy.</p>
 </section>
@@ -121,7 +120,7 @@ function result(){
 $("start").addEventListener("click",()=>{ans=[];cur=0;show("quiz");render()});
 $("back").addEventListener("click",()=>{if(cur>0){cur--;render()}});
 $("again").addEventListener("click",()=>{ans=[];cur=0;show("quiz");render()});
-$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(summary);$("copied").textContent="Đã chép. Mở Messenger và dán vào tin nhắn gửi An."}catch(e){$("copied").textContent=summary}});
+
 gauge($("gIntro"),null);
 $("send").addEventListener("click",()=>{const t=summary;$("send").href="https://m.me/sotaycuaan?text="+encodeURIComponent(t);try{navigator.clipboard.writeText(t).catch(()=>{})}catch(e){}$("copied").textContent="Messenger sẽ mở với tin nhắn điền sẵn. Nếu ô tin nhắn trống, bấm giữ để dán, kết quả đã được chép sẵn."});
 }
