@@ -41,6 +41,14 @@ GIFTS = [
          mo="Cách Nhà An gửi lương: mỗi tháng 3 sổ 12 tháng. Sau một năm, tháng nào cũng có sổ tới hạn kèm tiền lãi, cần tiền không phải phá sổ lớn.",
          kw="TIẾT KIỆM BẬC THANG", the="Tháng nào cũng có thêm một khoản lãi về tay", nut="Xếp lịch gửi lương của bạn", loi=['Lịch gửi 3 sổ mỗi tháng, xếp sẵn theo ngày nhận lương', 'Biết từ tháng nào có sổ đáo hạn, mỗi tháng thêm bao nhiêu tiền lãi', 'Cần tiền gấp vẫn rút được một phần, không phải phá cả sổ'],
          icon="stairs"),
+    dict(slug="nguon-tien", file="nguon-tien.html", nhom="Chuyện tiền", mau="t1",
+         ten="Mất tiền lương, nhà bạn trụ được mấy tháng?", meta="4 nguồn thu · khoảng 3 phút",
+         mo="Xem tiền vào nhà đến từ đâu và nếu mất lương thì còn trụ được bao lâu.",
+         kw="NGUỒN TIỀN", the="Nếu mai mất lương, nhà bạn trụ được mấy tháng?", nut="Tính thử nhà bạn", loi=[
+             "Số tháng nhà bạn còn trụ được nếu lương dừng lại",
+             "Thấy mỗi nguồn thu đang chiếm bao nhiêu phần trăm",
+             "Biết một việc nên làm trước"],
+         icon="sources"),
 ]
 
 def kwline(g):
@@ -56,6 +64,8 @@ PRIVATE_GIFTS = [
 ]
 
 ICONS = {
+ "sources": '<svg viewBox="0 0 300 120" aria-hidden="true">' + "".join(
+     f'<rect x="{66+i*44}" y="{100-h}" width="34" height="{h}" rx="6" fill="{c}"/>' for i,(h,c) in enumerate([(84,"#36452B"),(46,"#8FA57A"),(28,"#D9A05B"),(16,"#C2693A")])) + '</svg>',
  "stairs": '<svg viewBox="0 0 300 120" aria-hidden="true">' + "".join(
      f'<rect x="{42+i*18}" y="{100-i*7}" width="16" height="{12+i*7}" rx="2" fill="{"#C2693A" if i==11 else ("#36452B" if i%2 else "#8FA57A")}"/>' for i in range(12)) + '</svg>',
  "gauge": '<svg viewBox="0 0 300 120" aria-hidden="true"><g transform="translate(150 108)"><path d="M-80 0A80 80 0 0 1-56.6-56.6" stroke="#C2693A" stroke-width="16" fill="none"/><path d="M-53 -59.6A80 80 0 0 1 0-80" stroke="#D9A05B" stroke-width="16" fill="none"/><path d="M4-80A80 80 0 0 1 56.6-56.6" stroke="#8FA57A" stroke-width="16" fill="none"/><path d="M59.6-53A80 80 0 0 1 80 0" stroke="#36452B" stroke-width="16" fill="none"/><line x1="0" y1="0" x2="38" y2="-52" stroke="currentColor" stroke-width="5" stroke-linecap="round" style="color:var(--reu)"/><circle r="8" fill="var(--reu)"/></g></svg>',
