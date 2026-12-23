@@ -32,7 +32,7 @@ GIFTS = [
     dict(slug="tiet-kiem-bac-thang", file="gui-luong-bac-thang.html", nhom="Chuyện tiền", mau="t1",
          ten="Gửi tiết kiệm sao cho tối ưu?", meta="3 sổ mỗi tháng",
          mo="Cách Nhà An gửi lương: mỗi tháng 3 sổ 12 tháng. Sau một năm, tháng nào cũng có sổ tới hạn kèm tiền lãi, cần tiền không phải phá sổ lớn.",
-         kw="TIẾT KIỆM BẬC THANG", the="Gửi tiết kiệm sao cho tối ưu?", nut="Xếp lịch gửi lương của bạn", loi=['Lịch gửi 3 sổ mỗi tháng, xếp sẵn theo ngày nhận lương', 'Biết từ tháng nào có sổ đáo hạn, mỗi tháng thêm bao nhiêu tiền lãi', 'Cần tiền gấp vẫn rút được một phần, không phải phá cả sổ'],
+         kw="TIẾT KIỆM BẬC THANG", the="Gửi tiết kiệm sao cho tối ưu?", nut="Xem cách gửi tối ưu", loi=['Lịch gửi 3 sổ mỗi tháng, xếp sẵn theo ngày nhận lương', 'Biết từ tháng nào có sổ đáo hạn, mỗi tháng thêm bao nhiêu tiền lãi', 'Cần tiền gấp vẫn rút được một phần, không phải phá cả sổ'],
          icon="stairs"),
     dict(slug="tu-cham", file="tu-cham-suc-khoe-tai-chinh.html", nhom="Chuyện tiền", mau="t1",
          ten="Tự chấm sức khỏe tài chính", meta="12 câu · khoảng 3 phút",
