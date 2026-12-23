@@ -130,7 +130,11 @@ calc();
   let ex=false,prev={};
   const box=document.createElement("div");box.className="gate";
   const anchor=el(before).closest(".card");anchor.parentNode.insertBefore(box,anchor);
-  const clean=()=>ids.forEach(id=>{if(!n(id))el(id).value=""});
+  // Số 0 người dùng tự gõ thì giữ nguyên, chỉ ô chưa điền mới để trống.
+  const ZK=key+":0",zero=id=>el(id).dataset.z?"0":"";
+  try{(JSON.parse(localStorage.getItem(ZK))||[]).forEach(id=>{if(ids.includes(id))el(id).dataset.z="1"})}catch(_){}
+  ids.forEach(id=>el(id).addEventListener("input",()=>{el(id).dataset.z=el(id).value.trim()==="0"?"1":"";if(!ex)try{localStorage.setItem(ZK,JSON.stringify(ids.filter(i=>el(i).dataset.z)))}catch(_){}}));
+  const clean=()=>ids.forEach(id=>{if(!n(id))el(id).value=zero(id)});
   const set=vals=>ids.forEach(id=>{el(id).value=vals[id];el(id).dispatchEvent(new Event("input",{bubbles:true}))});
   function paint(){
     const ok=ready();
@@ -149,7 +153,7 @@ calc();
   document.addEventListener("input",()=>paint());
   document.addEventListener("click",e=>{const b=e.target.closest("#send,#copy");if(!b||(ready()&&!ex))return;
     e.stopPropagation();if(b.id==="send")b.href="https://m.me/sotaycuaan";else el("copied").textContent="Điền số thật của bạn trước rồi hãy chép kết quả."},true);
-  ids.forEach(id=>{el(id).placeholder="VD: "+EXV[id].toLocaleString("vi-VN");el(id).addEventListener("blur",()=>{if(!n(id))el(id).value=""})});
+  ids.forEach(id=>{el(id).placeholder="VD: "+EXV[id].toLocaleString("vi-VN");el(id).addEventListener("blur",()=>{if(!n(id))el(id).value=zero(id)})});
   clean();paint();
 })({"i_l1": 20000000, "i_l2": 13000000, "i_l3": 2000000, "i_c1": 6000000, "i_c2": 7000000, "i_c3": 1500000, "i_c4": 4500000, "i_c5": 1200000, "i_c6": 1000000, "i_c7": 1500000, "i_f1": 1500000, "i_f2": 1000000, "i_f3": 800000, "i_f4": 500000, "have": 50000000},[["i_l1", "i_l2", "i_l3"], ["i_c1", "i_c2", "i_c3", "i_c4", "i_c5", "i_c6", "i_c7"]],K,"in");
 }
