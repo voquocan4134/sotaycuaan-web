@@ -45,9 +45,9 @@ GIFTS = [
          kw="BẢNG CHIA TIỀN", the="Lương về là hết? Chia 6 hũ để cuối tháng vẫn còn tiền", nut="Chia lương nhà bạn", loi=['Biết mỗi tháng nhà bạn thật sự còn dư bao nhiêu', 'Lương chia sẵn vào 6 hũ, ra số tiền cụ thể từng hũ', 'Quỹ dự phòng còn thiếu bao nhiêu, mấy tháng nữa thì đủ'],
          icon="jars"),
     dict(slug="tiet-kiem-bac-thang", file="gui-luong-bac-thang.html", nhom="Chuyện tiền", mau="t1",
-         ten="Gửi lương theo bậc thang 12 tháng", meta="3 sổ mỗi tháng",
+         ten="Cách gửi tiết kiệm tối ưu nhất", meta="3 sổ mỗi tháng",
          mo="Cách Nhà An gửi lương: mỗi tháng 3 sổ 12 tháng. Sau một năm, tháng nào cũng có sổ tới hạn kèm tiền lãi, cần tiền không phải phá sổ lớn.",
-         kw="TIẾT KIỆM BẬC THANG", the="Tháng nào cũng có thêm một khoản lãi về tay", nut="Xếp lịch gửi lương của bạn", loi=['Lịch gửi 3 sổ mỗi tháng, xếp sẵn theo ngày nhận lương', 'Biết từ tháng nào có sổ đáo hạn, mỗi tháng thêm bao nhiêu tiền lãi', 'Cần tiền gấp vẫn rút được một phần, không phải phá cả sổ'],
+         kw="TIẾT KIỆM BẬC THANG", the="Cách gửi tiết kiệm tối ưu nhất", nut="Xếp lịch gửi lương của bạn", loi=['Lịch gửi 3 sổ mỗi tháng, xếp sẵn theo ngày nhận lương', 'Biết từ tháng nào có sổ đáo hạn, mỗi tháng thêm bao nhiêu tiền lãi', 'Cần tiền gấp vẫn rút được một phần, không phải phá cả sổ'],
          icon="stairs"),
 ]
 
