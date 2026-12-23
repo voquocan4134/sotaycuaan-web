@@ -43,16 +43,34 @@
   <div class="page" aria-label="Một trang trong sổ tay của An">
     <div class="holes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <figure class="pol"><img src="/assets/an.jpg" alt="Võ Quốc An ngồi bên cửa kính, phía sau là rừng thông" width="320" height="320"><span>An, 38 tuổi</span></figure>
-    <p class="date">Sổ tay, tuần này</p>
-    <p class="ttl">Việc đang làm</p>
-    <ul class="todo">
-      <li class="ok">Lương về, chia ngay vào 6 hũ</li>
-      <li class="ok">Quỹ dự phòng đủ 6 tháng chưa?</li>
-      <li>Tra quy hoạch lô đất bạn nhờ xem</li>
-      <li>Ghi 3 dòng trước khi mua thêm</li>
-      <li>Tối chủ nhật đọc sách với con</li>
-    </ul>
-    <nav class="tabs" aria-label="Ba ngăn trong sổ"><a class="t1" href="#tien">Tiền</a><a class="t2" href="#dat">Đất</a><a class="t3" href="#song">Sống 40</a></nav>
+    <div class="trang" id="so-tien" role="tabpanel">
+      <p class="date">Sổ tay · Chuyện tiền</p>
+      <p class="ttl">Lương về rồi đi đâu?</p>
+      <ul class="muc">
+        <li class="noi"><a href="/nguon-tien">Mất lương thì trụ được mấy tháng?</a></li>
+        <li><a href="/chia-tien">Lương về, chia ngay vào 6 hũ</a></li>
+        <li><a href="/tiet-kiem-bac-thang">Tháng nào cũng gửi một ít</a></li>
+        <li><a href="/tu-cham">Chấm sức khỏe tiền bạc cả nhà</a></li>
+      </ul>
+    </div>
+    <div class="trang" id="so-dat" role="tabpanel" hidden>
+      <p class="date">Sổ tay · Chuyện đất</p>
+      <p class="ttl">Sắp xuống cọc?</p>
+      <ul class="muc">
+        <li class="noi"><a href="/checklist">8 việc kiểm lô đất trước khi đặt cọc</a></li>
+        <li><a href="https://m.me/sotaycuaan?text=Ch%C3%A0o%20An%2C%20m%C3%ACnh%20mu%E1%BB%91n%20h%E1%BB%8Fi%20v%E1%BB%81%20quy%20ho%E1%BA%A1ch%20m%E1%BB%99t%20l%C3%B4%20%C4%91%E1%BA%A5t." target="_blank" rel="noopener">Hỏi An về quy hoạch lô đất</a></li>
+      </ul>
+    </div>
+    <div class="trang" id="so-song" role="tabpanel" hidden>
+      <p class="date">Sổ tay · Sống 40</p>
+      <p class="ttl">40 tuổi, mình đang sống sao?</p>
+      <ul class="muc">
+        <li class="chu">Tối chủ nhật đọc sách với con</li>
+        <li><a href="https://www.facebook.com/sotaycuaan" target="_blank" rel="noopener">Đọc chuyện đời thường trên Fanpage</a></li>
+      </ul>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Ba ngăn trong sổ"><button type="button" role="tab" class="t1" aria-selected="true" aria-controls="so-tien">Tiền</button><button type="button" role="tab" class="t2" aria-selected="false" aria-controls="so-dat">Đất</button><button type="button" role="tab" class="t3" aria-selected="false" aria-controls="so-song">Sống 40</button></div>
+    <script>document.querySelector(".tabs").addEventListener("click",function(e){var b=e.target.closest("[role=tab]");if(!b)return;this.querySelectorAll("[role=tab]").forEach(function(x){var on=x===b;x.setAttribute("aria-selected",on);document.getElementById(x.getAttribute("aria-controls")).hidden=!on})})</script>
   </div>
 </div></section>
 
