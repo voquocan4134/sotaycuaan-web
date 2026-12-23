@@ -48,7 +48,13 @@ input[type=text],textarea{width:100%;font:16px "Be Vietnam Pro",sans-serif;color
 <p class="brand">Sổ Tay Của An · Tư duy tiền bạc</p>
 <h1>Mất tiền lương, nhà bạn trụ được mấy tháng?</h1>
 <p>Tiền vào nhà thường đến từ 4 nhóm. Điền số của cả nhà để xem mỗi nhóm đang chiếm bao nhiêu, và nếu tiền lương dừng lại thì còn trụ được bao lâu.</p>
-<div class="card" id="in"></div>
+<div class="card">
+<h2>Xem xong rồi thì sao?</h2>
+<p>Bấm "Nhắn tin với An", Messenger sẽ mở sẵn tin nhắn có kết quả của bạn, chỉ cần bấm gửi. Chỗ nào chưa hiểu thì nhắn An, An chia sẻ thêm cho.</p>
+<div class="row"><button class="btn alt" id="copy">Chép kết quả</button>
+<a class="btn cam" id="send" href="https://m.me/sotaycuaan" target="_blank" rel="noopener">Nhắn tin với An</a></div>
+<p class="mute" id="copied" style="margin-top:10px"></p>
+</div>
 <div data-res class="card">
 <p class="mute" style="margin:0">Nếu mất tiền lương, nhà bạn</p>
 <div class="big" id="res" style="white-space:normal"></div>
@@ -61,13 +67,7 @@ input[type=text],textarea{width:100%;font:16px "Be Vietnam Pro",sans-serif;color
 <p>Thử chia tiền cả nhà theo 6 hũ, trang tính luôn quỹ dự phòng cần bao nhiêu.</p>
 <a class="btn alt" href="https://sotaycuaan.com/chia-tien?ref=nguon-tien">Mở Bảng chia tiền</a>
 </div>
-<div class="card">
-<h2>Xem xong rồi thì sao?</h2>
-<p>Bấm "Nhắn tin với An", Messenger sẽ mở sẵn tin nhắn có kết quả của bạn, chỉ cần bấm gửi. Chỗ nào chưa hiểu thì nhắn An, An chia sẻ thêm cho.</p>
-<div class="row"><button class="btn alt" id="copy">Chép kết quả</button>
-<a class="btn cam" id="send" href="https://m.me/sotaycuaan" target="_blank" rel="noopener">Nhắn tin với An</a></div>
-<p class="mute" id="copied" style="margin-top:10px"></p>
-</div>
+<div class="card" id="in"></div>
 <p class="note">Cách chia 4 nhóm thu nhập theo ý tưởng của Robert Kiyosaki. Đây là chia sẻ cá nhân, không phải khuyến nghị đầu tư. Bản 12/2026 · Võ Quốc An.</p>
 </div>
 <script>
