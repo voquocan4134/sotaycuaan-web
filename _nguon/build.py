@@ -179,7 +179,7 @@ def page(meta, body):
 <footer class="foot band"><div class="wrap">
 <div><a class="logo" href="index.html" style="margin-bottom:10px">{LOGO}<span>Sổ Tay Của An</span></a>
 <p class="mute">Chuyện tiền, chuyện đất, chuyện sống tuổi 40. Đôi điều chia sẻ từ cá nhân của mình, không phải khuyến nghị đầu tư hay tư vấn pháp lý.</p>
-<p class="mute">© 2026 Võ Quốc An · <a href="chinh-sach.html" style="padding:0;text-decoration:underline">Miễn trừ và dữ liệu</a></p></div>
+<p class="mute">© 2026 Võ Quốc An · <a href="chinh-sach.html" style="padding:0;text-decoration:underline">Quyền riêng tư và miễn trừ</a></p></div>
 <div><h4>Trong sổ</h4><ul><li><a href="qua-tang.html">Kho quà</a></li><li><a href="gioi-thieu.html">Giới thiệu</a></li><li><a href="lien-he.html">Liên hệ</a></li><li><a href="chinh-sach.html">Chính sách</a></li></ul></div>
 <div><h4>Gặp An ở</h4><ul><li><a href="{MSG}" target="_blank" rel="noopener">Messenger</a></li><li><a href="{FB}" target="_blank" rel="noopener">Fanpage</a></li><li><a href="{TT}" target="_blank" rel="noopener">TikTok</a></li><li><a href="{YT}" target="_blank" rel="noopener">YouTube</a></li></ul></div>
 </div></footer>
