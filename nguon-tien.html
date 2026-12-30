@@ -43,7 +43,7 @@ input[type=text],textarea{width:100%;font:16px "Be Vietnam Pro",sans-serif;color
 .kv b{white-space:nowrap;color:var(--reu)}
 @media(max-width:420px){.li{grid-template-columns:minmax(0,1fr) 128px}}
 .gate{border:2px solid var(--cam);border-radius:16px;padding:14px 16px;margin:16px 0 0;display:grid;gap:8px;background:var(--card)}.gate b{font-size:19px;color:var(--cam)}.gate button{min-height:44px;font-size:15px}[data-res][hidden]{display:none!important}input::placeholder{color:var(--mute);opacity:.55}
-.grid4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.grid4 div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.35}.grid4 b{display:block;font-size:26px;color:var(--cam)}.li small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
+.grid4{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;grid-auto-flow:column;gap:10px;margin-top:14px}.grid4 div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.35}.grid4 b{display:block;font-size:26px;color:var(--cam)}.li small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
 </style></head><body><div style="background:#2F4A32;padding:8px 16px;font:600 15px/1.4 'Be Vietnam Pro',system-ui,sans-serif;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap"><a href="/" style="color:#FAF4E6;text-decoration:none;padding:6px 0">‹ Sổ Tay Của An</a><a href="/qua-tang" style="color:#E8B48F;text-decoration:none;padding:6px 0">Xem các quà khác</a></div>
 <div class="wrap">
 <p class="brand">Sổ Tay Của An · Tư duy tiền bạc</p>
@@ -92,7 +92,7 @@ let sum="";
 function calc(){
   const v=id=>st[id]||0,total=G.reduce((a,g)=>a+v(g[0]),0),other=total-v("n1"),chi=v("chi"),gap=chi-other,save=v("save");
   const pc=G.map(g=>total?Math.round(v(g[0])/total*100):0);
-  $("pc").innerHTML=G.map((g,i)=>`<div><b>${pc[i]}%</b>${g[1]}</div>`).join("");
+  $("pc").innerHTML=G.map((g,i)=>`<div><b>${pc[i]}%</b>${i+1}. ${g[1]}</div>`).join("");
   let res,why,todo;
   if(gap<=0){res="vẫn đủ sống không cần lương";why=`Ba nhóm ngoài lương đang mang về ${vnd(other)} mỗi tháng, đủ cho mức chi ${vnd(chi)}.`;
     todo="Giữ quỹ dự phòng riêng, vì các khoản ngoài lương có tháng cao tháng thấp."}
