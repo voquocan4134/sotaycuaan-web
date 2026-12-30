@@ -65,19 +65,19 @@ PRIVATE_GIFTS = [
 
 ICONS = {
  "sources": '<svg viewBox="0 0 300 120" aria-hidden="true">' + "".join(
-     f'<rect x="{66+i*44}" y="{100-h}" width="34" height="{h}" rx="6" fill="{c}"/>' for i,(h,c) in enumerate([(84,"#36452B"),(46,"#8FA57A"),(28,"#D9A05B"),(16,"#C2693A")])) + '</svg>',
+     f'<rect x="{66+i*44}" y="{100-h}" width="34" height="{h}" rx="6" fill="{c}"/>' for i,(h,c) in enumerate([(84,"#2F4A32"),(46,"#8FA57A"),(28,"#D9A05B"),(16,"#CE6C34")])) + '</svg>',
  "stairs": '<svg viewBox="0 0 300 120" aria-hidden="true">' + "".join(
-     f'<rect x="{42+i*18}" y="{100-i*7}" width="16" height="{12+i*7}" rx="2" fill="{"#C2693A" if i==11 else ("#36452B" if i%2 else "#8FA57A")}"/>' for i in range(12)) + '</svg>',
- "gauge": '<svg viewBox="0 0 300 120" aria-hidden="true"><g transform="translate(150 108)"><path d="M-80 0A80 80 0 0 1-56.6-56.6" stroke="#C2693A" stroke-width="16" fill="none"/><path d="M-53 -59.6A80 80 0 0 1 0-80" stroke="#D9A05B" stroke-width="16" fill="none"/><path d="M4-80A80 80 0 0 1 56.6-56.6" stroke="#8FA57A" stroke-width="16" fill="none"/><path d="M59.6-53A80 80 0 0 1 80 0" stroke="#36452B" stroke-width="16" fill="none"/><line x1="0" y1="0" x2="38" y2="-52" stroke="currentColor" stroke-width="5" stroke-linecap="round" style="color:var(--reu)"/><circle r="8" fill="var(--reu)"/></g></svg>',
+     f'<rect x="{42+i*18}" y="{100-i*7}" width="16" height="{12+i*7}" rx="2" fill="{"#CE6C34" if i==11 else ("#2F4A32" if i%2 else "#8FA57A")}"/>' for i in range(12)) + '</svg>',
+ "gauge": '<svg viewBox="0 0 300 120" aria-hidden="true"><g transform="translate(150 108)"><path d="M-80 0A80 80 0 0 1-56.6-56.6" stroke="#CE6C34" stroke-width="16" fill="none"/><path d="M-53 -59.6A80 80 0 0 1 0-80" stroke="#D9A05B" stroke-width="16" fill="none"/><path d="M4-80A80 80 0 0 1 56.6-56.6" stroke="#8FA57A" stroke-width="16" fill="none"/><path d="M59.6-53A80 80 0 0 1 80 0" stroke="#2F4A32" stroke-width="16" fill="none"/><line x1="0" y1="0" x2="38" y2="-52" stroke="currentColor" stroke-width="5" stroke-linecap="round" style="color:var(--reu)"/><circle r="8" fill="var(--reu)"/></g></svg>',
  "check": '<svg viewBox="0 0 300 120" aria-hidden="true"><rect x="70" y="14" width="160" height="96" rx="8" fill="#FBF7EC" stroke="#CFC5A8"/>' + "".join(
-     f'<rect x="84" y="{26+i*20}" width="12" height="12" rx="3" fill="{"#36452B" if i<3 else "none"}" stroke="#36452B" stroke-width="2"/><rect x="104" y="{29+i*20}" width="{100-i*12}" height="6" rx="3" fill="#CFC5A8"/>' for i in range(4)) + '<path d="M196 60l22 22M218 60l-22 22" stroke="#C2693A" stroke-width="0"/><circle cx="212" cy="86" r="16" fill="#C2693A"/><path d="M204 86l6 6 10-12" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>',
+     f'<rect x="84" y="{26+i*20}" width="12" height="12" rx="3" fill="{"#2F4A32" if i<3 else "none"}" stroke="#2F4A32" stroke-width="2"/><rect x="104" y="{29+i*20}" width="{100-i*12}" height="6" rx="3" fill="#CFC5A8"/>' for i in range(4)) + '<path d="M196 60l22 22M218 60l-22 22" stroke="#CE6C34" stroke-width="0"/><circle cx="212" cy="86" r="16" fill="#CE6C34"/><path d="M204 86l6 6 10-12" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>',
  "jars": '<svg viewBox="0 0 300 120" aria-hidden="true">' + "".join(
      f'<g transform="translate({38+i*40} 0)"><rect x="0" y="{104-h}" width="30" height="{h}" rx="6" fill="{c}"/><rect x="3" y="{96-h}" width="24" height="8" rx="3" fill="{c}" opacity=".6"/></g>'
-     for i, (h, c) in enumerate([(70,"#36452B"),(34,"#6E8A55"),(46,"#8FA57A"),(28,"#B8954A"),(40,"#D9A05B"),(22,"#C2693A")])) + '</svg>',
+     for i, (h, c) in enumerate([(70,"#2F4A32"),(34,"#6E8A55"),(46,"#8FA57A"),(28,"#B8954A"),(40,"#D9A05B"),(22,"#CE6C34")])) + '</svg>',
 }
 
 MSG_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.4 2 2 6.1 2 11.4c0 2.9 1.4 5.5 3.7 7.2V22l3.4-1.9c.9.3 1.9.4 2.9.4 5.6 0 10-4.1 10-9.4S17.6 2 12 2zm1 12.6-2.5-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7-5.5 5.8z"/></svg>'
-LOGO = '<svg viewBox="0 0 30 34" aria-hidden="true"><rect x="3" y="1" width="26" height="32" rx="4" fill="#36452B"/><rect x="24" y="5" width="5" height="8" rx="1" fill="#C2693A"/><rect x="24" y="14" width="5" height="7" rx="1" fill="#6E8A55"/><rect x="24" y="22" width="5" height="7" rx="1" fill="#B8954A"/><g fill="#F6F0E1"><circle cx="3" cy="8" r="2"/><circle cx="3" cy="17" r="2"/><circle cx="3" cy="26" r="2"/></g><path d="M9 11h10M9 16h10M9 21h7" stroke="#F6F0E1" stroke-width="2" stroke-linecap="round"/></svg>'
+LOGO = '<svg viewBox="0 0 30 34" aria-hidden="true"><rect x="3" y="1" width="26" height="32" rx="4" fill="#2F4A32"/><rect x="24" y="5" width="5" height="8" rx="1" fill="#CE6C34"/><rect x="24" y="14" width="5" height="7" rx="1" fill="#6E8A55"/><rect x="24" y="22" width="5" height="7" rx="1" fill="#B8954A"/><g fill="#FAF4E6"><circle cx="3" cy="8" r="2"/><circle cx="3" cy="17" r="2"/><circle cx="3" cy="26" r="2"/></g><path d="M9 11h10M9 16h10M9 21h7" stroke="#FAF4E6" stroke-width="2" stroke-linecap="round"/></svg>'
 
 NAV = [("index", "Trang chủ", "index.html"), ("qua-tang", "Kho quà", "qua-tang.html"),
        ("gioi-thieu", "Giới thiệu", "gioi-thieu.html"), ("lien-he", "Liên hệ", "lien-he.html")]
@@ -158,7 +158,7 @@ def page(meta, body):
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Sổ Tay Của An: chuyện tiền, chuyện đất, chuyện sống tuổi 40">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#36452B">
+<meta name="theme-color" content="#2F4A32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -194,8 +194,8 @@ COUNTER = ('<script data-goatcounter="https://sotaycuaan.goatcounter.com/count" 
            'goatcounter.count({path:"nhan-an-"+p,title:"Bấm nhắn An: "+(a.textContent||"").trim().slice(0,40),event:true})})</script>')
 
 
-GIFT_BAR = ('<div style="background:#36452B;padding:8px 16px;font:600 15px/1.4 \'Be Vietnam Pro\',system-ui,sans-serif;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap">'
-            '<a href="index.html" style="color:#F6F0E1;text-decoration:none;padding:6px 0">‹ Sổ Tay Của An</a>'
+GIFT_BAR = ('<div style="background:#2F4A32;padding:8px 16px;font:600 15px/1.4 \'Be Vietnam Pro\',system-ui,sans-serif;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap">'
+            '<a href="index.html" style="color:#FAF4E6;text-decoration:none;padding:6px 0">‹ Sổ Tay Của An</a>'
             '<a href="qua-tang.html" style="color:#E8B48F;text-decoration:none;padding:6px 0">Xem các quà khác</a></div>')
 FONT_FACE = ('<style>@font-face{font-family:"Be Vietnam Pro";src:url(assets/fonts/bvp-400.woff2) format("woff2");font-weight:400 500;font-display:swap}'
              '@font-face{font-family:"Be Vietnam Pro";src:url(assets/fonts/bvp-600.woff2) format("woff2");font-weight:600;font-display:swap}'
@@ -220,7 +220,7 @@ def build_gift(g, private=False):
              f'<meta property="og:type" content="website"><meta property="og:site_name" content="Sổ Tay Của An">'
              f'<meta property="og:title" content="{html.escape(g["ten"], quote=True)}"><meta property="og:description" content="{html.escape(g["mo"], quote=True)}">'
              f'<meta property="og:url" content="{url}"><meta property="og:image" content="{DOMAIN}/assets/og.jpg"><meta name="twitter:card" content="summary_large_image">'
-             '<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><meta name="theme-color" content="#36452B"><meta name="robots" content="' + ("noindex,nofollow" if private else "index,follow,max-image-preview:large") + '"><meta name="author" content="Võ Quốc An">'
+             '<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><meta name="theme-color" content="#2F4A32"><meta name="robots" content="' + ("noindex,nofollow" if private else "index,follow,max-image-preview:large") + '"><meta name="author" content="Võ Quốc An">'
              + ("" if private else jsonld({"@type": "WebApplication", "name": g["ten"], "url": url, "description": g["mo"], "applicationCategory": "FinanceApplication" if g["nhom"] == "Chuyện tiền" else "ReferenceApplication", "operatingSystem": "Mọi trình duyệt", "inLanguage": "vi-VN", "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "author": {"@id": DOMAIN + "/#an"}, "isPartOf": {"@id": DOMAIN + "/#site"}}, crumbs(g["ten"], g["slug"]))))
     h = h.replace("</title>", "</title>" + extra, 1) if 'rel="canonical"' not in h else h
     h = re.sub(r"(<body[^>]*>)", r"\1" + GIFT_BAR, h, count=1)
