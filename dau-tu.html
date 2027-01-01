@@ -52,6 +52,13 @@ tr.yr td{background:var(--soft);font-weight:700;color:var(--reu);font-size:14px}
 .gate{border:2px solid var(--cam);border-radius:16px;padding:14px 16px;margin:16px 0 0;display:grid;gap:8px;background:var(--card)}.gate b{font-size:19px;color:var(--cam)}.gate button{min-height:44px;font-size:15px}[data-res][hidden]{display:none!important}input::placeholder{color:var(--mute);opacity:.55}
 .cta{border:3px solid var(--cam)}.cta h2{font-size:25px;line-height:1.25;color:var(--cam);margin-top:0}.cta .btn.cam{min-height:68px;font-size:19px;text-align:center}
 .kv span{flex:1 1 0}.kv b{flex:none}
+.tm{position:relative;width:100%;margin:6px 0 4px}
+.tm div{position:absolute;overflow:hidden;box-sizing:border-box}
+.tm .o{border:2px solid var(--card);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:12.5px;line-height:1.25;padding:2px}
+.tm .o b{font-size:16px;display:block}
+.tm .h{font-size:11px;letter-spacing:-.2px;font-weight:700;white-space:nowrap;padding:0 1px;color:var(--reu)}
+.chu{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;margin:6px 0 0}
+.chu i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px}
 </style></head><body><div style="background:#2F4A32;padding:8px 16px;font:600 15px/1.4 'Be Vietnam Pro',system-ui,sans-serif;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap"><a href="/" style="color:#FAF4E6;text-decoration:none;padding:6px 0">‹ Sổ Tay Của An</a><a href="/qua-tang" style="color:#E8B48F;text-decoration:none;padding:6px 0">Xem các quà khác</a></div>
 <div class="wrap">
 <p class="brand">Sổ Tay Của An · Tư duy tiền bạc</p>
@@ -59,9 +66,14 @@ tr.yr td{background:var(--soft);font-weight:700;color:var(--reu);font-size:14px}
 <p>Chia tiền để dành thành ba phần: phần để sinh thêm, phần giữ an toàn, phần cần là có ngay. Điền số đang có, trang cho biết mỗi phần nên là bao nhiêu và cần chuyển bao nhiêu. Giá lên xuống làm tỷ lệ đổi thì quay lại xem.</p>
 <div class="card">
 <h2>Đang có bao nhiêu ở mỗi phần</h2>
-<div class="li"><label for="gv">Để sinh thêm<br><small class="mute">cổ phiếu, quỹ...</small></label><input type="text" inputmode="numeric" id="gv"></div>
-<div class="li"><label for="sv">Giữ an toàn<br><small class="mute">tiết kiệm...</small></label><input type="text" inputmode="numeric" id="sv"></div>
-<div class="li"><label for="lv">Cần là có<br><small class="mute">tiền cần là lấy được ngay</small></label><input type="text" inputmode="numeric" id="lv"></div>
+<p style="margin:12px 0 2px;font-weight:700;color:var(--cam)">ĐỂ SINH THÊM</p>
+<div class="li"><label for="g1">Cổ phiếu, quỹ</label><input type="text" inputmode="numeric" id="g1"></div>
+<div class="li"><label for="g2">Đầu tư khác<br><small class="mute">góp vốn, nhà đất cho thuê...</small></label><input type="text" inputmode="numeric" id="g2"></div>
+<p style="margin:12px 0 2px;font-weight:700;color:var(--cam)">GIỮ AN TOÀN</p>
+<div class="li"><label for="s1">Tiết kiệm</label><input type="text" inputmode="numeric" id="s1"></div>
+<div class="li"><label for="s2">Vàng, bạc</label><input type="text" inputmode="numeric" id="s2"></div>
+<p style="margin:12px 0 2px;font-weight:700;color:var(--cam)">CẦN LÀ CÓ</p>
+<div class="li"><label for="l1">Tiền mặt, tài khoản<br><small class="mute">lấy được ngay</small></label><input type="text" inputmode="numeric" id="l1"></div>
 <div class="li"><label for="new">Tiền mới sắp bỏ thêm (không có thì để 0)</label><input type="text" inputmode="numeric" id="new"></div>
 </div>
 <div class="card">
@@ -75,7 +87,11 @@ tr.yr td{background:var(--soft);font-weight:700;color:var(--reu);font-size:14px}
 <div data-res class="card">
 <p class="mute" style="margin:0">Kết quả</p>
 <div class="big" id="res" style="white-space:normal"></div>
-<div id="moves"></div>
+<p style="margin:10px 0 0;font-weight:700">Tiền của bạn đang nằm ở đâu</p>
+<div class="tm" id="tm1"></div><div class="chu" id="chu"></div>
+<div id="moves" style="margin-top:12px"></div>
+<p style="margin:10px 0 0;font-weight:700">Theo tỷ lệ bạn chọn thì nên là</p>
+<div class="tm" id="tm2"></div>
 <div style="overflow-x:auto;margin-top:10px"><table><thead><tr><th>Phần</th><th class="r">Đang</th><th class="r">Muốn</th><th class="r">Về mức</th></tr></thead><tbody id="tb"></tbody></table></div>
 </div>
 <div data-res class="card cta">
@@ -119,16 +135,39 @@ function bindMonth(id,st,k,K,cb){const el=$(id);el.innerHTML=months.map(o=>`<opt
 let SUM="";
 
 $("send").addEventListener("click",()=>{$("send").href="https://m.me/sotaycuaan?text="+encodeURIComponent(SUM);try{navigator.clipboard.writeText(SUM).catch(()=>{})}catch(e){}$("copied").textContent="Messenger sẽ mở với tin nhắn điền sẵn. Nếu ô tin nhắn trống, bấm giữ để dán, kết quả đã được chép sẵn."});
-const K="sotaycuaan-sinhthem-v1";
-let st=load(K,{gv:0,sv:0,lv:0,new:0,gp:40,sp:50,lp:10,th:5});
+const K="sotaycuaan-dautu-v1";
+let st=load(K,{g1:0,g2:0,s1:0,s2:0,l1:0,new:0,gp:40,sp:50,lp:10,th:5});
 const P=[["g","Để sinh thêm"],["s","Giữ an toàn"],["l","Cần là có"]];
 const p1=v=>(Math.round(v*10)/10).toLocaleString("vi-VN")+"%";
+// Biểu đồ ô: chia đôi danh sách theo giá trị, cắt theo cạnh dài
+function chiaO(it,x,y,w,h,out){if(!it.length)return;if(it.length===1){out.push([it[0],x,y,w,h]);return}
+  const T=it.reduce((a,b)=>a+b.v,0);let s=it[0].v,i=1;while(i<it.length-1&&Math.abs(s+it[i].v-T/2)<Math.abs(s-T/2))s+=it[i++].v;
+  const f=s/T;if(w>=h){chiaO(it.slice(0,i),x,y,w*f,h,out);chiaO(it.slice(i),x+w*f,y,w*(1-f),h,out)}else{chiaO(it.slice(0,i),x,y,w,h*f,out);chiaO(it.slice(i),x,y+h*f,w,h*(1-f),out)}}
+const MAU=[["#CE6C34","#D98A5F","#fff","#fff"],["#2F4A32","#6B7F55","#fff","#fff"],["#E4C77A","#E4C77A","#2E2A1F","#2E2A1F"]];
+const oDiv=(x,y,w,h,cls,css,txt)=>`<div class="${cls}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;${css}">${txt}</div>`;
+function veBieuDo(id,H,groups){
+  const el=$(id),W=el.clientWidth||300,total=groups.reduce((a,g)=>a+g.v,0);el.style.height=total?H+"px":"0px";if(!total){el.innerHTML="";return}
+  const so=g=>g.items.filter(i=>i.v>0).sort((a,b)=>b.v-a.v);
+  const gs=[];chiaO(groups.filter(g=>g.v>0).sort((a,b)=>b.v-a.v),0,0,W,H,gs);
+  let html="";
+  for(const[g,x,y,w,h]of gs){const head=w>=86&&h>=60?19:0;
+    if(head)html+=oDiv(x,y,w,head,"h","",`${g.ten} ${p1(g.v/total*100)}`);
+    const os=[];chiaO(so(g),x,y+head,w,h-head,os);
+    os.forEach(([o,ox,oy,ow,oh],n)=>{const m=MAU[g.i],ten=ow>=58&&oh>=34,pc=ow>=34&&oh>=18;
+      html+=oDiv(ox,oy,ow,oh,"o",`background:${m[n?1:0]};color:${m[n?3:2]}`,(ten?`<span>${o.ten}</span>`:"")+(pc?`<b>${p1(o.v/total*100)}</b>`:""))})}
+  el.innerHTML=html}
+let veLai=()=>{};
 function calc(){
-  const cur=P.map(x=>st[x[0]+"v"]),tp=P.map(x=>st[x[0]+"p"]),sumP=tp[0]+tp[1]+tp[2],add=st.new||0;
+  const cur=[st.g1+st.g2,st.s1+st.s2,st.l1],tp=P.map(x=>st[x[0]+"p"]),sumP=tp[0]+tp[1]+tp[2],add=st.new||0;
   const old=cur[0]+cur[1]+cur[2],total=old+add;
   const now=cur.map(v=>old?v/old*100:0),goal=tp.map(p=>total*p/100);
   $("tb").innerHTML=P.map((x,i)=>`<tr><td>${x[1]}</td><td class="r">${p1(now[i])}</td><td class="r">${tp[i]}%</td><td class="r">${tr(goal[i])}</td></tr>`).join("");
   if(sumP!==100){$("res").textContent="Tỷ lệ chưa đủ 100%";$("moves").innerHTML=`<p>Ba tỷ lệ đang cộng lại là ${sumP}%. Chỉnh cho đúng 100%.</p>`;SUM="Chào An, mình đang xem lại cách chia tiền và muốn hỏi thêm.";return}
+  const N=["Để sinh thêm","Giữ an toàn","Cần là có"],nhom=(i,items)=>({i,ten:N[i],items,v:items.reduce((a,b)=>a+b.v,0)});
+  veLai=()=>{veBieuDo("tm1",340,[nhom(0,[{ten:"Cổ phiếu, quỹ",v:st.g1},{ten:"Đầu tư khác",v:st.g2}]),nhom(1,[{ten:"Tiết kiệm",v:st.s1},{ten:"Vàng, bạc",v:st.s2}]),nhom(2,[{ten:"Tiền mặt",v:st.l1}])]);
+    veBieuDo("tm2",220,goal.map((v,i)=>nhom(i,[{ten:N[i],v}])))};
+  $("chu").innerHTML=old?N.map((n,i)=>`<span><i style="background:${MAU[i][0]}"></i>${n} <b>${p1(now[i])}</b></span>`).join(""):"";
+  requestAnimationFrame(veLai);
   const lech=now.some((v,i)=>Math.abs(v-tp[i])>st.th);
   // Tiền mới bù vào phần thiếu trước
   const short=goal.map((g,i)=>Math.max(0,g-cur[i])),ts=short.reduce((a,b)=>a+b,0);
@@ -143,9 +182,10 @@ function calc(){
   $("moves").innerHTML=(out.length?"<ul>"+out.map(o=>`<li>${o}</li>`).join("")+"</ul>":"")+(!still&&!(add&&lech)?`<p>Các phần lệch chưa quá ${st.th} điểm %. Hẹn một ngày xem lại là được.</p>`:"");
   SUM=`Chào An, mình vừa xem lại cách chia tiền.\nĐang: phần để sinh lời ${p1(now[0])}, giữ an toàn ${p1(now[1])}, cần là có ${p1(now[2])}.\nMuốn giữ: ${tp[0]}, ${tp[1]}, ${tp[2]}. Mình muốn hỏi thêm.`;
 }
-for(const id of ["gv","sv","lv","new"])bindMoney(id,st,id,K,calc);
+for(const id of ["g1","g2","s1","s2","l1","new"])bindMoney(id,st,id,K,calc);
 for(const id of ["gp","sp","lp","th"])bindMoney(id,st,id,K,calc);
 calc();
+addEventListener("resize",()=>veLai());
 // Ô để trống cho người dùng điền số thật; kết quả chỉ hiện khi đã điền (Anh 23/12).
 (function(EXV,need,key,before){
   const ids=Object.keys(EXV),el=id=>document.getElementById(id),n=id=>+String(el(id).value).replace(/[^\d]/g,"")||0;
@@ -178,6 +218,6 @@ calc();
     e.stopPropagation();b.href="https://m.me/sotaycuaan"},true);
   ids.forEach(id=>{el(id).placeholder="VD: "+EXV[id].toLocaleString("vi-VN");el(id).addEventListener("blur",()=>{if(!n(id))el(id).value=zero(id)})});
   clean();paint();
-})({gv:120000000,sv:100000000,lv:20000000},[["gv","sv","lv"]],K,"gv");
+})({g1:80000000,g2:40000000,s1:70000000,s2:30000000,l1:20000000},[["g1","g2","s1","s2","l1"]],K,"g1");
 </script>
-<style>input[inputmode="numeric"]::placeholder{font-size:13.5px}</style><script>document.addEventListener("input",function(e){var el=e.target;if(!el.matches||!el.matches('input[inputmode="numeric"]'))return;var v=el.value,c=el.selectionStart,n=v.slice(0,c).replace(/\D/g,"").length,d=v.replace(/\D/g,"").replace(/^0+(?=\d)/,""),f=d.replace(/\B(?=(\d{3})+(?!\d))/g,".");if(f===v)return;el.value=f;if(document.activeElement===el){var i=0,k=0;while(i<f.length&&k<n){if(f[i]!==".")k++;i++}el.setSelectionRange(i,i)}},true);document.addEventListener("click",function(e){var el=e.target;if(el.matches&&el.matches('input[inputmode="numeric"]')&&el.value==="0")el.select()})</script><script data-goatcounter="https://sotaycuaan.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="m.me/sotaycuaan"]');if(!a||!window.goatcounter||!goatcounter.count)return;var p=location.pathname.replace(/\.html$/,"").replace(/^\/+|\/+$/g,"")||"trang-chu";goatcounter.count({path:"nhan-an-"+p,title:"Bấm nhắn An: "+(a.textContent||"").trim().slice(0,40),event:true})})</script></body></html>
+<style>input[inputmode="numeric"]::placeholder{font-size:12.5px}</style><script>document.addEventListener("input",function(e){var el=e.target;if(!el.matches||!el.matches('input[inputmode="numeric"]'))return;var v=el.value,c=el.selectionStart,n=v.slice(0,c).replace(/\D/g,"").length,d=v.replace(/\D/g,"").replace(/^0+(?=\d)/,""),f=d.replace(/\B(?=(\d{3})+(?!\d))/g,".");if(f===v)return;el.value=f;if(document.activeElement===el){var i=0,k=0;while(i<f.length&&k<n){if(f[i]!==".")k++;i++}el.setSelectionRange(i,i)}},true);document.addEventListener("click",function(e){var el=e.target;if(el.matches&&el.matches('input[inputmode="numeric"]')&&el.value==="0")el.select()})</script><script data-goatcounter="https://sotaycuaan.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="m.me/sotaycuaan"]');if(!a||!window.goatcounter||!goatcounter.count)return;var p=location.pathname.replace(/\.html$/,"").replace(/^\/+|\/+$/g,"")||"trang-chu";goatcounter.count({path:"nhan-an-"+p,title:"Bấm nhắn An: "+(a.textContent||"").trim().slice(0,40),event:true})})</script></body></html>
