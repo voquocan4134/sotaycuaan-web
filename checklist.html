@@ -113,8 +113,8 @@ $("send").addEventListener("click",()=>{const t=noteTxt();$("send").href="https:
 }
 </script><script>(function(){var c=document.querySelector(".card.cta");if(!c)return;while(c.parentElement&&c.parentElement!==document.body&&!c.parentElement.classList.contains("wrap"))c=c.parentElement;
 var slug="checklist",url="https://sotaycuaan.com/checklist?ref=banbe",text="Mình vừa làm thử cái này, thấy hay, bạn làm thử xem:";
-var d=document.createElement("div");d.className="card share";
-d.innerHTML='<p style="margin:0 0 10px">Thấy có ích thì gửi bạn bè làm thử, biết đâu giúp được một người.</p><button type="button" class="btn alt">Gửi cho bạn bè</button><p class="mute" aria-live="polite" style="margin:8px 0 0;font-size:14px;overflow-wrap:anywhere"></p>';
+var d=document.createElement("div");d.className="share";d.style.cssText="margin:14px 0;text-align:center";
+d.innerHTML='<button type="button" style="background:none;border:0;padding:10px 8px;min-height:44px;font:inherit;font-size:14px;color:var(--mute);text-decoration:underline;cursor:pointer">Gửi cho bạn bè làm thử</button><p class="mute" aria-live="polite" style="margin:0;font-size:14px;overflow-wrap:anywhere"></p>';
 c.after(d);var b=d.querySelector("button"),m=d.querySelector(".mute");
 function copy(){var hand=function(){m.textContent="Bạn chép link này gửi bạn bè: "+url};try{navigator.clipboard.writeText(text+" "+url).then(function(){m.textContent="Đã chép link. Bạn dán vào tin nhắn gửi bạn bè."},hand)}catch(e){hand()}}
 b.addEventListener("click",function(){if(window.goatcounter&&goatcounter.count)goatcounter.count({path:"gui-ban-"+slug,title:"Bấm gửi bạn bè",event:true});
