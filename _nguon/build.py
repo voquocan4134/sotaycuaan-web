@@ -37,7 +37,7 @@ GIFTS = [
     dict(slug="gui-tiet-kiem", file="gui-tiet-kiem.html", nhom="Chuyện tiền", mau="t1",
          ten="Có sẵn một khoản, gửi tiết kiệm sao cho tối ưu?", meta="Chia sổ theo kỳ hạn",
          mo="Điền số tiền đang có, xem nên mở sổ kỳ hạn nào và rút gấp thì còn giữ được bao nhiêu lãi.",
-         kw="TỐI ƯU", the="Có sẵn một khoản, gửi tiết kiệm sao cho tối ưu?", nut="Xem nên mở sổ nào", loi=[
+         the="Có sẵn một khoản, gửi tiết kiệm sao cho tối ưu?", nut="Xem nên mở sổ nào", loi=[
              "Gợi ý kỳ hạn theo bảng lãi ngân hàng của bạn",
              "Lãi năm đầu khoảng bao nhiêu",
              "Lỡ rút gấp thì còn giữ được bao nhiêu lãi"],
@@ -45,7 +45,7 @@ GIFTS = [
     dict(slug="dau-tu", file="dau-tu.html", nhom="Chuyện tiền", mau="t1",
          ten="Phân bổ cho việc đầu tư như thế nào để tối ưu?", meta="Tiền chia 3 phần · vài phút",
          mo="Chia tiền để dành thành ba phần, xem mỗi phần nên là bao nhiêu và cần chuyển bao nhiêu.",
-         kw="PHÂN BỔ", the="Phân bổ cho việc đầu tư như thế nào để tối ưu?", nut="Xem nên chia ra sao", loi=[
+         kw="TỐI ƯU", the="Phân bổ cho việc đầu tư như thế nào để tối ưu?", nut="Xem nên chia ra sao", loi=[
              "Phần để sinh thêm, giữ an toàn, cần là có đang chiếm bao nhiêu",
              "Mỗi phần nên là bao nhiêu, cần chuyển bao nhiêu",
              "Có tiền mới thì bù vào đâu trước"],
