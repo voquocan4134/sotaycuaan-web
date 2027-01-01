@@ -143,21 +143,25 @@ let SUM="";
 $("send").addEventListener("click",()=>{$("send").href="https://m.me/sotaycuaan?text="+encodeURIComponent(SUM);try{navigator.clipboard.writeText(SUM).catch(()=>{})}catch(e){}$("copied").textContent="Messenger sẽ mở với tin nhắn điền sẵn. Nếu ô tin nhắn trống, bấm giữ để dán, kết quả đã được chép sẵn."});
 const K="sotaycuaan-dautu-v4";
 // [mã, tên, tên ngắn, [An toàn, Tăng trưởng, Cần là có ngay], màu, chữ, mặc định bật, ưu tiên]
-const IT=[["ck","Chứng khoán","Chứng khoán",[3,4,4],"#00B14F","#06210F",1,40],
-["vg","Vàng bạc","Vàng bạc",[4,3,3],"#E4C77A","#2E2A1F",1,30],
-["tk","Tiết kiệm","Tiết kiệm",[5,2,5],"#2F4A32","#fff",1,30],
+const IT=[["tk","Tiết kiệm","Tiết kiệm",[5,2,5],"#2F4A32","#fff",1,30],
+["ck","Chứng khoán","Chứng khoán",[3,4,4],"#00B14F","#06210F",0,40],
+["vg","Vàng bạc","Vàng bạc",[4,3,3],"#E4C77A","#2E2A1F",0,30],
 ["dat","Đất chờ tăng giá","Đất",[3,3,1],"#A89A6B","#2E2A1F",0,0],
 ["cs","Tiền số (coin)","Tiền số",[2,5,3],"#8A4526","#fff",0,0],
 ["tm","Tiền mặt và các khoản khác","Tiền mặt và khác",[4,1,5],"#C9C3B2","#2E2A1F",1,0]];
-const def={gp:40,sp:50,lp:10};IT.forEach(([id,,,,,,on,p])=>{def["on_"+id]=on;def["p_"+id]=p;def["h_"+id]=0});
+const def={gp:40,sp:50,lp:10};IT.forEach(([id,,,,,,on,p])=>{def["on_"+id]=on||id==="ck"||id==="vg"?1:0;def["p_"+id]=p;def["h_"+id]=0});
 let st=load(K,def);
 const DAT_TOI_THIEU=490e6; // dưới mức này thì khuyên không mua đất (chờ Anh chốt số)
 // làm tròn LÊN đến hàng trăm nghìn (Anh 01/01)
 const tron=x=>x>0?Math.ceil((x-1)/1e5)*1e5:0;
 const p1=v=>(Math.round(v*10)/10).toLocaleString("vi-VN")+"%";
-const them={dat:`<p class="mute" style="margin:4px 0 0">Không ra tiền hằng tháng, bán chậm và khó bán một phần. Nhà đang ở thì không tính.</p>`,
-cs:`<p class="warn">Tiền số giá lên xuống rất mạnh, có thể mất phần lớn số tiền bỏ vào. Chỉ giao dịch qua đơn vị được Bộ Tài chính cấp phép.</p>`};
-$("khoan").innerHTML=IT.map(([id,l,,d,,,on])=>`<div class="it"><label class="ten">${on?"":`<input type="checkbox" id="on_${id}">`}<span>${l}</span></label><div id="x_${id}"><div class="li"><label for="p_${id}">Mức ưu tiên (%)</label><input type="text" inputmode="numeric" id="p_${id}" aria-label="${l}, mức ưu tiên"></div>${them[id]||""}</div></div>`).join("");
+const them={tk:`<p class="mute" style="margin:4px 0 0">Giữ vốn tốt, lãi biết trước. Rút được, nhưng rút trước hạn thì phần rút mất gần hết lãi.</p>`,
+ck:`<p class="mute" style="margin:4px 0 0">Bán được sau vài ngày. Giá lên xuống theo thị trường, có thể lỗ, cổ tức không đều.</p>`,
+vg:`<p class="mute" style="margin:4px 0 0">Bán khá nhanh. Giá có lúc lên xuống mạnh, không sinh lãi, giá mua và bán chênh nhau.</p>`,
+tm:`<p class="mute" style="margin:4px 0 0">Dùng được ngay, gần như không sinh lãi. Giá cả tăng thì số tiền này mua được ít đi.</p>`,
+dat:`<p class="mute" style="margin:4px 0 0">Không ra tiền hằng tháng, bán chậm và khó bán một phần. Nhà đang ở thì không tính.</p>`,
+cs:`<p class="mute" style="margin:4px 0 0">Mua bán được cả ngày đêm, không có lãi đều.</p><p class="warn">Tiền số giá lên xuống rất mạnh, có thể mất phần lớn số tiền bỏ vào. Chỉ giao dịch qua đơn vị được Bộ Tài chính cấp phép.</p>`};
+$("khoan").innerHTML=IT.map(([id,l,,d,,,on])=>`<div class="it"><label class="ten">${on?"":`<input type="checkbox" id="on_${id}">`}<span>${l}</span></label><div id="x_${id}"><div class="li"><label for="p_${id}">Mức ưu tiên (%)</label><input type="text" inputmode="numeric" id="p_${id}" aria-label="${l}, mức ưu tiên"></div></div>${them[id]||""}</div>`).join("");
 $("dangco").innerHTML=IT.map(([id,l])=>`<div class="li" id="d_${id}"><label for="h_${id}">${l}</label><input type="text" inputmode="numeric" id="h_${id}"></div>`).join("");
 if(st.h_khac){st.h_tm+=st.h_khac;delete st.h_khac;store(K,st)}
 IT.forEach(([id,,,,,,on])=>{if(on)return;const c=$("on_"+id);c.checked=!!st["on_"+id];c.addEventListener("change",()=>{st["on_"+id]=c.checked?1:0;store(K,st);calc();document.dispatchEvent(new Event("input"))})});
