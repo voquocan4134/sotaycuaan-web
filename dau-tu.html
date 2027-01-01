@@ -60,6 +60,10 @@ tr.yr td{background:var(--soft);font-weight:700;color:var(--reu);font-size:14px}
 .chu{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;margin:6px 0 0}
 .chu i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px}
 .pct{position:relative;display:block}.pct::after{content:"%";position:absolute;right:12px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--mute);pointer-events:none}.pct input{padding-right:32px!important;width:100%}
+.it{border-top:1px solid var(--line);padding:12px 0}.it:first-of-type{border-top:0}
+.it .ten{display:flex;gap:10px;align-items:center;font-weight:700;font-size:16px;min-height:32px}.it .ten input{width:22px;height:22px;accent-color:#CE6C34;flex:none}
+.it .diem{font-size:13.5px;color:var(--mute);margin:2px 0 0}.it .diem b{color:var(--reu)}
+.viec{font-weight:800;font-size:18px;margin:2px 0 0}
 </style></head><body><div style="background:#2F4A32;padding:8px 16px;font:600 15px/1.4 'Be Vietnam Pro',system-ui,sans-serif;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap"><a href="/" style="color:#FAF4E6;text-decoration:none;padding:6px 0">‹ Sổ Tay Của An</a><a href="/qua-tang" style="color:#E8B48F;text-decoration:none;padding:6px 0">Xem các quà khác</a></div>
 <div class="wrap">
 <p class="brand">Sổ Tay Của An · Tư duy tiền bạc</p>
@@ -75,32 +79,34 @@ tr.yr td{background:var(--soft);font-weight:700;color:var(--reu);font-size:14px}
 </div>
 <h2 style="margin-top:26px">Cách làm cụ thể</h2>
 <div class="card">
-<h2>Bước 1. Bạn ưu tiên mỗi mục bao nhiêu?</h2>
-<p class="mute">Coi tất cả tiền là 100%. Số có sẵn chỉ là ví dụ, bạn sửa theo nhà mình.</p>
+<h2>Bước 1. Bạn coi trọng điều gì?</h2>
+<p class="mute">Ba điều cộng lại là 100%. Số có sẵn chỉ là ví dụ, bạn sửa theo nhà mình.</p>
+<div class="li"><label for="sp">An toàn (%)<br><small class="mute">tiền để giữ vốn</small></label><input type="text" inputmode="numeric" id="sp"></div>
 <div class="li"><label for="gp">Tăng trưởng (%)<br><small class="mute">tiền để lớn lên</small></label><input type="text" inputmode="numeric" id="gp"></div>
 <p style="margin:0 0 8px;font-size:14px;font-weight:700;color:var(--cam)">⚠️ Tăng trưởng cao đồng nghĩa rủi ro nhiều.</p>
-<div class="li"><label for="sp">An toàn (%)<br><small class="mute">tiền để giữ vốn</small></label><input type="text" inputmode="numeric" id="sp"></div>
 <div class="li"><label for="lp">Cần là có ngay (%)<br><small class="mute">tự tính: phần còn lại của 100%</small></label><input type="text" id="lp" readonly tabindex="-1" aria-readonly="true" style="background:var(--line);cursor:default"></div>
 <p id="tong" style="margin:8px 0 0;font-weight:700"></p>
 </div>
 <div class="card">
-<h2>Bước 2. Bạn đang có tổng cộng bao nhiêu?</h2>
-<div class="li"><label for="tot">Tổng số tiền đang có</label><input type="text" inputmode="numeric" id="tot"></div>
+<h2>Bước 2. Bạn để tiền ở những khoản nào?</h2>
+<p class="mute">Mỗi khoản được chấm sẵn từ 1 đến 5 cho ba điều trên, điểm cao là mạnh ở mặt đó. Đây là cách chấm chung để tham khảo. Bạn chỉ chọn khoản và đặt mức ưu tiên, các khoản cộng lại 100%.</p>
+<div id="khoan"></div>
+<p id="tong2" style="margin:8px 0 0;font-weight:700"></p>
+</div>
+<div class="card">
+<h2>Bước 3. Mỗi khoản đang có bao nhiêu?</h2>
+<div id="dangco"></div>
+<div class="kv"><span>Tổng đang có</span><b id="tong3">0 đ</b></div>
 </div>
 <div data-res class="card">
-<h2>Bước 3. Chia tiền vào đâu</h2>
-<p class="mute">Gợi ý sẵn vài khoản. Trong mỗi mục, bạn sửa phần trăm theo ý mình.</p>
-<div id="chia"></div>
-<p class="warn">Tiền số giá lên xuống rất mạnh, có thể mất phần lớn số tiền bỏ vào. Chỉ giao dịch qua đơn vị được Bộ Tài chính cấp phép.</p>
-<div class="tm" id="tm1"></div><div class="chu" id="chu"></div>
-<p class="mute" style="margin:10px 0 0">Nhà cho thuê, phòng trọ cần vốn lớn, bán chậm và khó bán một phần. Chưa đủ vốn thì dồn phần này sang khoản khác.</p>
+<h2>Bước 4. Nên chia lại thế này</h2>
+<div class="tm" id="tm1"></div>
+<div id="kq"></div>
+<p class="mute" style="margin:8px 0 0">Bán ra có phí, thuế; rút sổ trước hạn thì mất lãi. Có tiền mới thì bù vào khoản thiếu trước, đỡ phải bán.</p>
 </div>
 <div data-res class="card">
-<h2>Bước 4. Sau một thời gian thì làm gì?</h2>
-<p>Sau vài tháng, giá lên xuống làm có ô to ra, có ô nhỏ lại. Việc cần làm là <b>đưa về đúng tỷ lệ ban đầu</b>: bán bớt ô đã tăng (bán lúc cao), mua thêm ô đã giảm (mua lúc thấp). Hẹn 6 hoặc 12 tháng xem lại một lần.</p>
-<div class="li"><label for="doi">Thử xem: phần tăng trưởng</label><select id="doi"></select></div>
-<div id="thu"></div>
-<p class="mute" style="margin:8px 0 0">Bán ra có phí, thuế; rút sổ trước hạn thì mất lãi. Có tiền mới thì bù vào ô thiếu trước, đỡ phải bán.</p>
+<h2>Sau một thời gian thì làm gì?</h2>
+<p style="margin:0">Giá lên xuống làm có khoản to ra, có khoản nhỏ lại. Hẹn 6 hoặc 12 tháng quay lại, nhập số mới. Công cụ sẽ chỉ khoản nào nên bớt (đã tăng), khoản nào nên thêm (đã giảm).</p>
 </div>
 <div data-res class="card cta">
 <h2>Bạn đang phân vân ở bước nào?</h2>
@@ -133,62 +139,62 @@ function bindMonth(id,st,k,K,cb){const el=$(id);el.innerHTML=months.map(o=>`<opt
 let SUM="";
 
 $("send").addEventListener("click",()=>{$("send").href="https://m.me/sotaycuaan?text="+encodeURIComponent(SUM);try{navigator.clipboard.writeText(SUM).catch(()=>{})}catch(e){}$("copied").textContent="Messenger sẽ mở với tin nhắn điền sẵn. Nếu ô tin nhắn trống, bấm giữ để dán, kết quả đã được chép sẵn."});
-const K="sotaycuaan-dautu-v3";
-let st=load(K,{tot:0,gp:40,sp:50,lp:10,ck:40,cs:0,vg:20,ts:40,tk:100,tm:100,doi:-20});
-const N=["Tăng trưởng","An toàn","Cần là có ngay"];
-const IT=[[["ck","Chứng khoán"],["cs","Tiền số (coin)","Tiền số"],["vg","Vàng bạc"],["ts","Tài sản sinh tiền (nhà cho thuê, phòng trọ...)","Cho thuê"]],[["tk","Tiết kiệm"]],[["tm","Tiền mặt, tài khoản","Tiền mặt"]]];
+const K="sotaycuaan-dautu-v4";
+// [mã, tên, tên ngắn, [An toàn, Tăng trưởng, Cần là có ngay], màu, chữ, mặc định bật, ưu tiên]
+const IT=[["ck","Chứng khoán","Chứng khoán",[3,4,4],"#CE6C34","#fff",1,40],
+["vg","Vàng bạc","Vàng bạc",[4,3,3],"#E4C77A","#2E2A1F",1,30],
+["tk","Tiết kiệm","Tiết kiệm",[5,2,5],"#2F4A32","#fff",1,30],
+["ts","Tài sản sinh tiền (nhà cho thuê, phòng trọ...)","Cho thuê",[3,3,1],"#D98A5F","#fff",0,0],
+["cs","Tiền số (coin)","Tiền số",[1,5,4],"#8A4526","#fff",0,0],
+["tm","Tiền mặt, tài khoản","Tiền mặt",[5,1,5],"#6B7F55","#fff",0,0]];
+const def={gp:40,sp:50,lp:10};IT.forEach(([id,,,,,,on,p])=>{def["on_"+id]=on;def["p_"+id]=p;def["h_"+id]=0});
+let st=load(K,def);
 const p1=v=>(Math.round(v*10)/10).toLocaleString("vi-VN")+"%";
-$("chia").innerHTML=IT.map((g,i)=>`<p style="margin:12px 0 2px;font-weight:700;color:var(--cam)">${N[i]}: <span id="n${i}"></span></p>`+g.map(([id,l])=>`<div class="li"><label for="${id}">${l}<br><small class="mute" id="m_${id}"></small></label><input type="text" inputmode="numeric" id="${id}" aria-label="${l}, phần trăm trong mục"></div>`+(id==="tk"?`<a class="btn alt" style="margin:4px 0 8px;min-height:44px;font-size:15px" href="https://sotaycuaan.com/gui-tiet-kiem?ref=dau-tu" target="_blank" rel="noopener">Cách gửi tiết kiệm tối ưu</a>`:"")).join("")+(g.length>1?`<p class="warn" id="w${i}" hidden></p>`:"")).join("");
-$("doi").innerHTML=[-30,-20,-10,10,20,30].map(v=>`<option value="${v}">${v<0?"giảm":"tăng"} ${Math.abs(v)}%</option>`).join("");$("doi").value=st.doi;
-$("doi").addEventListener("change",()=>{st.doi=+$("doi").value;store(K,st);calc()});
+const them={tk:`<a class="btn alt" style="margin:6px 0 0;min-height:44px;font-size:15px" href="https://sotaycuaan.com/gui-tiet-kiem?ref=dau-tu" target="_blank" rel="noopener">Cách gửi tiết kiệm tối ưu</a>`,
+ts:`<p class="mute" style="margin:4px 0 0">Cần vốn lớn, bán chậm và khó bán một phần.</p>`,
+cs:`<p class="warn">Tiền số giá lên xuống rất mạnh, có thể mất phần lớn số tiền bỏ vào. Chỉ giao dịch qua đơn vị được Bộ Tài chính cấp phép.</p>`};
+$("khoan").innerHTML=IT.map(([id,l,,d,,,on])=>`<div class="it"><label class="ten">${on?"":`<input type="checkbox" id="on_${id}">`}<span>${l}</span></label><p class="diem">An toàn <b>${d[0]}</b> · Tăng trưởng <b>${d[1]}</b> · Cần là có ngay <b>${d[2]}</b></p><div id="x_${id}"><div class="li"><label for="p_${id}">Mức ưu tiên (%)</label><input type="text" inputmode="numeric" id="p_${id}" aria-label="${l}, mức ưu tiên"></div>${them[id]||""}</div></div>`).join("");
+$("dangco").innerHTML=IT.map(([id,l])=>`<div class="li" id="d_${id}"><label for="h_${id}">${l}</label><input type="text" inputmode="numeric" id="h_${id}"></div>`).join("");
+IT.forEach(([id,,,,,,on])=>{if(on)return;const c=$("on_"+id);c.checked=!!st["on_"+id];c.addEventListener("change",()=>{st["on_"+id]=c.checked?1:0;store(K,st);calc();document.dispatchEvent(new Event("input"))})});
 // Biểu đồ ô: chia đôi danh sách theo giá trị, cắt theo cạnh dài
 function chiaO(it,x,y,w,h,out){if(!it.length)return;if(it.length===1){out.push([it[0],x,y,w,h]);return}
   const T=it.reduce((a,b)=>a+b.v,0);let s=it[0].v,i=1;while(i<it.length-1&&Math.abs(s+it[i].v-T/2)<Math.abs(s-T/2))s+=it[i++].v;
   const f=s/T;if(w>=h){chiaO(it.slice(0,i),x,y,w*f,h,out);chiaO(it.slice(i),x+w*f,y,w*(1-f),h,out)}else{chiaO(it.slice(0,i),x,y,w,h*f,out);chiaO(it.slice(i),x,y+h*f,w,h*(1-f),out)}}
-const MAU=[["#CE6C34","#D98A5F","#fff","#fff"],["#2F4A32","#6B7F55","#fff","#fff"],["#E4C77A","#E4C77A","#2E2A1F","#2E2A1F"]];
 const tien=v=>v>=1e9?(v/1e9).toLocaleString("vi-VN",{maximumFractionDigits:2})+" tỷ":v>=1e6?(v/1e6).toLocaleString("vi-VN",{maximumFractionDigits:1})+" triệu":Math.round(v).toLocaleString("vi-VN")+" đ";
-const oDiv=(x,y,w,h,cls,css,txt)=>`<div class="${cls}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;${css}">${txt}</div>`;
-function veBieuDo(id,H,groups){
-  const el=$(id),W=el.clientWidth||300,total=groups.reduce((a,g)=>a+g.v,0);el.style.height=total?H+"px":"0px";if(!total){el.innerHTML="";return}
-  const so=g=>g.items.filter(i=>i.v>0).sort((a,b)=>b.v-a.v);
-  const gs=[];chiaO(groups.filter(g=>g.v>0).sort((a,b)=>b.v-a.v),0,0,W,H,gs);
-  let html="";
-  for(const[g,x,y,w,h]of gs){const head=w>=86&&h>=60?19:0;
-    if(head)html+=oDiv(x,y,w,head,"h","",`${g.ten} ${p1(g.v/total*100)}`+(w>=190?` · ${tien(g.v)}`:""));
-    const os=[];chiaO(so(g),x,y+head,w,h-head,os);
-    os.forEach(([o,ox,oy,ow,oh],n)=>{const m=MAU[g.i],pc=p1(o.v/total*100),so=tien(o.v),day=Math.round(o.v).toLocaleString("vi-VN")+" đ";
-      let txt="";
-      if(oh>=58&&ow>=58)txt=`<span>${o.ten}</span><b>${pc}</b><span>${ow>=day.length*8+8?day:so}</span>`;
-      else if(oh>=36&&ow>=96)txt=`<span>${o.ten} <strong>${pc}</strong></span><span>${so}</span>`;
-      else if(oh>=36&&ow>=42)txt=`<b>${pc}</b><span>${so}</span>`;
-      else if(oh>=18&&ow>=42)txt=ow>=120?`<span><strong>${pc}</strong> · ${so}</span>`:`<strong>${pc}</strong>`;
-      html+=oDiv(ox,oy,ow,oh,"o",`background:${m[n%2?1:0]};color:${m[n%2?3:2]}`,txt)})}
-  el.innerHTML=html}
+function veBieuDo(items){
+  const el=$("tm1"),W=el.clientWidth||300,H=260,os=[];el.style.height=items.length?H+"px":"0px";
+  chiaO(items.slice().sort((a,b)=>b.v-a.v),0,0,W,H,os);
+  el.innerHTML=os.map(([o,x,y,w,h])=>{const pc=p1(o.r*100);let t="";
+    if(h>=58&&w>=72)t=`<span>${o.ten}</span><b>${pc}</b><span>${tien(o.v)}</span>`;else if(h>=36&&w>=42)t=`<b>${pc}</b><span>${tien(o.v)}</span>`;else if(h>=18&&w>=42)t=`<strong>${pc}</strong>`;
+    return `<div class="o" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${o.bg};color:${o.fg}">${t}</div>`}).join("")}
 let veLai=()=>{};
 const row=(a,b)=>`<div class="kv"><span>${a}</span><b>${b}</b></div>`;
+const bao=(id,ok,txt)=>{$(id).textContent=ok?"Đủ 100%.":txt;$(id).style.color=ok?"var(--reu)":"var(--cam)"};
 function calc(){
   st.lp=Math.max(0,100-st.gp-st.sp);$("lp").value=st.lp;
-  const tp=[st.gp,st.sp,st.lp],sum=st.gp+st.sp,ok=sum<=100;
-  $("tong").textContent=ok?"Đủ 100%.":`Tăng trưởng và An toàn đang cộng ${sum}%, quá 100%. Bạn giảm bớt.`;$("tong").style.color=ok?"var(--reu)":"var(--cam)";
-  const amt=tp.map(p=>ok?st.tot*p/100:0);
-  const groups=IT.map((g,i)=>{const t=g.reduce((a,[id])=>a+st[id],0);
-    const items=g.map(([id,l,s])=>{const v=t===100?amt[i]*st[id]/100:0;$("m_"+id).textContent=(g.length>1?`${st[id]}% của mục · `:"cả mục · ")+vnd(v);return {ten:s||l,v}});
-    $("n"+i).textContent=vnd(amt[i]);
-    const w=$("w"+i);if(w){w.hidden=t===100;w.textContent=`Các khoản trong mục này đang cộng lại ${t}%. Chỉnh cho đủ 100%.`}
-    return {i,ten:N[i],items,v:items.reduce((a,b)=>a+b.v,0)}});
-  const total=groups.reduce((a,g)=>a+g.v,0);
-  veLai=()=>veBieuDo("tm1",420,groups);requestAnimationFrame(veLai);
-  $("chu").innerHTML=total?groups.map((g,i)=>`<span><i style="background:${MAU[i][0]}"></i>${g.ten} <b>${p1(g.v/total*100)}</b> · ${tien(g.v)}</span>`).join(""):"";
-  const d=st.doi/100,moi=[amt[0]*(1+d),amt[1],amt[2]],T=moi[0]+moi[1]+moi[2],goal=tp.map(p=>T*p/100);
-  if(!ok){$("thu").innerHTML="<p>Ở Bước 1, giảm cho Tăng trưởng và An toàn không quá 100% trước.</p>"}else{
-    const diff=goal.map((g,i)=>g-moi[i]),out=[];
-    const left=diff.slice();for(let a=0;a<3;a++)for(let b=0;b<3;b++){const w=Math.min(left[a],-left[b]);if(left[a]>0&&left[b]<0&&w>=1000){out.push(`Chuyển ${vnd(w)} từ ${N[b].toLowerCase()} sang ${N[a].toLowerCase()}.`);left[a]-=w;left[b]+=w}}
-    $("thu").innerHTML=row("Tăng trưởng từ "+vnd(amt[0])+" còn",vnd(moi[0]))+row("Tổng tiền thành",vnd(T))+(out.length?`<p style="margin:8px 0 0"><b>Việc cần làm:</b></p><ul style="margin:4px 0 0">${out.map(o=>`<li>${o}</li>`).join("")}</ul><p style="margin:6px 0 0">${st.doi<0?"Tức là mua thêm lúc đang rẻ.":"Tức là chốt bớt lúc đang cao."}</p>`:"<p>Không cần chuyển gì.</p>");
-    $("thu").innerHTML=$("thu").innerHTML.replace("còn",st.doi<0?"còn":"thành")}
-  SUM=`Chào An, mình vừa thử chia tiền: tăng trưởng ${st.gp}%, an toàn ${st.sp}%, cần là có ngay ${st.lp}%.\nTổng đang có ${vnd(st.tot)}.\nMình muốn hỏi thêm.`;
+  const ok1=st.gp+st.sp<=100;
+  bao("tong",ok1,`An toàn và Tăng trưởng đang cộng ${st.gp+st.sp}%, quá 100%. Bạn giảm bớt.`);
+  IT.forEach(([id,,,,,,on])=>{const b=on||st["on_"+id];$("x_"+id).hidden=!b;$("d_"+id).style.display=b?"":"none"});
+  const act=IT.filter(([id,,,,,,on])=>on||st["on_"+id]);
+  const tp=act.reduce((a,[id])=>a+st["p_"+id],0),ok2=tp===100;
+  bao("tong2",ok2,`Mức ưu tiên đang cộng ${tp}%. Chỉnh cho đủ 100%.`);
+  const total=act.reduce((a,[id])=>a+st["h_"+id],0);$("tong3").textContent=vnd(total);
+  const diem=act.map(([id,,,d])=>(st.sp*d[0]+st.gp*d[1]+st.lp*d[2])/100*st["p_"+id]/100),S=diem.reduce((a,b)=>a+b,0);
+  let items=[],html="";
+  if(!ok1||!ok2||!S){html=`<p style="margin:0">Chỉnh cho đủ 100% ở ${!ok1?"Bước 1":"Bước 2"} để xem kết quả.</p>`}
+  else act.forEach(([id,l,s,,bg,fg],i)=>{
+    const r=diem[i]/S,v=total*r,h=st["h_"+id],c=v-h;
+    if(v>0)items.push({ten:s,r,v,bg,fg});
+    const [them_,bot]=id==="tk"?["Gửi thêm","Rút bớt"]:id==="tm"?["Để thêm","Bớt ra"]:["Mua thêm","Bán bớt"];
+    const viec=Math.abs(c)<1000?"Giữ nguyên":`${c>0?them_:bot} ${vnd(Math.abs(c))}`;
+    html+=`<div class="it"><div class="ten"><i style="width:12px;height:12px;border-radius:3px;background:${bg};flex:none"></i><span>${s} · ${p1(r*100)}</span></div><p class="diem">Nên có <b>${vnd(v)}</b>, đang có <b>${vnd(h)}</b></p><p class="viec" style="color:${Math.abs(c)<1000?"var(--mute)":c>0?"var(--reu)":"var(--cam)"}">${viec}</p></div>`});
+  $("kq").innerHTML=html;
+  veLai=()=>veBieuDo(items);requestAnimationFrame(veLai);
+  SUM=`Chào An, mình vừa thử công cụ: an toàn ${st.sp}%, tăng trưởng ${st.gp}%, cần là có ngay ${st.lp}%.\nTổng đang có ${vnd(total)}.\nMình muốn hỏi thêm.`;
 }
-for(const id of ["gp","sp","lp","ck","cs","ts","tk","vg","tm"]){const e=$(id),b=document.createElement("span");b.className="pct";e.replaceWith(b);b.appendChild(e)}
-for(const id of ["tot","gp","sp","ck","cs","ts","tk","vg","tm"])bindMoney(id,st,id,K,calc);
+const PC=["sp","gp",...IT.map(x=>"p_"+x[0])];
+for(const id of ["lp",...PC]){const e=$(id),b=document.createElement("span");b.className="pct";e.replaceWith(b);b.appendChild(e)}
+for(const id of [...PC,...IT.map(x=>"h_"+x[0])])bindMoney(id,st,id,K,calc);
 calc();
 addEventListener("resize",()=>veLai());
 // Ô để trống cho người dùng điền số thật; kết quả chỉ hiện khi đã điền (Anh 23/12).
@@ -217,12 +223,12 @@ addEventListener("resize",()=>veLai());
     ex=true;set(Object.fromEntries(ids.map(id=>[id,EXV[id].toLocaleString("vi-VN")])));
     try{snap===null?localStorage.removeItem(key):localStorage.setItem(key,snap)}catch(_){}
     paint()});
-  document.addEventListener("focusin",e=>{if(ex&&e.target.matches("input,select"))leave()});
+  document.addEventListener("focusin",e=>{if(ex&&e.target.matches("input:not([type=checkbox]),select"))leave()});
   document.addEventListener("input",()=>paint());
   document.addEventListener("click",e=>{const b=e.target.closest("#send");if(!b||(ready()&&!ex))return;
     e.stopPropagation();b.href="https://m.me/sotaycuaan"},true);
   ids.forEach(id=>{el(id).placeholder="VD: "+EXV[id].toLocaleString("vi-VN");el(id).addEventListener("blur",()=>{if(!n(id))el(id).value=zero(id)})});
   clean();paint();
-})({tot:200000000},[["tot"]],K,"tot");
+})({h_ck:60000000,h_vg:20000000,h_tk:20000000,h_ts:0,h_cs:0,h_tm:0},[["h_ck","h_vg","h_tk","h_ts","h_cs","h_tm"]],K,"h_ck");
 </script>
 <style>input[inputmode="numeric"]::placeholder{font-size:11.5px}</style><script>document.addEventListener("input",function(e){var el=e.target;if(!el.matches||!el.matches('input[inputmode="numeric"]'))return;var v=el.value,c=el.selectionStart,n=v.slice(0,c).replace(/\D/g,"").length,d=v.replace(/\D/g,"").replace(/^0+(?=\d)/,""),f=d.replace(/\B(?=(\d{3})+(?!\d))/g,".");if(f===v)return;el.value=f;if(document.activeElement===el){var i=0,k=0;while(i<f.length&&k<n){if(f[i]!==".")k++;i++}el.setSelectionRange(i,i)}},true);document.addEventListener("click",function(e){var el=e.target;if(el.matches&&el.matches('input[inputmode="numeric"]')&&el.value==="0")el.select()})</script><script data-goatcounter="https://sotaycuaan.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="m.me/sotaycuaan"]');if(!a||!window.goatcounter||!goatcounter.count)return;var p=location.pathname.replace(/\.html$/,"").replace(/^\/+|\/+$/g,"")||"trang-chu";goatcounter.count({path:"nhan-an-"+p,title:"Bấm nhắn An: "+(a.textContent||"").trim().slice(0,40),event:true})})</script></body></html>
