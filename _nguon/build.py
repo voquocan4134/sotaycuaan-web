@@ -222,6 +222,18 @@ FONT_FACE = ('<style>@font-face{font-family:"Be Vietnam Pro";src:url(assets/font
 MONEY_DOTS = r"""<style>input[inputmode="numeric"]::placeholder{font-size:11.5px}</style><script>document.addEventListener("input",function(e){var el=e.target;if(!el.matches||!el.matches('input[inputmode="numeric"]'))return;var v=el.value,c=el.selectionStart,n=v.slice(0,c).replace(/\D/g,"").length,d=v.replace(/\D/g,"").replace(/^0+(?=\d)/,""),f=d.replace(/\B(?=(\d{3})+(?!\d))/g,".");if(f===v)return;el.value=f;if(document.activeElement===el){var i=0,k=0;while(i<f.length&&k<n){if(f[i]!==".")k++;i++}el.setSelectionRange(i,i)}},true);document.addEventListener("click",function(e){var el=e.target;if(el.matches&&el.matches('input[inputmode="numeric"]')&&el.value==="0")el.select()})</script>"""
 
 
+# Khối "Gửi cho bạn bè" sau khối mời nhắn, chỉ trên quà công khai (Anh 01/01/2027: khách tự nhân bản).
+# Link chỉ có ?ref=banbe, không mang số khách đã nhập; chữ gửi đi không dùng tiêu đề trang vì có từ khóa bot.
+SHARE = r"""<script>(function(){var c=document.querySelector(".card.cta");if(!c)return;while(c.parentElement&&c.parentElement!==document.body&&!c.parentElement.classList.contains("wrap"))c=c.parentElement;
+var slug="__SLUG__",url="__URL__?ref=banbe",text="Mình vừa làm thử cái này, thấy hay, bạn làm thử xem:";
+var d=document.createElement("div");d.className="card share";
+d.innerHTML='<p style="margin:0 0 10px">Thấy có ích thì gửi bạn bè làm thử, biết đâu giúp được một người.</p><button type="button" class="btn alt">Gửi cho bạn bè</button><p class="mute" aria-live="polite" style="margin:8px 0 0;font-size:14px;overflow-wrap:anywhere"></p>';
+c.after(d);var b=d.querySelector("button"),m=d.querySelector(".mute");
+function copy(){var hand=function(){m.textContent="Bạn chép link này gửi bạn bè: "+url};try{navigator.clipboard.writeText(text+" "+url).then(function(){m.textContent="Đã chép link. Bạn dán vào tin nhắn gửi bạn bè."},hand)}catch(e){hand()}}
+b.addEventListener("click",function(){if(window.goatcounter&&goatcounter.count)goatcounter.count({path:"gui-ban-"+slug,title:"Bấm gửi bạn bè",event:true});
+if(navigator.share){navigator.share({text:text,url:url}).catch(function(e){if(!e||e.name!=="AbortError")copy()})}else copy()})})()</script>"""
+
+
 def build_gift(g, private=False):
     src = QUA_SRC / g["file"]
     if not src.exists():
@@ -248,7 +260,9 @@ def build_gift(g, private=False):
         h = h2
     assert not re.search(r"\.xlsx|\.pdf|dropbox\.com|\bExcel\b", h, re.I), "Quà còn nhắc file tải: " + g["file"]
     h = re.sub(r"<title>([^<]*)</title>", lambda m: f"<title>{m.group(1)} · Sổ Tay Của An</title>" if "Sổ Tay" not in m.group(1) else m.group(0), h, count=1)
-    h = h.replace("</body>", MONEY_DOTS + COUNTER + "</body>", 1)
+    share = "" if private else SHARE.replace("__SLUG__", g["slug"]).replace("__URL__", url)
+    assert private or "card cta" in h, "Quà thiếu khối mời để chèn nút gửi bạn bè: " + g["file"]
+    h = h.replace("</body>", share + MONEY_DOTS + COUNTER + "</body>", 1)
     (DIST / f"{g['slug']}.html").write_text(tidy(h), encoding="utf-8")
     return True
 
