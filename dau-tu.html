@@ -143,12 +143,12 @@ let SUM="";
 $("send").addEventListener("click",()=>{$("send").href="https://m.me/sotaycuaan?text="+encodeURIComponent(SUM);try{navigator.clipboard.writeText(SUM).catch(()=>{})}catch(e){}$("copied").textContent="Messenger sẽ mở với tin nhắn điền sẵn. Nếu ô tin nhắn trống, bấm giữ để dán, kết quả đã được chép sẵn."});
 const K="sotaycuaan-dautu-v4";
 // [mã, tên, tên ngắn, [An toàn, Tăng trưởng, Cần là có ngay], màu, chữ, mặc định bật, ưu tiên]
-const IT=[["ck","Chứng khoán","Chứng khoán",[3,4,4],"#CE6C34","#fff",1,40],
+const IT=[["ck","Chứng khoán","Chứng khoán",[3,4,4],"#00B14F","#06210F",1,40],
 ["vg","Vàng bạc","Vàng bạc",[4,3,3],"#E4C77A","#2E2A1F",1,30],
 ["tk","Tiết kiệm","Tiết kiệm",[5,2,5],"#2F4A32","#fff",1,30],
 ["dat","Đất chờ tăng giá","Đất",[3,3,1],"#A89A6B","#2E2A1F",0,0],
 ["cs","Tiền số (coin)","Tiền số",[2,5,3],"#8A4526","#fff",0,0],
-["tm","Tiền mặt và các khoản khác","Tiền mặt và khác",[4,1,5],"#6B7F55","#fff",1,0]];
+["tm","Tiền mặt và các khoản khác","Tiền mặt và khác",[4,1,5],"#C9C3B2","#2E2A1F",1,0]];
 const def={gp:40,sp:50,lp:10};IT.forEach(([id,,,,,,on,p])=>{def["on_"+id]=on;def["p_"+id]=p;def["h_"+id]=0});
 let st=load(K,def);
 const DAT_TOI_THIEU=490e6; // dưới mức này thì khuyên không mua đất (chờ Anh chốt số)
@@ -183,7 +183,9 @@ function calc(){
   st.p_tm=Math.max(0,100-khac);$("p_tm").value=st.p_tm;
   bao("tong2",ok2,`Các khoản trên đang cộng ${khac}%, quá 100%. Bạn giảm bớt.`);
   const total=IT.reduce((a,[id])=>a+st["h_"+id],0);$("tong3").textContent=vnd(total);
-  const diem=act.map(([id,,,d])=>(st.sp*d[0]+st.gp*d[1]+st.lp*d[2])/100*st["p_"+id]/100),S=diem.reduce((a,b)=>a+b,0);
+  const diem=act.map(([id,,,d])=>(st.sp*d[0]+st.gp*d[1]+st.lp*d[2])/100*st["p_"+id]/100);let S=diem.reduce((a,b)=>a+b,0),boDat=false;
+  const j=act.findIndex(x=>x[0]==="dat");
+  if(j>=0&&S>diem[j]&&diem[j]>0&&total*diem[j]/S<DAT_TOI_THIEU&&total>0){boDat=true;S-=diem[j];diem[j]=0}
   let items=[],html="";
   if(!ok1||!ok2||!S){html=`<p style="margin:0">Chỉnh cho đủ 100% ở ${!ok1?"Bước 1":"Bước 2"} để xem kết quả.</p>`}
   else IT.filter(x=>act.includes(x)||st["h_"+x[0]]>0).forEach(x=>{
@@ -192,7 +194,7 @@ function calc(){
     if(v>0)items.push({ten:s,r,v,bg,fg});
     const [them_,bot]=id==="tk"?["Gửi thêm","Rút bớt"]:id==="tm"?["Để thêm","Bớt ra"]:["Mua thêm","Bán bớt"];
     const viec=Math.abs(c)<1000?"Giữ nguyên":`${c>0?them_:bot} ${vnd(Math.abs(c))}`;
-    html+=`<div class="it"><div class="ten"><i style="width:12px;height:12px;border-radius:3px;background:${bg};flex:none"></i><span>${s} · ${p1(r*100)}</span></div><p class="diem">Nên có <b>${vnd(v)}</b>, đang có <b>${vnd(h)}</b></p>${id==="dat"&&v>0&&v<DAT_TOI_THIEU?`<p class="warn">Số này chưa đủ để đầu tư đất, bạn nên dồn sang khoản khác.</p>`:`<p class="viec" style="color:${Math.abs(c)<1000?"var(--mute)":c>0?"var(--reu)":"var(--cam)"}">${viec}</p>`}</div>`});
+    html+=`<div class="it"><div class="ten"><i style="width:12px;height:12px;border-radius:3px;background:${bg};flex:none"></i><span>${s} · ${p1(r*100)}</span></div><p class="diem">Nên có <b>${vnd(v)}</b>, đang có <b>${vnd(h)}</b></p>${id==="dat"&&boDat?`<p class="warn">Số này chưa đủ để đầu tư đất, nên công cụ đã chia phần này sang các khoản khác.${h>0?" Đất không bán một phần được: bán cả lô, hoặc giữ lại thì xóa số đất ở Bước 3 để không tính vào tổng.":""}</p>`:`<p class="viec" style="color:${Math.abs(c)<1000?"var(--mute)":c>0?"var(--reu)":"var(--cam)"}">${viec}</p>`}</div>`});
   $("kq").innerHTML=html;
   veLai=()=>veBieuDo(items);requestAnimationFrame(veLai);
   SUM=`Chào An, mình vừa thử công cụ: tăng trưởng ${st.gp}%, an toàn ${st.sp}%, cần là có ngay ${st.lp}%.\nTổng đang có ${vnd(total)}.\nMình muốn hỏi thêm.`;
