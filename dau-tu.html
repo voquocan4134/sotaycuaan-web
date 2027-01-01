@@ -59,6 +59,7 @@ tr.yr td{background:var(--soft);font-weight:700;color:var(--reu);font-size:14px}
 .tm .h{font-size:11px;letter-spacing:-.2px;font-weight:700;white-space:nowrap;padding:0 1px;color:var(--reu)}
 .chu{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;margin:6px 0 0}
 .chu i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px}
+.pct{position:relative;display:block}.pct::after{content:"%";position:absolute;right:12px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--mute);pointer-events:none}.pct input{padding-right:32px!important;width:100%}
 </style></head><body><div style="background:#2F4A32;padding:8px 16px;font:600 15px/1.4 'Be Vietnam Pro',system-ui,sans-serif;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap"><a href="/" style="color:#FAF4E6;text-decoration:none;padding:6px 0">‹ Sổ Tay Của An</a><a href="/qua-tang" style="color:#E8B48F;text-decoration:none;padding:6px 0">Xem các quà khác</a></div>
 <div class="wrap">
 <p class="brand">Sổ Tay Của An · Tư duy tiền bạc</p>
@@ -110,8 +111,8 @@ tr.yr td{background:var(--soft);font-weight:700;color:var(--reu);font-size:14px}
 </div>
 <div class="card">
 <h2>Xem thêm</h2>
-<a class="btn alt" href="https://sotaycuaan.com/gui-tiet-kiem?ref=dau-tu">Phần tiết kiệm nên gửi thế nào</a>
-<a class="btn alt" style="margin-top:10px" href="https://sotaycuaan.com/nguon-tien?ref=dau-tu">Quỹ dự phòng: nhà bạn trụ được mấy tháng</a>
+<a class="btn alt" href="https://sotaycuaan.com/gui-tiet-kiem?ref=dau-tu" target="_blank" rel="noopener">Phần tiết kiệm nên gửi thế nào</a>
+<a class="btn alt" style="margin-top:10px" href="https://sotaycuaan.com/nguon-tien?ref=dau-tu" target="_blank" rel="noopener">Quỹ dự phòng: nhà bạn trụ được mấy tháng</a>
 </div>
 <p class="note">Đây là công cụ giúp bạn phân bổ tiền, không phải khuyến nghị đầu tư, không gợi ý mua bán mã hay sản phẩm nào. Các con số ví dụ chỉ để minh họa. Bản 01/2027 · Võ Quốc An.</p>
 </div>
@@ -185,6 +186,7 @@ function calc(){
     $("thu").innerHTML=$("thu").innerHTML.replace("còn",st.doi<0?"còn":"thành")}
   SUM=`Chào An, mình vừa thử chia tiền: tăng trưởng ${st.gp}%, an toàn ${st.sp}%, cần là có ngay ${st.lp}%.\nTổng đang có ${vnd(st.tot)}.\nMình muốn hỏi thêm.`;
 }
+for(const id of ["gp","sp","lp","ck","cs","ts","tk","vg","tm"]){const e=$(id),b=document.createElement("span");b.className="pct";e.replaceWith(b);b.appendChild(e)}
 for(const id of ["tot","gp","sp","lp","ck","cs","ts","tk","vg","tm"])bindMoney(id,st,id,K,calc);
 calc();
 addEventListener("resize",()=>veLai());
