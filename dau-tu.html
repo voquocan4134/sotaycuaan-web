@@ -89,7 +89,7 @@ tr.yr td{background:var(--soft);font-weight:700;color:var(--reu);font-size:14px}
 </div>
 <div class="card">
 <h2>Bước 2. Bạn để tiền ở những khoản nào?</h2>
-<p class="mute">Mỗi khoản được chấm sẵn từ 1 đến 5 cho ba điều trên, điểm cao là mạnh ở mặt đó. Đây là cách chấm chung để tham khảo. Bạn chỉ chọn khoản và đặt mức ưu tiên, các khoản cộng lại 100%.</p>
+<p class="mute">Chọn khoản và đặt mức ưu tiên cho từng khoản, cộng lại 100%.</p>
 <div id="khoan"></div>
 <p id="tong2" style="margin:8px 0 0;font-weight:700"></p>
 </div>
@@ -144,16 +144,16 @@ const K="sotaycuaan-dautu-v4";
 const IT=[["ck","Chứng khoán","Chứng khoán",[3,4,4],"#CE6C34","#fff",1,40],
 ["vg","Vàng bạc","Vàng bạc",[4,3,3],"#E4C77A","#2E2A1F",1,30],
 ["tk","Tiết kiệm","Tiết kiệm",[5,2,5],"#2F4A32","#fff",1,30],
-["ts","Tài sản sinh tiền (nhà cho thuê, phòng trọ...)","Cho thuê",[3,3,1],"#D98A5F","#fff",0,0],
-["cs","Tiền số (coin)","Tiền số",[1,5,4],"#8A4526","#fff",0,0],
-["tm","Tiền mặt, tài khoản","Tiền mặt",[5,1,5],"#6B7F55","#fff",0,0]];
+["ts","Tài sản sinh tiền (nhà cho thuê, phòng trọ...)","Cho thuê",[4,3,1],"#D98A5F","#fff",0,0],
+["cs","Tiền số (coin)","Tiền số",[2,5,3],"#8A4526","#fff",0,0],
+["tm","Tiền mặt, tài khoản","Tiền mặt",[4,1,5],"#6B7F55","#fff",0,0]];
 const def={gp:40,sp:50,lp:10};IT.forEach(([id,,,,,,on,p])=>{def["on_"+id]=on;def["p_"+id]=p;def["h_"+id]=0});
 let st=load(K,def);
 const p1=v=>(Math.round(v*10)/10).toLocaleString("vi-VN")+"%";
 const them={tk:`<a class="btn alt" style="margin:6px 0 0;min-height:44px;font-size:15px" href="https://sotaycuaan.com/gui-tiet-kiem?ref=dau-tu" target="_blank" rel="noopener">Cách gửi tiết kiệm tối ưu</a>`,
 ts:`<p class="mute" style="margin:4px 0 0">Cần vốn lớn, bán chậm và khó bán một phần.</p>`,
 cs:`<p class="warn">Tiền số giá lên xuống rất mạnh, có thể mất phần lớn số tiền bỏ vào. Chỉ giao dịch qua đơn vị được Bộ Tài chính cấp phép.</p>`};
-$("khoan").innerHTML=IT.map(([id,l,,d,,,on])=>`<div class="it"><label class="ten">${on?"":`<input type="checkbox" id="on_${id}">`}<span>${l}</span></label><p class="diem">An toàn <b>${d[0]}</b> · Tăng trưởng <b>${d[1]}</b> · Cần là có ngay <b>${d[2]}</b></p><div id="x_${id}"><div class="li"><label for="p_${id}">Mức ưu tiên (%)</label><input type="text" inputmode="numeric" id="p_${id}" aria-label="${l}, mức ưu tiên"></div>${them[id]||""}</div></div>`).join("");
+$("khoan").innerHTML=IT.map(([id,l,,d,,,on])=>`<div class="it"><label class="ten">${on?"":`<input type="checkbox" id="on_${id}">`}<span>${l}</span></label><div id="x_${id}"><div class="li"><label for="p_${id}">Mức ưu tiên (%)</label><input type="text" inputmode="numeric" id="p_${id}" aria-label="${l}, mức ưu tiên"></div>${them[id]||""}</div></div>`).join("");
 $("dangco").innerHTML=IT.map(([id,l])=>`<div class="li" id="d_${id}"><label for="h_${id}">${l}</label><input type="text" inputmode="numeric" id="h_${id}"></div>`).join("");
 IT.forEach(([id,,,,,,on])=>{if(on)return;const c=$("on_"+id);c.checked=!!st["on_"+id];c.addEventListener("change",()=>{st["on_"+id]=c.checked?1:0;store(K,st);calc();document.dispatchEvent(new Event("input"))})});
 // Biểu đồ ô: chia đôi danh sách theo giá trị, cắt theo cạnh dài
