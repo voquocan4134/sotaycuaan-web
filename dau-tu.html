@@ -152,6 +152,8 @@ const IT=[["ck","Chứng khoán","Chứng khoán",[3,4,4],"#00B14F","#06210F",1,
 const def={gp:40,sp:50,lp:10};IT.forEach(([id,,,,,,on,p])=>{def["on_"+id]=on;def["p_"+id]=p;def["h_"+id]=0});
 let st=load(K,def);
 const DAT_TOI_THIEU=490e6; // dưới mức này thì khuyên không mua đất (chờ Anh chốt số)
+// làm tròn LÊN đến hàng trăm nghìn (Anh 01/01)
+const tron=x=>x>0?Math.ceil((x-1)/1e5)*1e5:0;
 const p1=v=>(Math.round(v*10)/10).toLocaleString("vi-VN")+"%";
 const them={dat:`<p class="mute" style="margin:4px 0 0">Không ra tiền hằng tháng, bán chậm và khó bán một phần. Nhà đang ở thì không tính.</p>`,
 cs:`<p class="warn">Tiền số giá lên xuống rất mạnh, có thể mất phần lớn số tiền bỏ vào. Chỉ giao dịch qua đơn vị được Bộ Tài chính cấp phép.</p>`};
@@ -190,10 +192,10 @@ function calc(){
   if(!ok1||!ok2||!S){html=`<p style="margin:0">Chỉnh cho đủ 100% ở ${!ok1?"Bước 1":"Bước 2"} để xem kết quả.</p>`}
   else IT.filter(x=>act.includes(x)||st["h_"+x[0]]>0).forEach(x=>{
     const [id,l,s,,bg,fg]=x,i=act.indexOf(x);
-    const r=i<0?0:diem[i]/S,v=total*r,h=st["h_"+id],c=v-h;
+    const r=i<0?0:diem[i]/S,v=tron(total*r),h=st["h_"+id],c=v-h;
     if(v>0)items.push({ten:s,r,v,bg,fg});
     const [them_,bot]=id==="tk"?["Gửi thêm","Rút bớt"]:id==="tm"?["Để thêm","Bớt ra"]:["Mua thêm","Bán bớt"];
-    const viec=Math.abs(c)<1000?"Giữ nguyên":`${c>0?them_:bot} ${vnd(Math.abs(c))}`;
+    const viec=Math.abs(c)<1000?"Giữ nguyên":`${c>0?them_:bot} ${vnd(tron(Math.abs(c)))}`;
     html+=`<div class="it"><div class="ten"><i style="width:12px;height:12px;border-radius:3px;background:${bg};flex:none"></i><span>${s} · ${p1(r*100)}</span></div><p class="diem">Nên có <b>${vnd(v)}</b>, đang có <b>${vnd(h)}</b></p>${id==="dat"&&boDat?`<p class="warn">Số này chưa đủ để đầu tư đất, nên công cụ đã chia phần này sang các khoản khác.${h>0?" Đất không bán một phần được: bán cả lô, hoặc giữ lại thì xóa số đất ở Bước 3 để không tính vào tổng.":""}</p>`:`<p class="viec" style="color:${Math.abs(c)<1000?"var(--mute)":c>0?"var(--reu)":"var(--cam)"}">${viec}</p>`}</div>`});
   $("kq").innerHTML=html;
   veLai=()=>veBieuDo(items);requestAnimationFrame(veLai);
