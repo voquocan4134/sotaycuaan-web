@@ -89,12 +89,13 @@ tr.yr td{background:var(--soft);font-weight:700;color:var(--reu);font-size:14px}
 </div>
 <div class="card">
 <h2>Bước 2. Bạn sẽ để tiền ở những khoản nào?</h2>
-<p class="mute">Chọn khoản và đặt mức ưu tiên cho từng khoản, cộng lại 100%. Tiền mặt ở cuối tự nhận phần còn lại.</p>
+<p class="mute">Chọn khoản và đặt mức ưu tiên cho từng khoản, cộng lại 100%. Dòng cuối, tiền mặt và các khoản khác, tự nhận phần còn lại.</p>
 <div id="khoan"></div>
 <p id="tong2" style="margin:8px 0 0;font-weight:700"></p>
 </div>
 <div class="card">
 <h2>Bước 3. Mỗi khoản đang có bao nhiêu?</h2>
+<p class="mute">Khoản nào không có thì bỏ trống.</p>
 <div id="dangco"></div>
 <div class="kv"><span>Tổng đang có</span><b id="tong3">0 đ</b></div>
 </div>
@@ -147,7 +148,7 @@ const IT=[["ck","Chứng khoán","Chứng khoán",[3,4,4],"#CE6C34","#fff",1,40]
 ["tk","Tiết kiệm","Tiết kiệm",[5,2,5],"#2F4A32","#fff",1,30],
 ["dat","Đất chờ tăng giá","Đất",[3,3,1],"#A89A6B","#2E2A1F",0,0],
 ["cs","Tiền số (coin)","Tiền số",[2,5,3],"#8A4526","#fff",0,0],
-["tm","Tiền mặt, tài khoản","Tiền mặt",[4,1,5],"#6B7F55","#fff",1,0]];
+["tm","Tiền mặt và các khoản khác","Tiền mặt và khác",[4,1,5],"#6B7F55","#fff",1,0]];
 const def={gp:40,sp:50,lp:10};IT.forEach(([id,,,,,,on,p])=>{def["on_"+id]=on;def["p_"+id]=p;def["h_"+id]=0});
 let st=load(K,def);
 const DAT_TOI_THIEU=490e6; // dưới mức này thì khuyên không mua đất (chờ Anh chốt số)
@@ -156,6 +157,7 @@ const them={dat:`<p class="mute" style="margin:4px 0 0">Không ra tiền hằng 
 cs:`<p class="warn">Tiền số giá lên xuống rất mạnh, có thể mất phần lớn số tiền bỏ vào. Chỉ giao dịch qua đơn vị được Bộ Tài chính cấp phép.</p>`};
 $("khoan").innerHTML=IT.map(([id,l,,d,,,on])=>`<div class="it"><label class="ten">${on?"":`<input type="checkbox" id="on_${id}">`}<span>${l}</span></label><div id="x_${id}"><div class="li"><label for="p_${id}">Mức ưu tiên (%)</label><input type="text" inputmode="numeric" id="p_${id}" aria-label="${l}, mức ưu tiên"></div>${them[id]||""}</div></div>`).join("");
 $("dangco").innerHTML=IT.map(([id,l])=>`<div class="li" id="d_${id}"><label for="h_${id}">${l}</label><input type="text" inputmode="numeric" id="h_${id}"></div>`).join("");
+if(st.h_khac){st.h_tm+=st.h_khac;delete st.h_khac;store(K,st)}
 IT.forEach(([id,,,,,,on])=>{if(on)return;const c=$("on_"+id);c.checked=!!st["on_"+id];c.addEventListener("change",()=>{st["on_"+id]=c.checked?1:0;store(K,st);calc();document.dispatchEvent(new Event("input"))})});
 // Biểu đồ ô: chia đôi danh sách theo giá trị, cắt theo cạnh dài
 function chiaO(it,x,y,w,h,out){if(!it.length)return;if(it.length===1){out.push([it[0],x,y,w,h]);return}
@@ -175,17 +177,18 @@ function calc(){
   st.lp=Math.max(0,100-st.gp-st.sp);$("lp").value=st.lp;
   const ok1=st.gp+st.sp<=100;
   bao("tong",ok1,`Tăng trưởng và An toàn đang cộng ${st.gp+st.sp}%, quá 100%. Bạn giảm bớt.`);
-  IT.forEach(([id,,,,,,on])=>{const b=on||st["on_"+id];$("x_"+id).hidden=!b;$("d_"+id).style.display=b?"":"none"});
+  IT.forEach(([id,,,,,,on])=>{const b=on||st["on_"+id];$("x_"+id).hidden=!b});
   const act=IT.filter(([id,,,,,,on])=>on||st["on_"+id]);
   const khac=act.reduce((a,[id])=>a+(id==="tm"?0:st["p_"+id]),0),ok2=khac<=100;
   st.p_tm=Math.max(0,100-khac);$("p_tm").value=st.p_tm;
   bao("tong2",ok2,`Các khoản trên đang cộng ${khac}%, quá 100%. Bạn giảm bớt.`);
-  const total=act.reduce((a,[id])=>a+st["h_"+id],0);$("tong3").textContent=vnd(total);
+  const total=IT.reduce((a,[id])=>a+st["h_"+id],0);$("tong3").textContent=vnd(total);
   const diem=act.map(([id,,,d])=>(st.sp*d[0]+st.gp*d[1]+st.lp*d[2])/100*st["p_"+id]/100),S=diem.reduce((a,b)=>a+b,0);
   let items=[],html="";
   if(!ok1||!ok2||!S){html=`<p style="margin:0">Chỉnh cho đủ 100% ở ${!ok1?"Bước 1":"Bước 2"} để xem kết quả.</p>`}
-  else act.forEach(([id,l,s,,bg,fg],i)=>{
-    const r=diem[i]/S,v=total*r,h=st["h_"+id],c=v-h;
+  else IT.filter(x=>act.includes(x)||st["h_"+x[0]]>0).forEach(x=>{
+    const [id,l,s,,bg,fg]=x,i=act.indexOf(x);
+    const r=i<0?0:diem[i]/S,v=total*r,h=st["h_"+id],c=v-h;
     if(v>0)items.push({ten:s,r,v,bg,fg});
     const [them_,bot]=id==="tk"?["Gửi thêm","Rút bớt"]:id==="tm"?["Để thêm","Bớt ra"]:["Mua thêm","Bán bớt"];
     const viec=Math.abs(c)<1000?"Giữ nguyên":`${c>0?them_:bot} ${vnd(Math.abs(c))}`;
