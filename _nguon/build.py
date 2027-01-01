@@ -42,12 +42,12 @@ GIFTS = [
              "Lãi năm đầu khoảng bao nhiêu",
              "Lỡ rút gấp thì còn giữ được bao nhiêu lãi"],
          icon="terms"),
-    dict(slug="tai-can-bang", file="tai-can-bang.html", nhom="Chuyện tiền", mau="t1",
-         ten="Tiền của bạn còn đúng tỷ lệ đã chia không?", meta="Tiền chia 3 phần · vài phút",
-         mo="Điền số đang có, xem phần nào lệch và cần chuyển bao nhiêu để về lại mức bạn chọn.",
-         kw="CHIA LẠI TIỀN", the="Tiền của bạn còn đúng tỷ lệ đã chia không?", nut="Kiểm tỷ lệ của bạn", loi=[
-             "Tiền đầu tư, tiết kiệm, để sẵn đang chiếm bao nhiêu",
-             "Phần nào lệch, cần chuyển bao nhiêu",
+    dict(slug="dau-tu", file="dau-tu.html", nhom="Chuyện tiền", mau="t1",
+         ten="Phân bổ cho việc đầu tư như thế nào để tối ưu?", meta="Tiền chia 3 phần · vài phút",
+         mo="Chia tiền để dành thành ba phần, xem mỗi phần nên là bao nhiêu và cần chuyển bao nhiêu.",
+         kw="PHÂN BỔ", the="Phân bổ cho việc đầu tư như thế nào để tối ưu?", nut="Xem nên chia ra sao", loi=[
+             "Phần để sinh thêm, giữ an toàn, cần là có đang chiếm bao nhiêu",
+             "Mỗi phần nên là bao nhiêu, cần chuyển bao nhiêu",
              "Có tiền mới thì bù vào đâu trước"],
          icon="balance"),
     dict(slug="tu-cham", file="tu-cham-suc-khoe-tai-chinh.html", nhom="Chuyện tiền", mau="t1",
@@ -257,7 +257,7 @@ def build_gift(g, private=False):
 
 
 # Đường dẫn cũ → mới (giữ link đã gửi đi không bị gãy)
-REDIRECTS = {"bac-thang": "tiet-kiem-bac-thang"}
+REDIRECTS = {"bac-thang": "tiet-kiem-bac-thang", "tai-can-bang": "dau-tu", "sinh-them": "dau-tu"}
 
 
 def write_redirects():
