@@ -143,6 +143,7 @@ function chiaO(it,x,y,w,h,out){if(!it.length)return;if(it.length===1){out.push([
   const T=it.reduce((a,b)=>a+b.v,0);let s=it[0].v,i=1;while(i<it.length-1&&Math.abs(s+it[i].v-T/2)<Math.abs(s-T/2))s+=it[i++].v;
   const f=s/T;if(w>=h){chiaO(it.slice(0,i),x,y,w*f,h,out);chiaO(it.slice(i),x+w*f,y,w*(1-f),h,out)}else{chiaO(it.slice(0,i),x,y,w,h*f,out);chiaO(it.slice(i),x,y+h*f,w,h*(1-f),out)}}
 const MAU=[["#CE6C34","#D98A5F","#fff","#fff"],["#2F4A32","#6B7F55","#fff","#fff"],["#E4C77A","#E4C77A","#2E2A1F","#2E2A1F"]];
+const tien=v=>v>=1e9?(v/1e9).toLocaleString("vi-VN",{maximumFractionDigits:2})+" tỷ":v>=1e6?(v/1e6).toLocaleString("vi-VN",{maximumFractionDigits:1})+" triệu":Math.round(v).toLocaleString("vi-VN")+" đ";
 const oDiv=(x,y,w,h,cls,css,txt)=>`<div class="${cls}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;${css}">${txt}</div>`;
 function veBieuDo(id,H,groups){
   const el=$(id),W=el.clientWidth||300,total=groups.reduce((a,g)=>a+g.v,0);el.style.height=total?H+"px":"0px";if(!total){el.innerHTML="";return}
@@ -150,10 +151,15 @@ function veBieuDo(id,H,groups){
   const gs=[];chiaO(groups.filter(g=>g.v>0).sort((a,b)=>b.v-a.v),0,0,W,H,gs);
   let html="";
   for(const[g,x,y,w,h]of gs){const head=w>=86&&h>=60?19:0;
-    if(head)html+=oDiv(x,y,w,head,"h","",`${g.ten} ${p1(g.v/total*100)}`);
+    if(head)html+=oDiv(x,y,w,head,"h","",`${g.ten} ${p1(g.v/total*100)}`+(w>=190?` · ${tien(g.v)}`:""));
     const os=[];chiaO(so(g),x,y+head,w,h-head,os);
-    os.forEach(([o,ox,oy,ow,oh],n)=>{const m=MAU[g.i],ten=ow>=58&&oh>=34,pc=ow>=42&&oh>=18;
-      html+=oDiv(ox,oy,ow,oh,"o",`background:${m[n%2?1:0]};color:${m[n%2?3:2]}`,(ten?`<span>${o.ten}</span>`:"")+(pc?`<b>${p1(o.v/total*100)}</b>`:""))})}
+    os.forEach(([o,ox,oy,ow,oh],n)=>{const m=MAU[g.i],pc=p1(o.v/total*100),so=tien(o.v),day=Math.round(o.v).toLocaleString("vi-VN")+" đ";
+      let txt="";
+      if(oh>=58&&ow>=58)txt=`<span>${o.ten}</span><b>${pc}</b><span>${ow>=day.length*8+8?day:so}</span>`;
+      else if(oh>=36&&ow>=96)txt=`<span>${o.ten} <strong>${pc}</strong></span><span>${so}</span>`;
+      else if(oh>=36&&ow>=42)txt=`<b>${pc}</b><span>${so}</span>`;
+      else if(oh>=18&&ow>=42)txt=ow>=120?`<span><strong>${pc}</strong> · ${so}</span>`:`<strong>${pc}</strong>`;
+      html+=oDiv(ox,oy,ow,oh,"o",`background:${m[n%2?1:0]};color:${m[n%2?3:2]}`,txt)})}
   el.innerHTML=html}
 let veLai=()=>{};
 const row=(a,b)=>`<div class="kv"><span>${a}</span><b>${b}</b></div>`;
@@ -167,8 +173,8 @@ function calc(){
     const w=$("w"+i);if(w){w.hidden=t===100;w.textContent=`Hai khoản trong mục này đang cộng lại ${t}%. Chỉnh cho đủ 100%.`}
     return {i,ten:N[i],items,v:items.reduce((a,b)=>a+b.v,0)}});
   const total=groups.reduce((a,g)=>a+g.v,0);
-  veLai=()=>veBieuDo("tm1",320,groups);requestAnimationFrame(veLai);
-  $("chu").innerHTML=total?groups.map((g,i)=>`<span><i style="background:${MAU[i][0]}"></i>${g.ten} <b>${p1(g.v/total*100)}</b></span>`).join(""):"";
+  veLai=()=>veBieuDo("tm1",420,groups);requestAnimationFrame(veLai);
+  $("chu").innerHTML=total?groups.map((g,i)=>`<span><i style="background:${MAU[i][0]}"></i>${g.ten} <b>${p1(g.v/total*100)}</b> · ${tien(g.v)}</span>`).join(""):"";
   const d=st.doi/100,moi=[amt[0]*(1+d),amt[1],amt[2]],T=moi[0]+moi[1]+moi[2],goal=tp.map(p=>T*p/100);
   if(!ok){$("thu").innerHTML="<p>Chỉnh Bước 1 cho đủ 100% trước.</p>"}else{
     const diff=goal.map((g,i)=>g-moi[i]),out=[];
