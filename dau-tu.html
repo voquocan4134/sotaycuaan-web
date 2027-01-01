@@ -88,8 +88,8 @@ tr.yr td{background:var(--soft);font-weight:700;color:var(--reu);font-size:14px}
 <p id="tong" style="margin:8px 0 0;font-weight:700"></p>
 </div>
 <div class="card">
-<h2>Bước 2. Bạn để tiền ở những khoản nào?</h2>
-<p class="mute">Chọn khoản và đặt mức ưu tiên cho từng khoản, cộng lại 100%.</p>
+<h2>Bước 2. Bạn sẽ để tiền ở những khoản nào?</h2>
+<p class="mute">Chọn khoản và đặt mức ưu tiên cho từng khoản, cộng lại 100%. Tiền mặt ở cuối tự nhận phần còn lại.</p>
 <div id="khoan"></div>
 <p id="tong2" style="margin:8px 0 0;font-weight:700"></p>
 </div>
@@ -147,7 +147,7 @@ const IT=[["ck","Chứng khoán","Chứng khoán",[3,4,4],"#CE6C34","#fff",1,40]
 ["tk","Tiết kiệm","Tiết kiệm",[5,2,5],"#2F4A32","#fff",1,30],
 ["dat","Đất chờ tăng giá","Đất",[3,3,1],"#A89A6B","#2E2A1F",0,0],
 ["cs","Tiền số (coin)","Tiền số",[2,5,3],"#8A4526","#fff",0,0],
-["tm","Tiền mặt, tài khoản","Tiền mặt",[4,1,5],"#6B7F55","#fff",0,0]];
+["tm","Tiền mặt, tài khoản","Tiền mặt",[4,1,5],"#6B7F55","#fff",1,0]];
 const def={gp:40,sp:50,lp:10};IT.forEach(([id,,,,,,on,p])=>{def["on_"+id]=on;def["p_"+id]=p;def["h_"+id]=0});
 let st=load(K,def);
 const p1=v=>(Math.round(v*10)/10).toLocaleString("vi-VN")+"%";
@@ -176,8 +176,9 @@ function calc(){
   bao("tong",ok1,`Tăng trưởng và An toàn đang cộng ${st.gp+st.sp}%, quá 100%. Bạn giảm bớt.`);
   IT.forEach(([id,,,,,,on])=>{const b=on||st["on_"+id];$("x_"+id).hidden=!b;$("d_"+id).style.display=b?"":"none"});
   const act=IT.filter(([id,,,,,,on])=>on||st["on_"+id]);
-  const tp=act.reduce((a,[id])=>a+st["p_"+id],0),ok2=tp===100;
-  bao("tong2",ok2,`Mức ưu tiên đang cộng ${tp}%. Chỉnh cho đủ 100%.`);
+  const khac=act.reduce((a,[id])=>a+(id==="tm"?0:st["p_"+id]),0),ok2=khac<=100;
+  st.p_tm=Math.max(0,100-khac);$("p_tm").value=st.p_tm;
+  bao("tong2",ok2,`Các khoản trên đang cộng ${khac}%, quá 100%. Bạn giảm bớt.`);
   const total=act.reduce((a,[id])=>a+st["h_"+id],0);$("tong3").textContent=vnd(total);
   const diem=act.map(([id,,,d])=>(st.sp*d[0]+st.gp*d[1]+st.lp*d[2])/100*st["p_"+id]/100),S=diem.reduce((a,b)=>a+b,0);
   let items=[],html="";
@@ -194,7 +195,8 @@ function calc(){
 }
 const PC=["gp","sp",...IT.map(x=>"p_"+x[0])];
 for(const id of ["lp",...PC]){const e=$(id),b=document.createElement("span");b.className="pct";e.replaceWith(b);b.appendChild(e)}
-for(const id of [...PC,...IT.map(x=>"h_"+x[0])])bindMoney(id,st,id,K,calc);
+for(const id of [...PC.filter(x=>x!=="p_tm"),...IT.map(x=>"h_"+x[0])])bindMoney(id,st,id,K,calc);
+const tm=$("p_tm");tm.readOnly=true;tm.tabIndex=-1;tm.setAttribute("aria-readonly","true");tm.style.cssText="background:var(--line);cursor:default";
 calc();
 addEventListener("resize",()=>veLai());
 // Ô để trống cho người dùng điền số thật; kết quả chỉ hiện khi đã điền (Anh 23/12).
