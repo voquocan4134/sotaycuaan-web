@@ -192,7 +192,7 @@ function calc(){
     if(v>0)items.push({ten:s,r,v,bg,fg});
     const [them_,bot]=id==="tk"?["Gửi thêm","Rút bớt"]:id==="tm"?["Để thêm","Bớt ra"]:["Mua thêm","Bán bớt"];
     const viec=Math.abs(c)<1000?"Giữ nguyên":`${c>0?them_:bot} ${vnd(Math.abs(c))}`;
-    html+=`<div class="it"><div class="ten"><i style="width:12px;height:12px;border-radius:3px;background:${bg};flex:none"></i><span>${s} · ${p1(r*100)}</span></div><p class="diem">Nên có <b>${vnd(v)}</b>, đang có <b>${vnd(h)}</b></p>${id==="dat"&&v<DAT_TOI_THIEU&&(c>0||!h)?`<p class="warn">Số này chưa đủ để đầu tư đất, bạn nên dồn sang khoản khác.</p>`:`<p class="viec" style="color:${Math.abs(c)<1000?"var(--mute)":c>0?"var(--reu)":"var(--cam)"}">${viec}</p>`}</div>`});
+    html+=`<div class="it"><div class="ten"><i style="width:12px;height:12px;border-radius:3px;background:${bg};flex:none"></i><span>${s} · ${p1(r*100)}</span></div><p class="diem">Nên có <b>${vnd(v)}</b>, đang có <b>${vnd(h)}</b></p>${id==="dat"&&v>0&&v<DAT_TOI_THIEU?`<p class="warn">Số này chưa đủ để đầu tư đất, bạn nên dồn sang khoản khác.</p>`:`<p class="viec" style="color:${Math.abs(c)<1000?"var(--mute)":c>0?"var(--reu)":"var(--cam)"}">${viec}</p>`}</div>`});
   $("kq").innerHTML=html;
   veLai=()=>veBieuDo(items);requestAnimationFrame(veLai);
   SUM=`Chào An, mình vừa thử công cụ: tăng trưởng ${st.gp}%, an toàn ${st.sp}%, cần là có ngay ${st.lp}%.\nTổng đang có ${vnd(total)}.\nMình muốn hỏi thêm.`;
