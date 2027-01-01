@@ -178,6 +178,7 @@ function calc(){
   const A=st.g1+st.g2+st.g3+st.g4,B=st.s1+st.s2,daChia=A+B+st.l1,du=st.tot?Math.max(0,st.tot-daChia):0,vuot=st.tot&&daChia>st.tot?daChia-st.tot:0;
   $("du").innerHTML=vuot?`<p class="warn">Các mục cộng lại đang vượt tổng ${vnd(vuot)}. Xem lại số tổng hoặc từng mục.</p>`:st.tot?`<div class="kv"><span>Đã chia vào các mục</span><b>${vnd(daChia)}</b></div><div class="kv"><span>Tiền chưa phân bổ (tính như tiền mặt)</span><b>${vnd(du)}</b></div>`:"";
   const cur=[A,B,st.l1+du],tp=P.map(x=>st[x[0]+"p"]),sumP=tp[0]+tp[1]+tp[2],add=st.new||0;
+  [$("tm1").previousElementSibling,$("tm1"),$("tm2").previousElementSibling,$("tm2"),$("tb").closest("div")].forEach(e=>e.style.display=vuot?"none":"");
   const old=cur[0]+cur[1]+cur[2],total=old+add;
   const now=cur.map(v=>old?v/old*100:0),goal=tp.map(p=>total*p/100);
   $("tb").innerHTML=P.map((x,i)=>`<tr><td>${x[1]}</td><td class="r">${p1(now[i])}</td><td class="r">${tp[i]}%</td><td class="r">${tr(goal[i])}</td></tr>`).join("");
