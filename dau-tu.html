@@ -108,17 +108,18 @@ tr.yr td{background:var(--soft);font-weight:700;color:var(--reu);font-size:14px}
 <h2>Sau một thời gian thì làm gì?</h2>
 <p style="margin:0">Giá lên xuống làm có khoản to ra, có khoản nhỏ lại. Hẹn 6 hoặc 12 tháng quay lại, nhập số mới. Công cụ sẽ chỉ khoản nào nên bớt (đã tăng), khoản nào nên thêm (đã giảm).</p>
 </div>
-<div data-res class="card cta">
+<div class="card cta">
 <h2>Bạn đang phân vân ở bước nào?</h2>
 <p>Nhắn An, cho mình biết khoản này bạn định dùng vào việc gì và khi nào cần. Chỗ nào chưa hiểu thì nhắn An, An chia sẻ thêm cho.</p>
 <a class="btn cam" id="send" href="https://m.me/sotaycuaan" target="_blank" rel="noopener">Nhắn tin với An</a>
-<p class="mute" style="margin:8px 0 0;text-align:center">Messenger mở sẵn kết quả của bạn, chỉ cần bấm gửi.</p>
+<p class="mute" id="sanco" style="margin:8px 0 0;text-align:center" hidden>Messenger mở sẵn kết quả của bạn, chỉ cần bấm gửi.</p>
 <p class="mute" id="copied" style="margin-top:10px"></p>
 </div>
 <div class="card">
 <h2>Xem thêm</h2>
-<a class="btn alt" href="https://sotaycuaan.com/gui-tiet-kiem?ref=dau-tu" target="_blank" rel="noopener">Phần tiết kiệm nên gửi thế nào</a>
-<a class="btn alt" style="margin-top:10px" href="https://sotaycuaan.com/nguon-tien?ref=dau-tu" target="_blank" rel="noopener">Quỹ dự phòng: nhà bạn trụ được mấy tháng</a>
+<a class="btn alt" style="text-align:center;text-wrap:balance" href="https://sotaycuaan.com/gui-tiet-kiem?ref=dau-tu" target="_blank" rel="noopener">Gửi sao để cần tiền gấp mà không mất lãi cả cục?</a>
+<a class="btn alt" style="margin-top:10px;text-align:center;text-wrap:balance" href="https://sotaycuaan.com/tiet-kiem-bac-thang?ref=dau-tu" target="_blank" rel="noopener">Lương về, gửi sao cho tối ưu?</a>
+<a class="btn alt" style="margin-top:10px;text-align:center;text-wrap:balance" href="https://sotaycuaan.com/nguon-tien?ref=dau-tu" target="_blank" rel="noopener">Mất tiền lương, nhà bạn trụ được mấy tháng?</a>
 </div>
 <p class="note">Đây là công cụ giúp bạn phân bổ tiền, không phải khuyến nghị đầu tư, không gợi ý mua bán mã hay sản phẩm nào. Các con số ví dụ chỉ để minh họa. Bản 01/2027 · Võ Quốc An.</p>
 </div>
@@ -150,8 +151,7 @@ const IT=[["ck","Chứng khoán","Chứng khoán",[3,4,4],"#CE6C34","#fff",1,40]
 const def={gp:40,sp:50,lp:10};IT.forEach(([id,,,,,,on,p])=>{def["on_"+id]=on;def["p_"+id]=p;def["h_"+id]=0});
 let st=load(K,def);
 const p1=v=>(Math.round(v*10)/10).toLocaleString("vi-VN")+"%";
-const them={tk:`<a class="btn alt" style="margin:6px 0 0;min-height:44px;font-size:15px" href="https://sotaycuaan.com/gui-tiet-kiem?ref=dau-tu" target="_blank" rel="noopener">Cách gửi tiết kiệm tối ưu</a>`,
-dat:`<p class="mute" style="margin:4px 0 0">Không ra tiền hằng tháng, bán chậm và khó bán một phần. Nhà đang ở thì không tính.</p>`,
+const them={dat:`<p class="mute" style="margin:4px 0 0">Không ra tiền hằng tháng, bán chậm và khó bán một phần. Nhà đang ở thì không tính.</p>`,
 cs:`<p class="warn">Tiền số giá lên xuống rất mạnh, có thể mất phần lớn số tiền bỏ vào. Chỉ giao dịch qua đơn vị được Bộ Tài chính cấp phép.</p>`};
 $("khoan").innerHTML=IT.map(([id,l,,d,,,on])=>`<div class="it"><label class="ten">${on?"":`<input type="checkbox" id="on_${id}">`}<span>${l}</span></label><div id="x_${id}"><div class="li"><label for="p_${id}">Mức ưu tiên (%)</label><input type="text" inputmode="numeric" id="p_${id}" aria-label="${l}, mức ưu tiên"></div>${them[id]||""}</div></div>`).join("");
 $("dangco").innerHTML=IT.map(([id,l])=>`<div class="li" id="d_${id}"><label for="h_${id}">${l}</label><input type="text" inputmode="numeric" id="h_${id}"></div>`).join("");
@@ -213,6 +213,7 @@ addEventListener("resize",()=>veLai());
   function paint(){
     const ok=ready();
     document.querySelectorAll("[data-res]").forEach(x=>x.hidden=!ok);
+    document.getElementById("sanco").hidden=!ok||ex;
     box.innerHTML='<p style="margin:0;font-size:15px"><b style="font-size:15px;color:var(--reu)">📌 Ghi chú:</b> Quỹ dự phòng để riêng, không tính vào số này.</p>'+(ex?'<b>Đây là số ví dụ</b><span>Chưa phải số của bạn. Xóa đi rồi điền số thật để xem kết quả của mình.</span><button type="button" class="btn">Xóa, điền số của tôi</button>'
       :'<b>✍️ Điền số thật của bạn</b><span>'+(ok?'Sửa số nào, kết quả đổi theo ngay.':'Các ô đang để trống. Điền xong là kết quả hiện ra bên dưới.')+'</span>'+(ok?'':'<button type="button" class="btn alt">Xem thử ví dụ</button>'));
   }
