@@ -59,17 +59,17 @@ tr.yr td{background:var(--soft);font-weight:700;color:var(--reu);font-size:14px}
 <p>Chia tiền xong, một thời gian sau giá lên xuống là tỷ lệ tự đổi. Điền số đang có, trang cho biết phần nào lệch và cần chuyển bao nhiêu để về lại mức bạn chọn.</p>
 <div class="card">
 <h2>Đang có bao nhiêu ở mỗi phần</h2>
-<div class="li"><label for="gv">Tăng trưởng<br><small class="mute">cổ phiếu, quỹ...</small></label><input type="text" inputmode="numeric" id="gv"></div>
-<div class="li"><label for="sv">An toàn<br><small class="mute">tiết kiệm...</small></label><input type="text" inputmode="numeric" id="sv"></div>
-<div class="li"><label for="lv">Thanh khoản<br><small class="mute">tiền cần là lấy được ngay</small></label><input type="text" inputmode="numeric" id="lv"></div>
+<div class="li"><label for="gv">Tiền đầu tư<br><small class="mute">cổ phiếu, vàng, quỹ...</small></label><input type="text" inputmode="numeric" id="gv"></div>
+<div class="li"><label for="sv">Tiền tiết kiệm<br><small class="mute">gửi ngân hàng có kỳ hạn...</small></label><input type="text" inputmode="numeric" id="sv"></div>
+<div class="li"><label for="lv">Tiền để sẵn<br><small class="mute">tiền cần là lấy được ngay</small></label><input type="text" inputmode="numeric" id="lv"></div>
 <div class="li"><label for="new">Tiền mới sắp bỏ thêm (không có thì để 0)</label><input type="text" inputmode="numeric" id="new"></div>
 </div>
 <div class="card">
 <h2>Tỷ lệ bạn muốn giữ (%)</h2>
 <p class="mute">Số có sẵn chỉ là ví dụ, bạn tự chọn theo nhu cầu của nhà mình.</p>
-<div class="li"><label for="gp">Tăng trưởng</label><input type="text" inputmode="numeric" id="gp"></div>
-<div class="li"><label for="sp">An toàn</label><input type="text" inputmode="numeric" id="sp"></div>
-<div class="li"><label for="lp">Thanh khoản</label><input type="text" inputmode="numeric" id="lp"></div>
+<div class="li"><label for="gp">Tiền đầu tư</label><input type="text" inputmode="numeric" id="gp"></div>
+<div class="li"><label for="sp">Tiền tiết kiệm</label><input type="text" inputmode="numeric" id="sp"></div>
+<div class="li"><label for="lp">Tiền để sẵn</label><input type="text" inputmode="numeric" id="lp"></div>
 <div class="li"><label for="th">Lệch quá mấy điểm % mới làm</label><input type="text" inputmode="numeric" id="th"></div>
 </div>
 <div data-res class="card">
@@ -90,7 +90,7 @@ tr.yr td{background:var(--soft);font-weight:700;color:var(--reu);font-size:14px}
 <ul style="margin:0"><li>Quỹ dự phòng để riêng, không tính vào đây.</li>
 <li>Bán ra có phí, thuế; rút sổ trước hạn thì mất lãi. Tính cả hai trước khi làm.</li>
 <li>Có tiền mới thì bù vào phần thiếu trước, đỡ phải bán.</li>
-<li>Tái cân bằng giúp giữ rủi ro ở mức mình chịu được, không hứa lời nhiều hơn.</li></ul>
+<li>Chia lại cho đúng tỷ lệ giúp giữ rủi ro ở mức mình chịu được, không hứa lời nhiều hơn.</li></ul>
 </div>
 <div class="card">
 <h2>Muốn biết nên để dự phòng bao nhiêu?</h2>
@@ -117,7 +117,7 @@ let SUM="";
 $("send").addEventListener("click",()=>{$("send").href="https://m.me/sotaycuaan?text="+encodeURIComponent(SUM);try{navigator.clipboard.writeText(SUM).catch(()=>{})}catch(e){}$("copied").textContent="Messenger sẽ mở với tin nhắn điền sẵn. Nếu ô tin nhắn trống, bấm giữ để dán, kết quả đã được chép sẵn."});
 const K="sotaycuaan-taicanbang-v1";
 let st=load(K,{gv:0,sv:0,lv:0,new:0,gp:40,sp:50,lp:10,th:5});
-const P=[["g","Tăng trưởng"],["s","An toàn"],["l","Thanh khoản"]];
+const P=[["g","Đầu tư"],["s","Tiết kiệm"],["l","Để sẵn"]];
 const p1=v=>(Math.round(v*10)/10).toLocaleString("vi-VN")+"%";
 function calc(){
   const cur=P.map(x=>st[x[0]+"v"]),tp=P.map(x=>st[x[0]+"p"]),sumP=tp[0]+tp[1]+tp[2],add=st.new||0;
@@ -137,7 +137,7 @@ function calc(){
     const left=d.slice();for(const a of plus)for(const b of minus){const w=Math.min(left[a],-left[b]);if(w>=1000){out.push(`Chuyển ${vnd(w)} từ ${P[a][1].toLowerCase()} sang ${P[b][1].toLowerCase()}.`);left[a]-=w;left[b]+=w}}}
   $("res").textContent=still?"Đã lệch, nên đưa về":add&&lech?"Chỉ cần dùng tiền mới":"Chưa cần chuyển gì";
   $("moves").innerHTML=(out.length?"<ul>"+out.map(o=>`<li>${o}</li>`).join("")+"</ul>":"")+(!still&&!(add&&lech)?`<p>Các phần lệch chưa quá ${st.th} điểm %. Hẹn một ngày xem lại là được.</p>`:"");
-  SUM=`Chào An, mình vừa xem lại cách chia tiền.\nĐang: tăng trưởng ${p1(now[0])}, an toàn ${p1(now[1])}, thanh khoản ${p1(now[2])}.\nMuốn giữ: ${tp[0]}, ${tp[1]}, ${tp[2]}. Mình muốn hỏi thêm.`;
+  SUM=`Chào An, mình vừa xem lại cách chia tiền.\nĐang: đầu tư ${p1(now[0])}, tiết kiệm ${p1(now[1])}, để sẵn ${p1(now[2])}.\nMuốn giữ: ${tp[0]}, ${tp[1]}, ${tp[2]}. Mình muốn hỏi thêm.`;
 }
 for(const id of ["gv","sv","lv","new"])bindMoney(id,st,id,K,calc);
 for(const id of ["gp","sp","lp","th"])bindMoney(id,st,id,K,calc);
