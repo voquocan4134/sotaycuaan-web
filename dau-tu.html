@@ -150,6 +150,7 @@ const IT=[["ck","Chứng khoán","Chứng khoán",[3,4,4],"#CE6C34","#fff",1,40]
 ["tm","Tiền mặt, tài khoản","Tiền mặt",[4,1,5],"#6B7F55","#fff",1,0]];
 const def={gp:40,sp:50,lp:10};IT.forEach(([id,,,,,,on,p])=>{def["on_"+id]=on;def["p_"+id]=p;def["h_"+id]=0});
 let st=load(K,def);
+const DAT_TOI_THIEU=490e6; // dưới mức này thì khuyên không mua đất (chờ Anh chốt số)
 const p1=v=>(Math.round(v*10)/10).toLocaleString("vi-VN")+"%";
 const them={dat:`<p class="mute" style="margin:4px 0 0">Không ra tiền hằng tháng, bán chậm và khó bán một phần. Nhà đang ở thì không tính.</p>`,
 cs:`<p class="warn">Tiền số giá lên xuống rất mạnh, có thể mất phần lớn số tiền bỏ vào. Chỉ giao dịch qua đơn vị được Bộ Tài chính cấp phép.</p>`};
@@ -188,7 +189,7 @@ function calc(){
     if(v>0)items.push({ten:s,r,v,bg,fg});
     const [them_,bot]=id==="tk"?["Gửi thêm","Rút bớt"]:id==="tm"?["Để thêm","Bớt ra"]:["Mua thêm","Bán bớt"];
     const viec=Math.abs(c)<1000?"Giữ nguyên":`${c>0?them_:bot} ${vnd(Math.abs(c))}`;
-    html+=`<div class="it"><div class="ten"><i style="width:12px;height:12px;border-radius:3px;background:${bg};flex:none"></i><span>${s} · ${p1(r*100)}</span></div><p class="diem">Nên có <b>${vnd(v)}</b>, đang có <b>${vnd(h)}</b></p><p class="viec" style="color:${Math.abs(c)<1000?"var(--mute)":c>0?"var(--reu)":"var(--cam)"}">${viec}</p></div>`});
+    html+=`<div class="it"><div class="ten"><i style="width:12px;height:12px;border-radius:3px;background:${bg};flex:none"></i><span>${s} · ${p1(r*100)}</span></div><p class="diem">Nên có <b>${vnd(v)}</b>, đang có <b>${vnd(h)}</b></p>${id==="dat"&&v<DAT_TOI_THIEU&&(c>0||!h)?`<p class="warn">Số này chưa đủ để đầu tư đất, bạn nên dồn sang khoản khác.</p>`:`<p class="viec" style="color:${Math.abs(c)<1000?"var(--mute)":c>0?"var(--reu)":"var(--cam)"}">${viec}</p>`}</div>`});
   $("kq").innerHTML=html;
   veLai=()=>veBieuDo(items);requestAnimationFrame(veLai);
   SUM=`Chào An, mình vừa thử công cụ: tăng trưởng ${st.gp}%, an toàn ${st.sp}%, cần là có ngay ${st.lp}%.\nTổng đang có ${vnd(total)}.\nMình muốn hỏi thêm.`;
