@@ -34,6 +34,22 @@ GIFTS = [
          mo="Cách Nhà An gửi lương: mỗi tháng 3 sổ 12 tháng. Sau một năm, tháng nào cũng có sổ tới hạn kèm tiền lãi, cần tiền không phải phá sổ lớn.",
          kw="TIẾT KIỆM BẬC THANG", the="Gửi tiết kiệm sao cho tối ưu?", nut="Xem cách gửi tối ưu", loi=['Lịch gửi 3 sổ mỗi tháng, xếp sẵn theo ngày nhận lương', 'Biết từ tháng nào có sổ đáo hạn, mỗi tháng thêm bao nhiêu tiền lãi', 'Cần tiền gấp vẫn rút được một phần, không phải phá cả sổ'],
          icon="stairs"),
+    dict(slug="gui-tiet-kiem", file="gui-tiet-kiem.html", nhom="Chuyện tiền", mau="t1",
+         ten="Có sẵn một khoản, gửi tiết kiệm sao cho tối ưu?", meta="Chia sổ theo kỳ hạn",
+         mo="Điền số tiền đang có, xem nên mở sổ kỳ hạn nào và rút gấp thì còn giữ được bao nhiêu lãi.",
+         kw="TỐI ƯU", the="Có sẵn một khoản, gửi tiết kiệm sao cho tối ưu?", nut="Xem nên mở sổ nào", loi=[
+             "Gợi ý kỳ hạn theo bảng lãi ngân hàng của bạn",
+             "Lãi năm đầu khoảng bao nhiêu",
+             "Lỡ rút gấp thì còn giữ được bao nhiêu lãi"],
+         icon="terms"),
+    dict(slug="tai-can-bang", file="tai-can-bang.html", nhom="Chuyện tiền", mau="t1",
+         ten="Tiền của bạn còn đúng tỷ lệ đã chia không?", meta="Tái cân bằng · 3 phần",
+         mo="Điền số đang có, xem phần nào lệch và cần chuyển bao nhiêu để về lại mức bạn chọn.",
+         kw="TÁI CÂN BẰNG", the="Tiền của bạn còn đúng tỷ lệ đã chia không?", nut="Kiểm tỷ lệ của bạn", loi=[
+             "Tăng trưởng, an toàn, thanh khoản đang chiếm bao nhiêu",
+             "Phần nào lệch, cần chuyển bao nhiêu",
+             "Có tiền mới thì bù vào đâu trước"],
+         icon="balance"),
     dict(slug="tu-cham", file="tu-cham-suc-khoe-tai-chinh.html", nhom="Chuyện tiền", mau="t1",
          ten="Tự chấm sức khỏe tài chính", meta="12 câu · khoảng 3 phút",
          mo="Trả lời 12 câu, biết ngay điểm trên thang 100, chỗ nào đang hở và 3 việc nên làm trước.",
@@ -64,6 +80,9 @@ PRIVATE_GIFTS = [
 ]
 
 ICONS = {
+ "terms": '<svg viewBox="0 0 300 120" aria-hidden="true">' + "".join(
+     f'<rect x="{78+i*52}" y="{100-h}" width="42" height="{h}" rx="7" fill="{c}"/><rect x="{86+i*52}" y="{110-h}" width="26" height="5" rx="2" fill="#FAF4E6"/>' for i,(h,c) in enumerate([(48,"#8FA57A"),(66,"#D9A05B"),(86,"#2F4A32")])) + '</svg>',
+ "balance": '<svg viewBox="0 0 300 120" aria-hidden="true"><path d="M150 22v78M112 102h76" stroke="#2F4A32" stroke-width="7" stroke-linecap="round"/><path d="M80 34h140" stroke="#2F4A32" stroke-width="6" stroke-linecap="round"/><path d="M52 66a28 22 0 0 0 56 0z" fill="#CE6C34"/><path d="M192 66a28 22 0 0 0 56 0z" fill="#8FA57A"/><path d="M80 34L54 66M80 34l26 32M220 34l-26 32M220 34l26 32" stroke="#2F4A32" stroke-width="2" fill="none"/></svg>',
  "sources": '<svg viewBox="0 0 300 120" aria-hidden="true">' + "".join(
      f'<rect x="{66+i*44}" y="{100-h}" width="34" height="{h}" rx="6" fill="{c}"/>' for i,(h,c) in enumerate([(84,"#2F4A32"),(46,"#8FA57A"),(28,"#D9A05B"),(16,"#CE6C34")])) + '</svg>',
  "stairs": '<svg viewBox="0 0 300 120" aria-hidden="true">' + "".join(
@@ -179,7 +198,7 @@ def page(meta, body):
 <footer class="foot band"><div class="wrap">
 <div><a class="logo" href="index.html" style="margin-bottom:10px">{LOGO}<span>Sổ Tay Của An</span></a>
 <p class="mute">Chuyện tiền, chuyện đất, chuyện sống tuổi 40. Đôi điều chia sẻ từ cá nhân của mình, không phải khuyến nghị đầu tư hay tư vấn pháp lý.</p>
-<p class="mute">© 2026 Võ Quốc An · <a href="chinh-sach.html" style="padding:0;text-decoration:underline">Quyền riêng tư và miễn trừ</a></p></div>
+<p class="mute">© 2027 Võ Quốc An · <a href="chinh-sach.html" style="padding:0;text-decoration:underline">Quyền riêng tư và miễn trừ</a></p></div>
 <div><h4>Trong sổ</h4><ul><li><a href="qua-tang.html">Kho quà</a></li><li><a href="gioi-thieu.html">Giới thiệu</a></li><li><a href="lien-he.html">Liên hệ</a></li><li><a href="chinh-sach.html">Chính sách</a></li></ul></div>
 <div><h4>Gặp An ở</h4><ul><li><a href="{MSG}" target="_blank" rel="noopener">Messenger</a></li><li><a href="{FB}" target="_blank" rel="noopener">Fanpage</a></li><li><a href="{TT}" target="_blank" rel="noopener">TikTok</a></li><li><a href="{YT}" target="_blank" rel="noopener">YouTube</a></li></ul></div>
 </div></footer>
