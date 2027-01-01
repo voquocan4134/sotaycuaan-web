@@ -80,7 +80,7 @@ tr.yr td{background:var(--soft);font-weight:700;color:var(--reu);font-size:14px}
 <div class="li"><label for="gp">Tăng trưởng (%)<br><small class="mute">tiền để lớn lên</small></label><input type="text" inputmode="numeric" id="gp"></div>
 <p style="margin:0 0 8px;font-size:14px;font-weight:700;color:var(--cam)">⚠️ Tăng trưởng cao đồng nghĩa rủi ro nhiều.</p>
 <div class="li"><label for="sp">An toàn (%)<br><small class="mute">tiền để giữ vốn</small></label><input type="text" inputmode="numeric" id="sp"></div>
-<div class="li"><label for="lp">Cần là có ngay (%)<br><small class="mute">rút ra xài được liền</small></label><input type="text" inputmode="numeric" id="lp"></div>
+<div class="li"><label for="lp">Cần là có ngay (%)<br><small class="mute">tự tính: phần còn lại của 100%</small></label><input type="text" id="lp" readonly tabindex="-1" aria-readonly="true" style="background:var(--line);cursor:default"></div>
 <p id="tong" style="margin:8px 0 0;font-weight:700"></p>
 </div>
 <div class="card">
@@ -167,8 +167,9 @@ function veBieuDo(id,H,groups){
 let veLai=()=>{};
 const row=(a,b)=>`<div class="kv"><span>${a}</span><b>${b}</b></div>`;
 function calc(){
-  const tp=[st.gp,st.sp,st.lp],sum=tp[0]+tp[1]+tp[2],ok=sum===100;
-  $("tong").textContent=ok?"Đủ 100%.":`Đang cộng lại là ${sum}%. Chỉnh cho đủ 100%.`;$("tong").style.color=ok?"var(--reu)":"var(--cam)";
+  st.lp=Math.max(0,100-st.gp-st.sp);$("lp").value=st.lp;
+  const tp=[st.gp,st.sp,st.lp],sum=st.gp+st.sp,ok=sum<=100;
+  $("tong").textContent=ok?"Đủ 100%.":`Tăng trưởng và An toàn đang cộng ${sum}%, quá 100%. Bạn giảm bớt.`;$("tong").style.color=ok?"var(--reu)":"var(--cam)";
   const amt=tp.map(p=>ok?st.tot*p/100:0);
   const groups=IT.map((g,i)=>{const t=g.reduce((a,[id])=>a+st[id],0);
     const items=g.map(([id,l,s])=>{const v=t===100?amt[i]*st[id]/100:0;$("m_"+id).textContent=(g.length>1?`${st[id]}% của mục · `:"cả mục · ")+vnd(v);return {ten:s||l,v}});
@@ -179,7 +180,7 @@ function calc(){
   veLai=()=>veBieuDo("tm1",420,groups);requestAnimationFrame(veLai);
   $("chu").innerHTML=total?groups.map((g,i)=>`<span><i style="background:${MAU[i][0]}"></i>${g.ten} <b>${p1(g.v/total*100)}</b> · ${tien(g.v)}</span>`).join(""):"";
   const d=st.doi/100,moi=[amt[0]*(1+d),amt[1],amt[2]],T=moi[0]+moi[1]+moi[2],goal=tp.map(p=>T*p/100);
-  if(!ok){$("thu").innerHTML="<p>Chỉnh Bước 1 cho đủ 100% trước.</p>"}else{
+  if(!ok){$("thu").innerHTML="<p>Ở Bước 1, giảm cho Tăng trưởng và An toàn không quá 100% trước.</p>"}else{
     const diff=goal.map((g,i)=>g-moi[i]),out=[];
     const left=diff.slice();for(let a=0;a<3;a++)for(let b=0;b<3;b++){const w=Math.min(left[a],-left[b]);if(left[a]>0&&left[b]<0&&w>=1000){out.push(`Chuyển ${vnd(w)} từ ${N[b].toLowerCase()} sang ${N[a].toLowerCase()}.`);left[a]-=w;left[b]+=w}}
     $("thu").innerHTML=row("Tăng trưởng từ "+vnd(amt[0])+" còn",vnd(moi[0]))+row("Tổng tiền thành",vnd(T))+(out.length?`<p style="margin:8px 0 0"><b>Việc cần làm:</b></p><ul style="margin:4px 0 0">${out.map(o=>`<li>${o}</li>`).join("")}</ul><p style="margin:6px 0 0">${st.doi<0?"Tức là mua thêm lúc đang rẻ.":"Tức là chốt bớt lúc đang cao."}</p>`:"<p>Không cần chuyển gì.</p>");
@@ -187,7 +188,7 @@ function calc(){
   SUM=`Chào An, mình vừa thử chia tiền: tăng trưởng ${st.gp}%, an toàn ${st.sp}%, cần là có ngay ${st.lp}%.\nTổng đang có ${vnd(st.tot)}.\nMình muốn hỏi thêm.`;
 }
 for(const id of ["gp","sp","lp","ck","cs","ts","tk","vg","tm"]){const e=$(id),b=document.createElement("span");b.className="pct";e.replaceWith(b);b.appendChild(e)}
-for(const id of ["tot","gp","sp","lp","ck","cs","ts","tk","vg","tm"])bindMoney(id,st,id,K,calc);
+for(const id of ["tot","gp","sp","ck","cs","ts","tk","vg","tm"])bindMoney(id,st,id,K,calc);
 calc();
 addEventListener("resize",()=>veLai());
 // Ô để trống cho người dùng điền số thật; kết quả chỉ hiện khi đã điền (Anh 23/12).
