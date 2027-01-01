@@ -77,6 +77,7 @@ tr.yr td{background:var(--soft);font-weight:700;color:var(--reu);font-size:14px}
 <h2>Bước 1. Bạn ưu tiên mỗi mục bao nhiêu?</h2>
 <p class="mute">Coi tất cả tiền là 100%. Số có sẵn chỉ là ví dụ, bạn sửa theo nhà mình.</p>
 <div class="li"><label for="gp">Tăng trưởng (%)<br><small class="mute">tiền để lớn lên</small></label><input type="text" inputmode="numeric" id="gp"></div>
+<p style="margin:0 0 8px;font-size:14px;font-weight:700;color:var(--cam)">⚠️ Tăng trưởng cao đồng nghĩa rủi ro nhiều.</p>
 <div class="li"><label for="sp">An toàn (%)<br><small class="mute">tiền để giữ vốn</small></label><input type="text" inputmode="numeric" id="sp"></div>
 <div class="li"><label for="lp">Cần là có ngay (%)<br><small class="mute">rút ra xài được liền</small></label><input type="text" inputmode="numeric" id="lp"></div>
 <p id="tong" style="margin:8px 0 0;font-weight:700"></p>
@@ -89,6 +90,7 @@ tr.yr td{background:var(--soft);font-weight:700;color:var(--reu);font-size:14px}
 <h2>Bước 3. Chia tiền vào đâu</h2>
 <p class="mute">Gợi ý sẵn vài khoản. Trong mỗi mục, bạn sửa phần trăm theo ý mình.</p>
 <div id="chia"></div>
+<p class="warn">Tiền số giá lên xuống rất mạnh, có thể mất phần lớn số tiền bỏ vào. Chỉ giao dịch qua đơn vị được Bộ Tài chính cấp phép.</p>
 <div class="tm" id="tm1"></div><div class="chu" id="chu"></div>
 <p class="mute" style="margin:10px 0 0">Nhà cho thuê, phòng trọ cần vốn lớn, bán chậm và khó bán một phần. Chưa đủ vốn thì dồn phần này sang khoản khác.</p>
 </div>
@@ -130,12 +132,12 @@ function bindMonth(id,st,k,K,cb){const el=$(id);el.innerHTML=months.map(o=>`<opt
 let SUM="";
 
 $("send").addEventListener("click",()=>{$("send").href="https://m.me/sotaycuaan?text="+encodeURIComponent(SUM);try{navigator.clipboard.writeText(SUM).catch(()=>{})}catch(e){}$("copied").textContent="Messenger sẽ mở với tin nhắn điền sẵn. Nếu ô tin nhắn trống, bấm giữ để dán, kết quả đã được chép sẵn."});
-const K="sotaycuaan-dautu-v2";
-let st=load(K,{tot:0,gp:40,sp:50,lp:10,ck:50,ts:50,tk:70,vg:30,tm:100,doi:-20});
+const K="sotaycuaan-dautu-v3";
+let st=load(K,{tot:0,gp:40,sp:50,lp:10,ck:40,cs:0,vg:20,ts:40,tk:100,tm:100,doi:-20});
 const N=["Tăng trưởng","An toàn","Cần là có ngay"];
-const IT=[[["ck","Chứng khoán"],["ts","Tài sản sinh tiền (nhà cho thuê, phòng trọ...)","Cho thuê"]],[["tk","Tiết kiệm"],["vg","Vàng"]],[["tm","Tiền mặt, tài khoản","Tiền mặt"]]];
+const IT=[[["ck","Chứng khoán"],["cs","Tiền số (coin)","Tiền số"],["vg","Vàng bạc"],["ts","Tài sản sinh tiền (nhà cho thuê, phòng trọ...)","Cho thuê"]],[["tk","Tiết kiệm"]],[["tm","Tiền mặt, tài khoản","Tiền mặt"]]];
 const p1=v=>(Math.round(v*10)/10).toLocaleString("vi-VN")+"%";
-$("chia").innerHTML=IT.map((g,i)=>`<p style="margin:12px 0 2px;font-weight:700;color:var(--cam)">${N[i]}: <span id="n${i}"></span></p>`+g.map(([id,l])=>`<div class="li"><label for="${id}">${l}<br><small class="mute" id="m_${id}"></small></label><input type="text" inputmode="numeric" id="${id}" aria-label="${l}, phần trăm trong mục"></div>`).join("")+(g.length>1?`<p class="warn" id="w${i}" hidden></p>`:"")).join("");
+$("chia").innerHTML=IT.map((g,i)=>`<p style="margin:12px 0 2px;font-weight:700;color:var(--cam)">${N[i]}: <span id="n${i}"></span></p>`+g.map(([id,l])=>`<div class="li"><label for="${id}">${l}<br><small class="mute" id="m_${id}"></small></label><input type="text" inputmode="numeric" id="${id}" aria-label="${l}, phần trăm trong mục"></div>`+(id==="tk"?`<a class="btn alt" style="margin:4px 0 8px;min-height:44px;font-size:15px" href="https://sotaycuaan.com/gui-tiet-kiem?ref=dau-tu" target="_blank" rel="noopener">Cách gửi tiết kiệm tối ưu</a>`:"")).join("")+(g.length>1?`<p class="warn" id="w${i}" hidden></p>`:"")).join("");
 $("doi").innerHTML=[-30,-20,-10,10,20,30].map(v=>`<option value="${v}">${v<0?"giảm":"tăng"} ${Math.abs(v)}%</option>`).join("");$("doi").value=st.doi;
 $("doi").addEventListener("change",()=>{st.doi=+$("doi").value;store(K,st);calc()});
 // Biểu đồ ô: chia đôi danh sách theo giá trị, cắt theo cạnh dài
@@ -170,7 +172,7 @@ function calc(){
   const groups=IT.map((g,i)=>{const t=g.reduce((a,[id])=>a+st[id],0);
     const items=g.map(([id,l,s])=>{const v=t===100?amt[i]*st[id]/100:0;$("m_"+id).textContent=(g.length>1?`${st[id]}% của mục · `:"cả mục · ")+vnd(v);return {ten:s||l,v}});
     $("n"+i).textContent=vnd(amt[i]);
-    const w=$("w"+i);if(w){w.hidden=t===100;w.textContent=`Hai khoản trong mục này đang cộng lại ${t}%. Chỉnh cho đủ 100%.`}
+    const w=$("w"+i);if(w){w.hidden=t===100;w.textContent=`Các khoản trong mục này đang cộng lại ${t}%. Chỉnh cho đủ 100%.`}
     return {i,ten:N[i],items,v:items.reduce((a,b)=>a+b.v,0)}});
   const total=groups.reduce((a,g)=>a+g.v,0);
   veLai=()=>veBieuDo("tm1",420,groups);requestAnimationFrame(veLai);
@@ -183,7 +185,7 @@ function calc(){
     $("thu").innerHTML=$("thu").innerHTML.replace("còn",st.doi<0?"còn":"thành")}
   SUM=`Chào An, mình vừa thử chia tiền: tăng trưởng ${st.gp}%, an toàn ${st.sp}%, cần là có ngay ${st.lp}%.\nTổng đang có ${vnd(st.tot)}.\nMình muốn hỏi thêm.`;
 }
-for(const id of ["tot","gp","sp","lp","ck","ts","tk","vg","tm"])bindMoney(id,st,id,K,calc);
+for(const id of ["tot","gp","sp","lp","ck","cs","ts","tk","vg","tm"])bindMoney(id,st,id,K,calc);
 calc();
 addEventListener("resize",()=>veLai());
 // Ô để trống cho người dùng điền số thật; kết quả chỉ hiện khi đã điền (Anh 23/12).
