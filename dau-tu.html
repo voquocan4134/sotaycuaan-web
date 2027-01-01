@@ -144,14 +144,14 @@ const K="sotaycuaan-dautu-v4";
 const IT=[["ck","Chứng khoán","Chứng khoán",[3,4,4],"#CE6C34","#fff",1,40],
 ["vg","Vàng bạc","Vàng bạc",[4,3,3],"#E4C77A","#2E2A1F",1,30],
 ["tk","Tiết kiệm","Tiết kiệm",[5,2,5],"#2F4A32","#fff",1,30],
-["ts","Tài sản sinh tiền (nhà cho thuê, phòng trọ...)","Cho thuê",[4,3,1],"#D98A5F","#fff",0,0],
+["dat","Đất chờ tăng giá","Đất",[3,3,1],"#A89A6B","#2E2A1F",0,0],
 ["cs","Tiền số (coin)","Tiền số",[2,5,3],"#8A4526","#fff",0,0],
 ["tm","Tiền mặt, tài khoản","Tiền mặt",[4,1,5],"#6B7F55","#fff",0,0]];
 const def={gp:40,sp:50,lp:10};IT.forEach(([id,,,,,,on,p])=>{def["on_"+id]=on;def["p_"+id]=p;def["h_"+id]=0});
 let st=load(K,def);
 const p1=v=>(Math.round(v*10)/10).toLocaleString("vi-VN")+"%";
 const them={tk:`<a class="btn alt" style="margin:6px 0 0;min-height:44px;font-size:15px" href="https://sotaycuaan.com/gui-tiet-kiem?ref=dau-tu" target="_blank" rel="noopener">Cách gửi tiết kiệm tối ưu</a>`,
-ts:`<p class="mute" style="margin:4px 0 0">Cần vốn lớn, bán chậm và khó bán một phần.</p>`,
+dat:`<p class="mute" style="margin:4px 0 0">Không ra tiền hằng tháng, bán chậm và khó bán một phần. Nhà đang ở thì không tính.</p>`,
 cs:`<p class="warn">Tiền số giá lên xuống rất mạnh, có thể mất phần lớn số tiền bỏ vào. Chỉ giao dịch qua đơn vị được Bộ Tài chính cấp phép.</p>`};
 $("khoan").innerHTML=IT.map(([id,l,,d,,,on])=>`<div class="it"><label class="ten">${on?"":`<input type="checkbox" id="on_${id}">`}<span>${l}</span></label><div id="x_${id}"><div class="li"><label for="p_${id}">Mức ưu tiên (%)</label><input type="text" inputmode="numeric" id="p_${id}" aria-label="${l}, mức ưu tiên"></div>${them[id]||""}</div></div>`).join("");
 $("dangco").innerHTML=IT.map(([id,l])=>`<div class="li" id="d_${id}"><label for="h_${id}">${l}</label><input type="text" inputmode="numeric" id="h_${id}"></div>`).join("");
@@ -229,6 +229,6 @@ addEventListener("resize",()=>veLai());
     e.stopPropagation();b.href="https://m.me/sotaycuaan"},true);
   ids.forEach(id=>{el(id).placeholder="VD: "+EXV[id].toLocaleString("vi-VN");el(id).addEventListener("blur",()=>{if(!n(id))el(id).value=zero(id)})});
   clean();paint();
-})({h_ck:60000000,h_vg:20000000,h_tk:20000000,h_ts:0,h_cs:0,h_tm:0},[["h_ck","h_vg","h_tk","h_ts","h_cs","h_tm"]],K,"h_ck");
+})({h_ck:60000000,h_vg:20000000,h_tk:20000000,h_dat:0,h_cs:0,h_tm:0},[["h_ck","h_vg","h_tk","h_dat","h_cs","h_tm"]],K,"h_ck");
 </script>
 <style>input[inputmode="numeric"]::placeholder{font-size:11.5px}</style><script>document.addEventListener("input",function(e){var el=e.target;if(!el.matches||!el.matches('input[inputmode="numeric"]'))return;var v=el.value,c=el.selectionStart,n=v.slice(0,c).replace(/\D/g,"").length,d=v.replace(/\D/g,"").replace(/^0+(?=\d)/,""),f=d.replace(/\B(?=(\d{3})+(?!\d))/g,".");if(f===v)return;el.value=f;if(document.activeElement===el){var i=0,k=0;while(i<f.length&&k<n){if(f[i]!==".")k++;i++}el.setSelectionRange(i,i)}},true);document.addEventListener("click",function(e){var el=e.target;if(el.matches&&el.matches('input[inputmode="numeric"]')&&el.value==="0")el.select()})</script><script data-goatcounter="https://sotaycuaan.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="m.me/sotaycuaan"]');if(!a||!window.goatcounter||!goatcounter.count)return;var p=location.pathname.replace(/\.html$/,"").replace(/^\/+|\/+$/g,"")||"trang-chu";goatcounter.count({path:"nhan-an-"+p,title:"Bấm nhắn An: "+(a.textContent||"").trim().slice(0,40),event:true})})</script></body></html>
