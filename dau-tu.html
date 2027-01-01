@@ -81,9 +81,9 @@ tr.yr td{background:var(--soft);font-weight:700;color:var(--reu);font-size:14px}
 <div class="card">
 <h2>Bước 1. Bạn coi trọng điều gì?</h2>
 <p class="mute">Ba điều cộng lại là 100%. Số có sẵn chỉ là ví dụ, bạn sửa theo nhà mình.</p>
-<div class="li"><label for="sp">An toàn (%)<br><small class="mute">tiền để giữ vốn</small></label><input type="text" inputmode="numeric" id="sp"></div>
 <div class="li"><label for="gp">Tăng trưởng (%)<br><small class="mute">tiền để lớn lên</small></label><input type="text" inputmode="numeric" id="gp"></div>
 <p style="margin:0 0 8px;font-size:14px;font-weight:700;color:var(--cam)">⚠️ Tăng trưởng cao đồng nghĩa rủi ro nhiều.</p>
+<div class="li"><label for="sp">An toàn (%)<br><small class="mute">tiền để giữ vốn</small></label><input type="text" inputmode="numeric" id="sp"></div>
 <div class="li"><label for="lp">Cần là có ngay (%)<br><small class="mute">tự tính: phần còn lại của 100%</small></label><input type="text" id="lp" readonly tabindex="-1" aria-readonly="true" style="background:var(--line);cursor:default"></div>
 <p id="tong" style="margin:8px 0 0;font-weight:700"></p>
 </div>
@@ -173,7 +173,7 @@ const bao=(id,ok,txt)=>{$(id).textContent=ok?"Đủ 100%.":txt;$(id).style.color
 function calc(){
   st.lp=Math.max(0,100-st.gp-st.sp);$("lp").value=st.lp;
   const ok1=st.gp+st.sp<=100;
-  bao("tong",ok1,`An toàn và Tăng trưởng đang cộng ${st.gp+st.sp}%, quá 100%. Bạn giảm bớt.`);
+  bao("tong",ok1,`Tăng trưởng và An toàn đang cộng ${st.gp+st.sp}%, quá 100%. Bạn giảm bớt.`);
   IT.forEach(([id,,,,,,on])=>{const b=on||st["on_"+id];$("x_"+id).hidden=!b;$("d_"+id).style.display=b?"":"none"});
   const act=IT.filter(([id,,,,,,on])=>on||st["on_"+id]);
   const tp=act.reduce((a,[id])=>a+st["p_"+id],0),ok2=tp===100;
@@ -190,9 +190,9 @@ function calc(){
     html+=`<div class="it"><div class="ten"><i style="width:12px;height:12px;border-radius:3px;background:${bg};flex:none"></i><span>${s} · ${p1(r*100)}</span></div><p class="diem">Nên có <b>${vnd(v)}</b>, đang có <b>${vnd(h)}</b></p><p class="viec" style="color:${Math.abs(c)<1000?"var(--mute)":c>0?"var(--reu)":"var(--cam)"}">${viec}</p></div>`});
   $("kq").innerHTML=html;
   veLai=()=>veBieuDo(items);requestAnimationFrame(veLai);
-  SUM=`Chào An, mình vừa thử công cụ: an toàn ${st.sp}%, tăng trưởng ${st.gp}%, cần là có ngay ${st.lp}%.\nTổng đang có ${vnd(total)}.\nMình muốn hỏi thêm.`;
+  SUM=`Chào An, mình vừa thử công cụ: tăng trưởng ${st.gp}%, an toàn ${st.sp}%, cần là có ngay ${st.lp}%.\nTổng đang có ${vnd(total)}.\nMình muốn hỏi thêm.`;
 }
-const PC=["sp","gp",...IT.map(x=>"p_"+x[0])];
+const PC=["gp","sp",...IT.map(x=>"p_"+x[0])];
 for(const id of ["lp",...PC]){const e=$(id),b=document.createElement("span");b.className="pct";e.replaceWith(b);b.appendChild(e)}
 for(const id of [...PC,...IT.map(x=>"h_"+x[0])])bindMoney(id,st,id,K,calc);
 calc();
