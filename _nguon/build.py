@@ -147,14 +147,14 @@ def page(meta, body):
     url = DOMAIN + ("/" if path == "index" else f"/{path}")
     nav = "".join(f'<a href="{h}"{" aria-current=page" if k == meta.get("nav") else ""}>{t}</a>' for k, t, h in NAV)
     title = meta["title"] if path == "index" else f'{meta["title"]} · Sổ Tay Của An'
-    robots = "noindex" if path == "404" else "index,follow,max-image-preview:large"
+    robots = "noindex,nofollow" if meta.get("noindex") else "noindex" if path == "404" else "index,follow,max-image-preview:large"
     if path == "index":
         ld = jsonld(SITE, PERSON, {"@type": "WebPage", "@id": url, "url": url, "name": title, "isPartOf": {"@id": DOMAIN + "/#site"}, "about": {"@id": DOMAIN + "/#an"}, "inLanguage": "vi-VN"})
     elif path == "gioi-thieu":
         ld = jsonld(PERSON, {"@type": "ProfilePage", "url": url, "name": title, "mainEntity": {"@id": DOMAIN + "/#an"}, "isPartOf": {"@id": DOMAIN + "/#site"}}, crumbs(meta["title"], path))
     elif path == "qua-tang":
         ld = jsonld({"@type": "CollectionPage", "url": url, "name": title, "isPartOf": {"@id": DOMAIN + "/#site"}, "hasPart": [{"@type": "WebApplication", "name": g["ten"], "url": f"{DOMAIN}/{g['slug']}"} for g in GIFTS]}, crumbs(meta["title"], path))
-    elif path == "404":
+    elif path == "404" or meta.get("noindex"):
         ld = ""
     else:
         ld = jsonld({"@type": "WebPage", "url": url, "name": title, "isPartOf": {"@id": DOMAIN + "/#site"}}, crumbs(meta["title"], path))
@@ -298,7 +298,7 @@ def main():
         meta = json.loads(m.group(1))
         body = raw[m.end():].replace("{{GIFTS}}", gift_cards()).replace("{{MSG}}", MSG).replace("{{FB}}", FB).replace("{{TT}}", TT).replace("{{MSG_ICON}}", MSG_ICON).replace("{{UPDATED}}", UPDATED)
         (DIST / f'{meta["path"]}.html').write_text(tidy(page(meta, body)), encoding="utf-8")
-        if meta["path"] != "404":
+        if meta["path"] != "404" and not meta.get("noindex"):
             urls.append("/" if meta["path"] == "index" else "/" + meta["path"])
     for g in PRIVATE_GIFTS:
         build_gift(g, private=True)
